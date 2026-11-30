@@ -76,7 +76,7 @@ export default function Home() {
   <section id="features" className="scroll-mt-24 bg-surface"><Container className="py-14 sm:py-20">
    <SectionHeading eyebrow="Everything in one place" title="Connect your documents to the answers you practice." description="VisaPrepper, also written Visa Prepper, brings document checks and a full AI video interview into one place."/>
    <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{features.map(([heading,text],index)=><article key={heading} className={`home-enter lift-card rounded-2xl border bg-background p-6 ${index % 2 === 0 ? "feature-card-accent" : ""}`}><span className={`inline-flex rounded-xl p-2.5 ${index % 2 === 0 ? "bg-marigold-soft" : "bg-sage-soft"}`}><Check className="h-5 w-5 text-primary" aria-hidden="true"/></span><h3 className="mt-4 text-xl font-semibold">{heading}</h3><p className="mt-3 leading-relaxed text-muted-foreground">{text}</p></article>)}</div>
-   <Link href="/visa-interview-practice" className="mt-6 inline-flex items-center gap-2 font-semibold text-primary underline underline-offset-4">Explore AI visa interview practice <ArrowRight className="h-4 w-4" aria-hidden="true"/></Link>
+   <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3"><Link href="/visa-interview-practice" className="inline-flex items-center gap-2 font-semibold text-primary underline underline-offset-4">Explore US visa interview practice <ArrowRight className="h-4 w-4" aria-hidden="true"/></Link><Link href="/document-checks" className="inline-flex items-center gap-2 font-semibold text-primary underline underline-offset-4">How document checks work <ArrowRight className="h-4 w-4" aria-hidden="true"/></Link></div>
   </Container></section>
   <section id="how-it-helps" className="scroll-mt-24 border-y bg-sage-soft"><Container className="py-14 sm:py-20">
    <SectionHeading eyebrow="Room to improve" title="A weak answer today gives you something to work on." description="You can pause after a practice interview, read your report and prepare a clearer answer for the next one."/>
@@ -105,7 +105,11 @@ export default function Home() {
    ["/blog/f1-visa-mock-interview-online-7-day-plan","F-1: a 7-day practice plan"],
    ["/blog/b1-b2-visa-mock-interview-scenarios","B1/B2: practice realistic follow-ups"],
    ["/blog/us-visa-interview-preparation-any-country","What changes by embassy?"],
-   ["/blog/us-visa-interview-questions","Common US visa interview questions"]
+   ["/blog/us-visa-interview-questions","Common US visa interview questions"],
+   ["/blog/b1-b2-visa-interview-questions","B1/B2 visa interview questions"],
+   ["/blog/214b-visa-refusal-guide","Refused under 214(b)? What it means"],
+   ["/blog/j1-visa-interview-questions","J-1 interview questions by program"],
+   ["/blog/us-visa-interview-documents-checklist","US visa interview documents checklist"]
   ].map(([slug,label])=><Link href={slug} key={slug} className="rounded-2xl border bg-surface p-6 font-semibold hover:border-primary">{label} →</Link>)}</div><Link href="/blog" className="mt-6 inline-block underline">Explore all free visa preparation guides</Link></Container></section>
   <section className="bg-sage-soft"><Container className="py-14"><h2 className="max-w-3xl font-display text-3xl font-semibold">Help your applicants prepare. Earn when they join Visa Prepper.</h2><p className="mt-4 max-w-2xl text-lg">Do you help visa applicants or create visa content? Apply to become a partner. Earn commission on eligible paid referrals.</p><div className="mt-6"><LinkButton href="/partners/apply">Apply to Become a Partner</LinkButton></div></Container></section>
   <section id="faq" className="scroll-mt-24"><Container className="grid gap-8 py-16 lg:grid-cols-[1fr_1.5fr]"><SectionHeading eyebrow="Before you begin" title="A few things to know."/><FAQAccordion items={HOMEPAGE_FAQ}/></Container></section>
