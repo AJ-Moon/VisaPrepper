@@ -31,7 +31,9 @@ export const PRIMARY_NAV: NavLink[] = [
 ];
 
 export const FOOTER_PRODUCT_LINKS: NavLink[] = [
-  { label: "AI Visa Interview Practice", href: "/visa-interview-practice" },
+  { label: "US Visa Interview Practice", href: "/visa-interview-practice" },
+  { label: "US Visa Mock Interview", href: "/us-visa-mock-interview" },
+  { label: "AI Visa Interview", href: "/ai-visa-interview" },
   { label: "Document Checks", href: "/document-checks" },
   { label: "Practice in India", href: "/visa-interview-practice/india" },
   { label: "Practice in Pakistan", href: "/visa-interview-practice/pakistan" },

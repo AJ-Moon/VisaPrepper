@@ -18,6 +18,7 @@ export const APPLICANT_COUNTRIES = [
 export const SOCIAL_LINKS = [
   { label: "Instagram", href: "https://www.instagram.com/visaprepper/" },
   { label: "TikTok", href: "https://www.tiktok.com/@visaprepper" },
+  { label: "YouTube", href: "https://www.youtube.com/@VisaPrepper" },
   { label: "Facebook", href: "https://www.facebook.com/visaprepper/" },
 ];
 

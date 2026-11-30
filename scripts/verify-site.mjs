@@ -5,7 +5,8 @@ const sitemapResponse=await fetch(origin+"/sitemap.xml");
 assert.equal(sitemapResponse.status,200);
 const sitemap=await sitemapResponse.text();
 const routes=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
-assert.equal(routes.length,53);
+assert.equal(routes.length,55);
+for(const path of ["/us-visa-mock-interview","/ai-visa-interview"])assert.ok(routes.includes(path),"product page in sitemap "+path);
 assert.equal(new Set(routes).size,routes.length);
 assert.ok(!routes.includes("/start"));
 assert.ok(routes.includes("/blog/best-ai-visa-interview-tools"));
@@ -58,7 +59,9 @@ for(const[path,html]of pages){
 }
 for(const path of links)assert.equal((await fetch(origin+path)).status,200,"link "+path);
 const home=pages.get("/");
-assert.match(home,/<title>VisaPrepper \(Visa Prepper\): AI U.S. Visa Interview Practice<\/title>/,"brand-first homepage title");
+// Owner, 30 Nov 2026: product searches come first; the brand stays in the title and "Visa Prepper" in the description.
+assert.match(home,/<title>US Visa Interview Practice &amp; AI Mock Interview \| VisaPrepper<\/title>/,"product-first homepage title with brand");
+assert.match(home,/VisaPrepper \(Visa Prepper\)/,"brand spelling variant on the homepage");
 assert.ok(!home.includes("Example scenario — not a customer review"));
 assert.equal([...home.matchAll(/data-review-id="review-\d+"/g)].length,60); // 30 + aria-hidden seamless copy
 assert.match(home,/data-review-set="original"/);

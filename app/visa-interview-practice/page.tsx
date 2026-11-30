@@ -12,8 +12,8 @@ import { SITE_NAME, SITE_URL } from "@/lib/config/site";
 import { PRACTICE_LANGUAGE_ALTERNATES, PRACTICE_MARKETS } from "@/lib/content/practice-markets";
 
 const pageMetadata = buildPageMetadata({
-  title: "AI Visa Mock Interview & Simulator",
-  description: "AI video visa mock interview built on your own application, with follow-up questions and answer feedback. One free document check; 6 interviews for $44.",
+  title: "US Visa Interview Practice Online (AI Video)",
+  description: "US visa interview practice online: answer on video, built on your own application, with follow-ups and feedback. First document check free; 6 interviews $44.",
   path: "/visa-interview-practice",
 });
 export const metadata = {
@@ -42,8 +42,8 @@ export default function VisaInterviewPracticePage() {
     }} />
     <Container className="pt-8"><Breadcrumbs entries={[{ name: "Home", path: "/" }, { name: "Visa interview practice", path: "/visa-interview-practice" }]} /></Container>
     <Container className="py-12 sm:py-16">
-      <SectionHeading titleAs="h1" eyebrow="VisaPrepper" title="AI video visa interview practice, built around your application." description="A real interview is about your plans. Practice explaining them on camera, answer follow-up questions and leave knowing what to work on." />
-      <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">If you are looking for an online visa mock interview or visa interview simulator, VisaPrepper offers a complete video conversation using your camera and microphone. Your own form and personal details guide the questions. You get feedback on your answer clarity and consistency after each paid interview.</p>
+      <SectionHeading titleAs="h1" eyebrow="VisaPrepper" title="US visa interview practice online, built around your application." description="A real interview is about your plans. Practice explaining them on camera, answer follow-up questions and leave knowing what to work on." />
+      <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">If you are looking for an online <Link href="/us-visa-mock-interview" className="text-primary underline">US visa mock interview</Link> or an <Link href="/ai-visa-interview" className="text-primary underline">AI visa interview</Link> to practice with, VisaPrepper offers a complete video conversation using your camera and microphone. Your own form and personal details guide the questions. You get feedback on your answer clarity and consistency after each paid interview. New to preparing? Start with <Link href="/blog/how-to-practice-for-us-visa-interview" className="text-primary underline">how to practice for a US visa interview</Link>.</p>
       <div className="mt-7 flex flex-wrap gap-4"><CtaButton intent="free" label="Check my documents free" size="lg" variant="accent" /><Link href="/pricing" className="self-center font-semibold text-primary underline underline-offset-4">See the interview package</Link></div>
       <p className="mt-4 max-w-3xl text-sm text-muted-foreground">One free document check for eligible users. Complete AI video interviews are included in the paid package. Supported U.S. routes welcome applicants worldwide. Choose “Another country” in the app, then select your actual nationality.</p>
     </Container>

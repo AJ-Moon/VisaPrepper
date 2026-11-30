@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/features`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/document-checks`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/visa-interview-practice`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/us-visa-mock-interview`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/ai-visa-interview`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/visa-interview-practice/india`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/visa-interview-practice/pakistan`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/visa-types`, changeFrequency: "monthly", priority: 0.9 },

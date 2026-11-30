@@ -25,7 +25,8 @@ test("free buttons open sign-up, package buttons keep the app entry, and Log In 
 
 test("sitemap includes the distinct document page and only known route dates", () => {
   const entries = sitemap();
-  assert.equal(entries.length, 53);
+  assert.equal(entries.length, 55);
+  for (const route of ["/us-visa-mock-interview", "/ai-visa-interview"]) assert.ok(entries.some(e => e.url.endsWith(route)), route);
   assert.equal(new Set(entries.map(e => e.url)).size, entries.length);
   assert.ok(entries.some(e => e.url.endsWith("/document-checks")));
   assert.ok(!entries.some(e => /\/start|\/api\//.test(e.url)));

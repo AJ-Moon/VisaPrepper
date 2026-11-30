@@ -31,7 +31,7 @@ test("new guides have distinct intent, original publication dates, valid schema 
 
 test("worldwide U.S. application access remains distinct from non-U.S. route eligibility", () => {
   const home = fs.readFileSync("app/page.tsx", "utf8");
-  assert.match(home, /Your U.S. visa interview/);
+  assert.match(home, /US visa interview practice/);
   assert.match(home, /U.S. visa preparation for applicants worldwide/);
   assert.match(home, /International applicants can select “Other”/);
   assert.match(home, /UK and European routes have country-specific eligibility/);
