@@ -40,7 +40,7 @@ const cannot = [
 ];
 
 const compare = [
-  ["Question lists", "Free and quick to read", "No follow-ups, no feedback, easy to memorise answers that sound scripted"],
+  ["Question lists", "Free and quick to read", "No follow-ups, no feedback, easy to memorize answers that sound scripted"],
   ["Practice with family or a friend", "Free, in your own language, good for nerves", "They may not know which follow-ups to ask or notice a mismatch with your form"],
   ["Human coach or consultant", "Experienced coaches can be very helpful", "Price, quality and availability depend on the coach; check what a session includes"],
   ["AI video interview (VisaPrepper)", "Uses your own application, follows up, written report, practice any time", "It is practice software, not an officer; it can't judge everything a person would"],

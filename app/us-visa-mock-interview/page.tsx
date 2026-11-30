@@ -50,7 +50,7 @@ const byVisa = [
   },
   {
     name: "J-1 exchange visitor mock interview",
-    topics: "Your programme and sponsor, what you will do, how it is funded and your plans when the programme ends.",
+    topics: "Your program and sponsor, what you will do, how it is funded and your plans when the program ends.",
     page: "/visa-types/j1",
     guide: "/blog/j1-visa-interview-questions",
     guideLabel: "J-1 interview questions",
@@ -69,12 +69,12 @@ const faq = [
   {
     question: "Is there a free US visa mock interview?",
     answer:
-      "The free plan includes one document check, a personalised checklist, guides and a sample report, but not a full video mock interview. Complete AI video mock interviews are in the one-time $44 package: six interviews and ten document checks, valid for 90 days.",
+      "The free plan includes one document check, a personalized checklist, guides and a sample report, but not a full video mock interview. Complete AI video mock interviews are in the one-time $44 package: six interviews and ten document checks, valid for 90 days.",
   },
   {
     question: "Which US visa types can I practice?",
     answer:
-      "Student (F-1), visitor (B1/B2), work (H-1B), dependant (H-4), exchange (J-1) and supported family routes. Questions follow the application details you provide for your own route.",
+      "Student (F-1), visitor (B1/B2), work (H-1B), dependent (H-4), exchange (J-1) and supported family routes. Questions follow the application details you provide for your own route.",
   },
   {
     question: "Can I take the mock interview in Urdu or Hindi?",
@@ -115,7 +115,7 @@ export default function UsVisaMockInterviewPage() {
 
     <Container className="py-12 sm:py-16">
       <SectionHeading titleAs="h1" eyebrow="US visa mock interview" title="A US visa mock interview on video, built from your own application." description="Practice the conversation before the real one: answer out loud, handle follow-up questions and see exactly which answers need work." />
-      <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">A good mock visa interview is not a list of questions to memorise. It is a rehearsal of your own facts: why you are travelling or studying, who pays, what ties you have at home and what you will do next. VisaPrepper runs that rehearsal as an online video interview with an AI interviewer, using the details from your DS-160, so the questions sound like your case and not someone else&apos;s.</p>
+      <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">A good mock visa interview is not a list of questions to memorize. It is a rehearsal of your own facts: why you are traveling or studying, who pays, what ties you have at home and what you will do next. VisaPrepper runs that rehearsal as an online video interview with an AI interviewer, using the details from your DS-160, so the questions sound like your case and not someone else&apos;s.</p>
       <div className="mt-7 flex flex-wrap gap-4"><CtaButton intent="free" label="Check my documents free" size="lg" variant="accent" /><Link href="/pricing" className="self-center font-semibold text-primary underline underline-offset-4">See the mock interview package</Link></div>
       <p className="mt-4 max-w-3xl text-sm text-muted-foreground">One free document check for eligible users. Full AI video mock interviews are in the $44 one-time package (6 interviews, 10 document checks, 90 days). Independent practice tool, not affiliated with any government.</p>
     </Container>

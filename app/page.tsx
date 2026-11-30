@@ -97,13 +97,15 @@ export default function Home() {
   <section id="destinations" className="scroll-mt-10 bg-surface-muted"><Container className="py-14"><SectionHeading eyebrow="More than student interviews" title="Prepare for the plans that matter to you." description="Students, visitors, workers, business travellers, dependants and family applicants. Choose a supported route for your own case."/><div className="mt-7"><DestinationExplorer/></div><Link href="/visa-types" className="mt-6 inline-flex items-center gap-2 font-semibold underline">See visa types <ArrowRight className="h-4 w-4" aria-hidden="true"/></Link></Container></section>
   <section id="languages"><Container className="py-14"><SectionHeading eyebrow="Language and app access" title="Choose your interview language." description="English for every supported interview route. Urdu and Hindi are additional options for U.S. interviews."/><div className="mt-8"><LanguageWelcome/></div></Container></section>
   <MobileApps/>
-  <section><Container className="py-14"><SectionHeading eyebrow="Free guides" title="Start with the question worrying you."/><div className="mt-7 grid gap-4 md:grid-cols-3">{[
+  <section><Container className="py-14"><SectionHeading eyebrow="Free guides" title="Start with the question worrying you."/><div className="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-4">{[
    ["/us-visa-mock-interview","US visa mock interview: how it works"],
    ["/ai-visa-interview","AI visa interview practice explained"],
    ["/blog/how-to-practice-for-us-visa-interview","How to practice for your US visa interview"],
    ["/blog/us-visa-interview-preparation-checklist","US visa interview preparation checklist"],
    ["/blog/f1-visa-mock-interview-online-7-day-plan","F-1: a 7-day practice plan"],
-   ["/blog/b1-b2-visa-mock-interview-scenarios","B1/B2: practice realistic follow-ups"]
+   ["/blog/b1-b2-visa-mock-interview-scenarios","B1/B2: practice realistic follow-ups"],
+   ["/blog/us-visa-interview-preparation-any-country","What changes by embassy?"],
+   ["/blog/us-visa-interview-questions","Common US visa interview questions"]
   ].map(([slug,label])=><Link href={slug} key={slug} className="rounded-2xl border bg-surface p-6 font-semibold hover:border-primary">{label} →</Link>)}</div><Link href="/blog" className="mt-6 inline-block underline">Explore all free visa preparation guides</Link></Container></section>
   <section className="bg-sage-soft"><Container className="py-14"><h2 className="max-w-3xl font-display text-3xl font-semibold">Help your applicants prepare. Earn when they join Visa Prepper.</h2><p className="mt-4 max-w-2xl text-lg">Do you help visa applicants or create visa content? Apply to become a partner. Earn commission on eligible paid referrals.</p><div className="mt-6"><LinkButton href="/partners/apply">Apply to Become a Partner</LinkButton></div></Container></section>
   <section id="faq" className="scroll-mt-24"><Container className="grid gap-8 py-16 lg:grid-cols-[1fr_1.5fr]"><SectionHeading eyebrow="Before you begin" title="A few things to know."/><FAQAccordion items={HOMEPAGE_FAQ}/></Container></section>
