@@ -1,3 +1,4 @@
+import { RELEASE, US_INTERVIEW_LANGUAGES } from "@/lib/config/marketing-release";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
@@ -18,7 +19,7 @@ export default function LanguagesPage() {
       <SectionHeading titleAs="h1" eyebrow="Your language" title="Understand your preparation language options." description="Interview language, preparation questions and report explanations are different features. Choose the option available for your visa route." />
       <div className="mt-10"><LanguageWelcome /></div>
       <div className="mt-10 grid gap-5 md:grid-cols-2">
-        <section className="rounded-2xl border bg-surface p-6"><h2 className="font-display text-2xl font-semibold">U.S. visa interviews</h2><p className="mt-3 leading-relaxed text-muted-foreground">Supported U.S. interview categories offer English, Urdu and Hindi practice. U.S. preparation questions are also available in these three languages.</p><Link href="/visa-types" className="mt-4 inline-block text-primary underline">Choose a supported U.S. visa category</Link></section>
+        <section className="rounded-2xl border bg-surface p-6"><h2 className="font-display text-2xl font-semibold">U.S. visa interviews</h2><p className="mt-3 leading-relaxed text-muted-foreground">Supported U.S. interview categories offer {US_INTERVIEW_LANGUAGES} practice. {RELEASE.spanish ? "Spanish is an interview language. The site and general app interface remain English." : "U.S. preparation questions are also available in these three languages."}</p><Link href="/visa-types" className="mt-4 inline-block text-primary underline">Choose a supported U.S. visa category</Link></section>
         <section className="rounded-2xl border bg-surface p-6"><h2 className="font-display text-2xl font-semibold">International interviews</h2><p className="mt-3 leading-relaxed text-muted-foreground">Supported UK, France, Italy, Germany and Schengen interview practice is in English. International preparation questions are available in English and Urdu; this does not make the interview itself an Urdu rehearsal.</p><Link href="/visa-interview-practice" className="mt-4 inline-block text-primary underline">Explore interview practice</Link></section>
       </div>
       <h2 className="mt-10 font-display text-2xl font-semibold">Explanations and website language</h2>

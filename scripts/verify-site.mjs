@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 const origin=process.argv[2]||"http://localhost:3004";
+const review=process.argv.includes("--review");
+const reviewRoutes=["/uk-visa-application-review","/schengen-visa-application-review"];
 const canonicalOrigin="https://visaprepper.com";
 const sitemapResponse=await fetch(origin+"/sitemap.xml");
 assert.equal(sitemapResponse.status,200);
@@ -8,6 +10,7 @@ const routes=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pa
 assert.equal(routes.length,57);
 for(const path of ["/us-visa-mock-interview","/ai-visa-interview"])assert.ok(routes.includes(path),"product page in sitemap "+path);
 assert.equal(new Set(routes).size,routes.length);
+for(const path of reviewRoutes) assert.ok(!routes.includes(path), "unreleased route excluded from sitemap: "+path);
 assert.ok(!routes.includes("/start"));
 assert.ok(routes.includes("/blog/best-ai-visa-interview-tools"));
 assert.ok(routes.includes("/blog/free-ai-visa-mock-interview-online"));
@@ -15,7 +18,7 @@ assert.ok(routes.includes("/document-checks"));
 const practiceRoutes=["/visa-interview-practice","/visa-interview-practice/india","/visa-interview-practice/pakistan"];
 for(const path of practiceRoutes)assert.ok(routes.includes(path),"practice route in sitemap "+path);
 const pages=new Map(),titles=new Set(),descriptions=new Set(),links=new Set();
-for(const path of routes){
+for(const path of review ? [...routes,...reviewRoutes] : routes){
  const response=await fetch(origin+path);assert.equal(response.status,200,path);
  const html=await response.text();pages.set(path,html);
  assert.ok(!/noindex/i.test(response.headers.get("x-robots-tag")||""),path);
@@ -25,7 +28,7 @@ for(const path of routes){
  const description=html.match(/<meta name="description" content="([^"]+)"/)?.[1];
  assert.ok(description&&!descriptions.has(description),path+" unique description");descriptions.add(description);
  assert.equal(new URL(html.match(/rel="canonical" href="([^"]+)"/)?.[1]).href,new URL(path,canonicalOrigin).href,path+" canonical");
- assert.ok(!/<meta name="robots" content="[^"]*noindex/.test(html),path+" indexable");
+ assert.equal(/<meta name="robots" content="[^"]*noindex/.test(html),review,path+" correct indexing policy");
  assert.match(html,/<meta property="og:image" content="[^"]+"/,path+" social image");
  for(const m of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)){
   const schema=JSON.parse(m[1]);
@@ -78,7 +81,7 @@ for(const path of practiceRoutes){
 }
 assert.deepEqual(product.offers.map(p=>p.price),[0,44]);
 assert.deepEqual(product.inLanguage,["en","ur","hi"]);
-for(const phrase of ["Document review", "Explore sample document report", "US application", "UK documents", "Schengen documents", "Illustrative sample", "Self", "Family support", "WhatsApp help", "Chat with us on WhatsApp", "Payments processed by Stripe", "90 days from purchase"])assert.ok(home.includes(phrase),phrase);
+for(const phrase of ["Document review", "Explore sample document report", "US application", "UK documents", "Schengen documents", "Illustrative sample", "Self", "Family support", "WhatsApp help", "Chat with us on WhatsApp", "Secure payments powered by Stripe"])assert.ok(home.includes(phrase),phrase);
 for(const offer of product.offers){assert.equal(offer.eligibleRegion.name,"Worldwide");assert.match(offer.description,/UK and European routes retain their applicant-country eligibility rules/);}
 assert.equal(product.offers.find(p=>p.price===44).availability,"https://schema.org/InStock");
 for(const phrase of ["U.S. visa preparation for applicants worldwide", "International applicants can select “Other”", "UK and European routes have country-specific eligibility"])assert.ok(home.includes(phrase),phrase);
@@ -89,6 +92,24 @@ for(const slug of ["f1-visa-mock-interview-online-7-day-plan","us-visa-interview
  const html=pages.get(path);assert.ok(html.includes("2026-11-17"),"accurate new article date "+path);
  assert.ok(html.includes("https://travel.state.gov/"),"official article source "+path);
 }
+
+assert.ok(!home.includes("Application Check limits:"), "no technical upload limits on the homepage");
+assert.match(home, /powered-by-stripe-white\.svg/);
+assert.equal(home.includes("Try a free interview preview"),review,"preview primary CTA only staged");
+assert.doesNotMatch(home, /about 2 minutes|2 questions/);
+if(review){
+  assert.ok(home.indexOf('id="hero-title"') < home.indexOf('id="destinations"') && home.indexOf('id="destinations"') < home.indexOf('<video'));
+  assert.match(home, /href="\/start\?intent=preview"/);
+  assert.match(home, /View preparation plans/);
+  const pricing=pages.get("/pricing").replaceAll("<!-- -->","");
+  for(const phrase of ["Free Experience","$19.99","$8.99","$16.99","WELCOME25","2 questions","Secure payments powered by Stripe","UK &amp; Europe"])assert.ok(pricing.includes(phrase),phrase);
+  assert.equal((await fetch(origin+"/start?intent=preview")).status,200);
+  assert.doesNotMatch(pricing,/https:\/\/app\.visaprepper\.com[^" ]*intent=preview/);
+}else{
+  for(const path of reviewRoutes)assert.equal((await fetch(origin+path)).status,404,path);
+  assert.doesNotMatch(pages.get("/pricing"),/\$19\.99|\$8\.99|\$16\.99|WELCOME25/);
+}
+
 assert.match(home, /role="tablist"/);
 const videoTag=home.match(/<video[^>]*>/i)?.[0]||"";
 assert.ok(videoTag.includes('controls=""'));
@@ -115,4 +136,4 @@ assert.equal((await fetch(origin+"/api/partners")).status,405);
 const geo=await fetch(origin+"/api/geo");assert.equal(geo.status,200);assert.match(geo.headers.get("cache-control")||"",/no-store/);assert.ok("country" in await geo.json(),"geo returns a country field");
 for(const [path,html]of pages)assert.ok(!html.includes("connect.facebook.net"),path+" has no pixel script in server HTML");
 // This handoff verification is GET-only: no partner/contact submissions, even locally.
-console.log(JSON.stringify({pages:routes.length,internalLinks:links.size,checks:"PASS: GET-only route/metadata/link crawl, app-entry handoffs, illustrative samples, non-autoplay video, WhatsApp contact, unchanged testimonials, live-offer messaging, three linked articles. No forms submitted or checkout sessions created; live payment processing was not tested."},null,2));
+console.log(JSON.stringify({pages:routes.length,localReviewPages:review ? reviewRoutes.length : 0,internalLinks:links.size,checks:"PASS: GET-only route/metadata/link crawl, app-entry handoffs, illustrative samples, non-autoplay video, WhatsApp contact, unchanged testimonials, live-offer messaging, three linked articles. No forms submitted or checkout sessions created; live payment processing was not tested."},null,2));

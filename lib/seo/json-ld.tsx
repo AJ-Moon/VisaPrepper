@@ -1,3 +1,4 @@
+import { RELEASE, US_INTERVIEW_LANGUAGES } from "@/lib/config/marketing-release";
 import type { PublicPlan } from "@/lib/config/live-offering";
 import { CONTACT_EMAIL, SITE_ALTERNATE_NAMES, SITE_NAME, SITE_URL } from "@/lib/config/site";
 import { PLANS, SOCIAL_LINKS } from "@/lib/config/offering";
@@ -24,7 +25,7 @@ export function buildOrganizationJsonLd() {
     sameAs: SOCIAL_LINKS.map((link) => link.href),
     email: CONTACT_EMAIL,
     description:
-      `VisaPrepper offers independent visa interview preparation and document checks, with free educational guides for readers worldwide. ${APPLICANT_SCOPE} ${INTERVIEW_LANGUAGE_SCOPE}`,
+      `VisaPrepper offers independent visa interview preparation and document checks, with free educational guides for readers worldwide. ${APPLICANT_SCOPE} ${INTERVIEW_LANGUAGE_SCOPE.replace("English, Urdu and Hindi", US_INTERVIEW_LANGUAGES)}`,
   };
 }
 
@@ -53,14 +54,14 @@ export function buildSoftwareApplicationJsonLd(plans:PublicPlan[] = [...PLANS]) 
     applicationCategory: "EducationalApplication",
     operatingSystem: "Web",
     description:
-      `Application-based AI visa interview practice and document consistency checks for supported categories. ${APPLICANT_SCOPE} ${INTERVIEW_LANGUAGE_SCOPE}`,
+      `Application-based AI visa interview practice and document consistency checks for supported categories. ${APPLICANT_SCOPE} ${INTERVIEW_LANGUAGE_SCOPE.replace("English, Urdu and Hindi", US_INTERVIEW_LANGUAGES)}`,
     url: `${SITE_URL}/`,
-    inLanguage: ["en", "ur", "hi"],
+    inLanguage: ["en", "ur", "hi", ...(RELEASE.spanish ? ["es"] : [])],
     offers: plans.map((plan) => ({
       "@type": "Offer",
       name: plan.name,
       description: `${plan.price === 0
-        ? "One free document check and preparation tips for eligible users. No interviews."
+        ? (RELEASE.preview ? "One short U.S. interview preview, one separate U.S. Document Check and preparation tips for eligible users. Complete interviews are paid." : "One free document check and preparation tips for eligible users. No interviews.")
         : `${plan.interviews} complete AI video interviews, ${plan.checks} document checks, personalised practice tips, and results after each interview. 90 days from purchase. One-time payment.`} ${APPLICANT_SCOPE}`,
       price: plan.price,
       priceCurrency: "USD",

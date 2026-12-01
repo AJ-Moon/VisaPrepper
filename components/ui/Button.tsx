@@ -43,7 +43,7 @@ export function LinkButton({
   "data-intent": dataIntent,
 }: LinkButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-teal focus-visible:outline-offset-2",
+    "inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-full text-center font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-teal focus-visible:outline-offset-2",
     variantClasses[variant],
     sizeClasses[size],
     className

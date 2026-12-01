@@ -1,3 +1,6 @@
+import { PaymentTrust } from "@/components/marketing/PaymentTrust";
+import { DESTINATION_LINKS } from "@/lib/config/destination-offers";
+import { SITE_INTERVIEW_LOCALES, SHOW_INTERNATIONAL, RELEASE } from "@/lib/config/marketing-release";
 import Link from "next/link";
 import { SOCIAL_LINKS } from "@/lib/config/offering";
 import { Container } from "@/components/layout/Container";
@@ -8,7 +11,6 @@ import {
   CONTACT_PHONE_URL,
   FOOTER_LEGAL_LINKS,
   FOOTER_PRODUCT_LINKS,
-  LOCALES,
   SITE_NAME,
   WHATSAPP_NUMBER,
 } from "@/lib/config/site";
@@ -26,13 +28,13 @@ export function SiteFooter() {
             U.S. visa preparation for applicants worldwide. Choose “Another country” in the app, then select your actual nationality. UK and European routes have country-specific eligibility.
           </p>
           <ul className="mt-5 flex flex-wrap gap-2">
-            {LOCALES.map((locale) => (
+            {SITE_INTERVIEW_LOCALES.map((locale) => (
               <li key={locale.code}>
                 <LanguageChip locale={locale} size="sm" onCharcoal />
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-xs leading-relaxed text-on-charcoal-muted">English across supported interview routes. Urdu and Hindi for U.S. interviews.</p>
+          <p className="mt-3 text-xs leading-relaxed text-on-charcoal-muted">English across supported interview routes. {RELEASE.spanish ? "Urdu, Hindi and Spanish" : "Urdu and Hindi"} for U.S. interviews.</p>
           <nav aria-label="Social media" className="mt-6 flex flex-wrap gap-4">
             {SOCIAL_LINKS.map((link) => <a key={link.label} href={link.href} rel="noopener noreferrer" className="text-sm text-on-charcoal-muted underline-offset-4 hover:text-on-charcoal hover:underline">{link.label}</a>)}
           </nav>
@@ -42,6 +44,7 @@ export function SiteFooter() {
         <div>
           <h2 className="footer-heading text-sm font-semibold text-on-charcoal">Product</h2>
           <ul className="mt-4 space-y-3">
+            {SHOW_INTERNATIONAL && <><li><Link href={DESTINATION_LINKS.uk} className="text-sm text-on-charcoal-muted hover:text-on-charcoal">UK application review</Link></li><li><Link href={DESTINATION_LINKS.schengen} className="text-sm text-on-charcoal-muted hover:text-on-charcoal">Schengen application review</Link></li></>}
             {FOOTER_PRODUCT_LINKS.map((link) => (
               <li key={link.href}>
                 <Link
@@ -97,6 +100,7 @@ export function SiteFooter() {
       </Container>
 
       <div className="border-t border-border-on-charcoal">
+        <Container className="pt-4"><PaymentTrust tone="dark" className="border-0 px-0 py-1 text-xs" /></Container>
         <Container className="flex flex-col gap-3 py-6 text-xs leading-relaxed text-on-charcoal-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {SITE_NAME}. All rights reserved.

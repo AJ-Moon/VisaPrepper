@@ -10,13 +10,13 @@ export function BlogCard({ post }: { post: Post }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="editorial-card group flex flex-col justify-between rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-marigold-border"
+      className="editorial-card group flex flex-col justify-between rounded-xl border border-border border-t-2 border-t-sage bg-surface p-5 shadow-sm transition-colors hover:border-marigold-border"
     >
       <div>
         <p className="text-xs font-medium text-muted-foreground">
           {formatDate(post.publishDate)} &middot; {post.readingTimeMinutes} min read
         </p>
-        <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-foreground">
+        <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-primary">
           {post.title}
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{post.description}</p>

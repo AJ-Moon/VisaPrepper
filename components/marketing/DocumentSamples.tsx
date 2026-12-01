@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { trapModalFocus } from "@/lib/utils/dialog";
 
 import { useId, useRef, useState } from "react";
@@ -48,7 +49,9 @@ export default function DocumentSamples({ showcase = false }: { showcase?: boole
   return <section id="sample-report" className={`scroll-mt-24 border-y ${showcase ? "bg-sage-soft" : "bg-sage-soft/35"}`} aria-labelledby={`${id}-heading`}>
     <Container className={showcase ? "py-14 sm:py-20" : "py-12 sm:py-16"}>
       <div className="mb-7 flex flex-wrap items-end justify-between gap-5"><div className="max-w-2xl"><p className="flex items-center gap-2 text-sm font-semibold text-primary"><FileText size={17} aria-hidden="true"/>See the document review</p><h2 id={`${id}-heading`} className="mt-3 font-display text-3xl font-semibold sm:text-4xl">See what a document check can find</h2><p className="mt-4 leading-relaxed text-muted-foreground">Compare the details in your forms and documents, then see what needs attention.</p><p className="mt-3 text-xs font-semibold uppercase tracking-wide text-teal">Illustrative sample</p></div><button ref={opener} type="button" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground" onClick={() => dialog.current?.showModal()}>Explore sample document report <ArrowUpRight size={16} aria-hidden="true"/></button></div>
-      <BundleExplanation />
+      {showcase ? (
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">On bundle-supported routes, one document check reviews your selected files together. U.S. Checks review one route-specific application PDF. <Link href="/document-checks" className="font-semibold text-primary underline underline-offset-4">See document-check details</Link>.</p>
+      ) : <BundleExplanation />}
       {tabs("inline")}
       <div role="tabpanel" id={`${id}-inline-panel`} aria-labelledby={`${id}-inline-tab-${selected}`} tabIndex={0} className={`mt-4 overflow-hidden rounded-2xl border ${showcase ? "border-primary/15 shadow-lg shadow-primary/10" : ""}`}><Finding homepage finding={REPORT_SAMPLES[selected].findings[0]} route={REPORT_SAMPLES[selected].route}/></div>
       <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{PREPARATION_EXAMPLE_NOTE}</p>

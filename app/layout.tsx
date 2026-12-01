@@ -1,3 +1,4 @@
+import { RELEASE, SHOW_INTERNATIONAL } from "@/lib/config/marketing-release";
 import type { Metadata } from "next";
 import { figtree, fraunces } from "@/lib/fonts";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
   // Each page declares its own canonical via buildPageMetadata. No root
   // canonical, so error pages do not inherit the homepage canonical.
   robots: {
+    ...(RELEASE.localReview ? { index: false, follow: false } : {}),
     "max-image-preview": "large",
     "max-snippet": -1,
     "max-video-preview": -1,
@@ -40,8 +42,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <SiteHeader />
-        <main id="main-content" className="flex-1">
+        <SiteHeader destinationNavigation={SHOW_INTERNATIONAL} />
+        <main id="main-content" className="bookend-shell min-w-0 flex-1">
           {children}
         </main>
         <SiteFooter />

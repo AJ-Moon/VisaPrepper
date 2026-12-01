@@ -11,9 +11,9 @@ export function CTASection({
   description: string;
 }) {
   return (
-    <section className="brand-cta bg-primary">
-      <Container className="flex flex-col items-center gap-6 py-16 text-center sm:py-20">
-        <h2 className="max-w-2xl font-display text-3xl font-semibold text-primary-foreground sm:text-4xl">
+    <section className="brand-cta proof-stage bg-primary">
+      <Container className="flex flex-col items-center gap-5 py-14 text-center sm:py-18">
+        <h2 className="max-w-2xl text-balance font-display text-3xl font-semibold text-primary-foreground sm:text-4xl">
           {title}
         </h2>
         <p className="max-w-xl text-base leading-relaxed text-primary-foreground/85 sm:text-lg">

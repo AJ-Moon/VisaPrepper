@@ -29,12 +29,13 @@ export default function ContactPage() {
           description="Need help choosing a package or using your account? Send us a message."
         />
 
-        <div className="mx-auto mt-10 max-w-md rounded-2xl border border-border bg-surface p-6">
+        <div className="mt-9 grid gap-5 md:grid-cols-2">
+        <div className="min-w-0 rounded-3xl border border-border bg-surface p-6 shadow-sm sm:p-8">
           <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-marigold-soft">
             <Mail className="h-5 w-5 text-primary" aria-hidden="true" />
           </span>
-          <p className="mt-4 text-sm font-semibold text-foreground">Email us</p>
-          <a href={`mailto:${CONTACT_EMAIL}`} className="mt-1 block text-lg font-medium text-teal hover:text-primary-hover">
+          <h2 className="mt-4 font-display text-2xl font-semibold text-primary">Email us</h2>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="mt-1 block break-all text-lg font-medium text-teal hover:text-primary-hover">
             {CONTACT_EMAIL}
           </a>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
@@ -43,13 +44,14 @@ export default function ContactPage() {
             faster.
           </p>
         </div>
-        <div data-help-clearance className="mx-auto mt-6 max-w-md rounded-2xl border bg-sage-soft p-6">
-          <h2 className="font-semibold">Help on WhatsApp</h2>
+        <div data-help-clearance className="min-w-0 rounded-3xl border bg-sage-soft p-6 shadow-sm sm:p-8">
+          <h2 className="font-display text-2xl font-semibold text-primary">Help on WhatsApp</h2>
           <p className="mt-2 text-lg font-semibold text-primary">{WHATSAPP_NUMBER}</p>
           <div className="mt-3"><WhatsAppButton /></div>
           <p className="mt-4 text-sm leading-relaxed">Do not send passports, bank statements or payment details through WhatsApp. Use the secure app for documents.</p>
         </div>
-        <div className="mx-auto mt-8 max-w-md">
+        </div>
+        <div className="mt-8 max-w-md">
           <h2 className="font-semibold">Follow @visaprepper</h2>
           <p className="mt-2 text-sm text-muted-foreground">Preparation tips and news about new countries and languages.</p>
           <div className="mt-4 flex flex-wrap gap-5">{SOCIAL_LINKS.map((link) => <a className="text-sm font-medium text-teal underline underline-offset-4" key={link.label} href={link.href} rel="noopener noreferrer">{link.label}</a>)}</div>

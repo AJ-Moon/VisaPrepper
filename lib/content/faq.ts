@@ -1,3 +1,4 @@
+import { RELEASE, SHOW_INTERNATIONAL, SHOW_PREVIEW, US_INTERVIEW_LANGUAGES } from "@/lib/config/marketing-release";
 import type { FaqEntry } from "@/lib/seo/json-ld";
 export const HOMEPAGE_FAQ: FaqEntry[] = [
  {question:"Will Visa Prepper help me get my visa?",answer:"We help you prepare for the interview and find what to improve. The visa authority makes the decision. We do not guarantee approval."},
@@ -13,3 +14,23 @@ export const HOMEPAGE_FAQ: FaqEntry[] = [
  {question:"Can I get a refund?",answer:"Refunds apply to verified service or billing failures. We do not offer refunds simply because you change your mind or do not like the product when it works as described. If a genuine failure cannot be resolved, a full or partial refund applies to the affected service. Read our Refund Policy at visaprepper.com/refund-policy, or contact hello@visaprepper.com. Your rights under applicable law are unaffected."},
  {question:"What about privacy?",answer:"Share only what you need for practice. Do not send visa documents through the partner form. Read our Privacy Policy for data use and deletion requests."},
 ];
+
+
+export function getHomepageFaq(): FaqEntry[] {
+  if (!SHOW_PREVIEW && !SHOW_INTERNATIONAL && !RELEASE.spanish) return HOMEPAGE_FAQ;
+  return HOMEPAGE_FAQ.map(item => {
+    if (SHOW_PREVIEW && item.question === "Are AI video interviews free?") return {
+      ...item,
+      answer: "Eligible U.S. applicants can try a free interview preview before buying. Complete interviews and their detailed reports are included in the paid package.",
+    };
+    if (SHOW_PREVIEW && item.question === "Can I start before paying for interviews?") return {
+      ...item,
+      answer: "Yes. Eligible U.S. applicants can try the interview preview or use one separate free U.S. Document Check. Choose a paid plan when you want complete interviews and detailed coaching.",
+    };
+    if (item.question === "Which destinations and languages are supported?") return {
+      ...item,
+      answer: `U.S. interview practice is available to eligible applicants worldwide in ${US_INTERVIEW_LANGUAGES}. ${SHOW_INTERNATIONAL ? "Full application reviews for supported UK and European routes are paid. Eligibility depends on your route and applicant circumstances." : "Supported international interviews are in English."}`,
+    };
+    return item;
+  });
+}

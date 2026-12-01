@@ -509,3 +509,40 @@ footer a:not(:has(img)):hover {
   .feature-card-accent { transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
   .feature-card-accent:hover { border-color: var(--vp-marigold-ink); }
 }
+
+/* Shared brand surfaces for the destination experience */
+.brand-hero {
+  background:
+    radial-gradient(ellipse at 84% 9%, rgb(156 175 150 / 31%), transparent 44%),
+    radial-gradient(ellipse at 8% 87%, rgb(245 184 65 / 12%), transparent 47%),
+    var(--vp-background);
+}
+
+.interview-stage,
+.proof-stage {
+  background: radial-gradient(ellipse at 95% 0%, #245d4c, transparent 72%), var(--vp-primary-hover);
+}
+
+.bookend-shell h1,
+.bookend-shell h2 {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brand-hero .interview-stage {
+    animation: stage-reveal 420ms ease-out both;
+  }
+  @keyframes stage-reveal {
+    from { opacity: .82; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (max-width: 63.999rem) {
+  /* The narrow layout needs the help rail, but the tap target can dock on the right. */
+  .help-rail {
+    display: flex;
+    justify-content: end;
+    padding-inline-end: max(1rem, env(safe-area-inset-right));
+  }
+}

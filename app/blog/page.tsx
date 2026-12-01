@@ -29,12 +29,14 @@ export default function BlogIndexPage() {
       </Container>
 
       <Container className="py-10 sm:py-14">
+        <div className="brand-hero rounded-3xl border border-primary/10 p-6 sm:p-9">
         <SectionHeading
           titleAs="h1"
           eyebrow="Free preparation tips"
           title="Prepare your U.S. visa answers, one step at a time."
           description="Free guidance for readers worldwide: understand your documents, practice specific answers and prepare for follow-up questions. Choose a topic or explore a country guide."
         />
+        </div>
         <section className="mt-10" aria-labelledby="country-guides">
           <h2 id="country-guides" className="font-display text-2xl font-semibold">Country-specific guidance</h2>
           <p className="mt-3 text-muted-foreground">Looking for an interview practice app? Explore <Link href="/visa-interview-practice" className="text-primary underline">AI video interview practice</Link>, or see preparation for <Link href="/visa-interview-practice/india" className="text-primary underline">India</Link> and <Link href="/visa-interview-practice/pakistan" className="text-primary underline">Pakistan</Link>.</p>
