@@ -1,8 +1,8 @@
 import { Check, FileText, ListChecks, MessageSquareWarning, Sparkles, Video } from "lucide-react";
 
 const fixes = [
-  { icon: MessageSquareWarning, label: "Your answer", detail: "“My father is sponsoring me.”", action: "Business income and savings are mentioned" },
-  { icon: FileText, label: "Funding explanation", detail: "Who will pay is clear. How the funds cover the costs needs explaining.", action: "Compare available funds with tuition and living costs" },
+  { icon: MessageSquareWarning, label: "Your answer", detail: "“My father is sponsoring me.”", action: "You named your sponsor" },
+  { icon: FileText, label: "Funding explanation", detail: "Who will pay is clear. How the funds cover the costs needs explaining.", action: "Explain what funds are available to cover your costs" },
   { icon: ListChecks, label: "Next practice step", detail: "Funding source → amount available → how funds will be used", action: "Use your own truthful facts and documents" },
 ];
 

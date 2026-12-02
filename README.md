@@ -126,3 +126,15 @@ npm run test:site -- http://127.0.0.1:3022 --review
 The review shows v2 signup links as previews on the marketing `/start` page. If the isolated commercial app is already running, optionally set `MARKETING_LOCAL_APP_ORIGIN=http://localhost:5190` when starting the marketing server to enable a local continuation. The review only accepts a loopback app origin.
 
 The production switches in `.env.example` all default off. Enable `MARKETING_HANDOFF_V2_ENABLED` only once the app's v2 links and destination confirmation are released. Preview, Spanish, UK/Europe and package switches remain separate. Paid v2 offers require matching public app terms through `MARKETING_APP_API_ORIGIN`. International route links require both a matching app-enabled category and the exact pair in `MARKETING_INTERNATIONAL_ROUTES` (for example `GB:GB_STUDENT`). Spain, Netherlands and Switzerland appear in the local catalog for review. Their exact routes remain blocked from app continuation under the current contract. The 57 public sitemap URLs are unchanged.
+
+#### Spain, Netherlands and Switzerland release
+
+After the app contract confirms these destinations, remove `appBlocked: true` only from the approved Spain (`ES`), Netherlands (`NL`) and Switzerland (`CH`) entries in `lib/config/handoff.ts`. Keep these routes blocked until signup and exact category selection have been verified in the app. An environment change by itself cannot bypass this check.
+
+Then append the approved pairs to the existing comma-separated `MARKETING_INTERNATIONAL_ROUTES` value:
+
+```text
+ES:SCHENGEN_TOURISM,ES:SCHENGEN_BUSINESS,ES:SCHENGEN_FAMILY_VISIT,NL:SCHENGEN_TOURISM,NL:SCHENGEN_BUSINESS,NL:SCHENGEN_FAMILY_VISIT,CH:SCHENGEN_TOURISM,CH:SCHENGEN_BUSINESS,CH:SCHENGEN_FAMILY_VISIT
+```
+
+Public route visibility requires `MARKETING_HANDOFF_V2_ENABLED=true`, `MARKETING_INTERNATIONAL_ENABLED=true` and `MARKETING_APP_API_ORIGIN` pointing to the approved HTTPS app API origin. Its `/api/public/offering` must report `documents_available: true` and list the respective `SCHENGEN_*` codes in `enabled_visas`. Package CTAs additionally require `MARKETING_PACKAGES_V2_ENABLED=true`, `checkout_available: true` and matching enabled `review_1` and/or `review_3` package terms. Leave the app's applicant and route eligibility checks in place.

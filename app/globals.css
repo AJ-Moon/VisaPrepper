@@ -540,7 +540,9 @@ footer a:not(:has(img)):hover {
 }
 
 @media (max-width: 63.999rem) {
-  /* The narrow layout needs the help rail, but the tap target can dock on the right. */
+  .help-rail[data-clearance="true"]:not(:focus-within) { visibility: hidden; }
+
+  /* Keep the help control clear of mobile purchase, route and support controls. */
   .help-rail {
     display: flex;
     justify-content: end;

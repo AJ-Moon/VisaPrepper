@@ -35,10 +35,12 @@ export const REVIEW_ROUTES: readonly ReviewRoute[] = [
   }))),
 ];
 
+export type ReviewPackage = "review_1" | "review_3";
+
 export type Handoff =
   | { destination: "US"; category?: UsCategory; intent: "documents" | "preview"; package?: never; promo?: never }
   | { destination: "US"; category?: UsCategory; intent: "interview"; package?: "essential" | "launch"; promo?: string }
-  | { destination: InternationalDestination; category: string; intent: "review"; package?: "review_1" | "review_3"; promo?: string };
+  | { destination: InternationalDestination; category: string; intent: "review"; package?: ReviewPackage; promo?: string };
 
 export function cleanPromo(value?: string | null) {
   const code = value?.trim().toUpperCase();

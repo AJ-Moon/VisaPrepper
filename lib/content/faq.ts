@@ -1,35 +1,69 @@
-import { SHOW_INTERNATIONAL, SHOW_PREVIEW, US_INTERVIEW_LANGUAGES } from "@/lib/config/marketing-release";
+import { DESTINATION_OFFERS as offers, PACKAGE_VALIDITY_DAYS } from "@/lib/config/destination-offers";
+import { DESTINATION_NAMES, type ReviewRoute } from "@/lib/config/handoff";
+import { SHOW_INTERNATIONAL, SHOW_PACKAGES, SHOW_PREVIEW, US_INTERVIEW_LANGUAGES } from "@/lib/config/marketing-release";
 import type { FaqEntry } from "@/lib/seo/json-ld";
-export const HOMEPAGE_FAQ: FaqEntry[] = [
- {question:"Will Visa Prepper help me get my visa?",answer:"We help you prepare for the interview and find what to improve. The visa authority makes the decision. We do not guarantee approval."},
- {question:"Can I start before paying for interviews?",answer:"Yes. Eligible users can start with one free document check, a personalised checklist and free preparation guides. You can also view a sample report on this website. Choose the $44 video interview package only when you want more practice; video interviews are not included in the free option."},
- {question:"What if my first practice interview goes badly?",answer:"Your first practice shows you what needs work. You receive a report with feedback on your answer clarity and consistency, plus personalised tips. Use your remaining interviews to work on those areas. Complete includes six interviews total. Your first attempt does not have to be perfect. A practice score is not a visa decision."},
- {question:"Are AI video interviews free?",answer:"No. Free access includes one document check, a personalised document checklist and preparation guides. Complete AI video interviews are included in the $44 package."},
- {question:"What do I get for $44?",answer:"Six complete AI video interviews, ten document checks, personalised practice tips, and results showing answer clarity and consistency problems. You have 90 days from purchase to use the package."},
- {question:"Does the AI use my documents?",answer:"Yes. It can ask questions based on the information you provide. It can point out answers that may not match."},
- {question:"What happens after six interviews?",answer:"You can buy the same package again. There is no monthly subscription. Earlier purchases keep their original terms."},
- {question:"Which destinations and languages are supported?",answer:`U.S. interview practice is available in ${US_INTERVIEW_LANGUAGES}. UK and European routes have country-specific eligibility.`},
- {question:"Will I pay in rupees or taka?",answer:"Packages are priced in USD. Check the final currency and total before paying. Your bank may apply its own fees. We do not show estimated conversions."},
- {question:"Where do I sign up?",answer:"Preparation and document-check buttons open the secure application entry. Sign in or create an account there, then choose document review or an interview package. Existing signed-in users follow the app's own landing flow."},
- {question:"Can I get a refund?",answer:"Refunds apply to verified service or billing failures. We do not offer refunds simply because you change your mind or do not like the product when it works as described. If a genuine failure cannot be resolved, a full or partial refund applies to the affected service. Read our Refund Policy at visaprepper.com/refund-policy, or contact hello@visaprepper.com. Your rights under applicable law are unaffected."},
- {question:"What about privacy?",answer:"Share only what you need for practice. Do not send visa documents through the partner form. Read our Privacy Policy for data use and deletion requests."},
-];
 
+export function getHomepageFaq({ essential, complete, single, three, routes }: {
+  essential: boolean;
+  complete: boolean;
+  single: boolean;
+  three: boolean;
+  routes: ReviewRoute[];
+}): FaqEntry[] {
+  const destinations = [...new Set(routes.filter(route => !route.appBlocked).map(route => DESTINATION_NAMES[route.destination]))];
+  const showReviews = SHOW_INTERNATIONAL && destinations.length > 0;
+  const usPlans = [
+    ...(SHOW_PACKAGES && essential ? [`Essential is $${offers.essential.price} and includes ${offers.essential.interviews} full AI interviews and ${offers.essential.checks} U.S. Document Checks.`] : []),
+    ...(!SHOW_PACKAGES || complete ? [`Complete is $${offers.complete.price} and includes ${offers.complete.interviews} full AI interviews and ${offers.complete.checks} U.S. Document Checks.`] : []),
+  ];
+  const reviewPlans = [
+    ...(single ? [`Single Review is $${offers.single.price}.`] : []),
+    ...(three ? [`Three Reviews is $${offers.three.price}.`] : []),
+  ];
 
-export function getHomepageFaq(): FaqEntry[] {
-  return HOMEPAGE_FAQ.map(item => {
-    if (SHOW_PREVIEW && item.question === "Are AI video interviews free?") return {
-      ...item,
-      answer: "Eligible U.S. applicants can try a free interview preview before buying. Complete interviews and their detailed reports are paid.",
-    };
-    if (SHOW_PREVIEW && item.question === "Can I start before paying for interviews?") return {
-      ...item,
-      answer: "Yes. Eligible U.S. applicants can try the interview preview or use one separate free U.S. Document Check. Choose a paid plan when you want complete interviews and detailed coaching.",
-    };
-    if (item.question === "Which destinations and languages are supported?") return {
-      ...item,
-      answer: `U.S. interview practice is available to eligible applicants worldwide in ${US_INTERVIEW_LANGUAGES}. ${SHOW_INTERNATIONAL ? "Full application reviews for supported UK and European routes are paid. Eligibility depends on your route and applicant circumstances." : "UK and European routes have country-specific eligibility."}`,
-    };
-    return item;
-  });
+  return [
+    {
+      question: "What can I try for free?",
+      answer: SHOW_PREVIEW
+        ? "Eligible U.S. applicants can try one free AI interview preview with feedback and use one separate free U.S. Document Check. Full interviews and detailed coaching reports come with paid plans."
+        : "Eligible U.S. applicants can use one free Document Check, read the preparation guides and view sample reports. Full AI interviews and detailed coaching reports come with paid plans.",
+    },
+    {
+      question: "What’s included in the U.S. preparation plans?",
+      answer: [...usPlans, usPlans.length ? "Prices are in USD. Full interviews include personalised feedback and coaching." : "See the pricing page for available plans."].join(" "),
+    },
+    ...(showReviews ? [{
+      question: "How do UK and European Application Reviews work?",
+      answer: ["One paid review compares documents for one supported visa application. You’ll see missing, unclear or inconsistent details and what to check next. The checklist and sample report are free.",
+        ...reviewPlans, ...(reviewPlans.length ? ["Prices are in USD."] : [])].join(" "),
+    }] : []),
+    {
+      question: "Which destinations and interview languages are supported?",
+      answer: `Eligible applicants worldwide can prepare for supported U.S. visa categories. U.S. interview practice is available in ${US_INTERVIEW_LANGUAGES}.${showReviews ? ` Application Reviews cover supported categories in ${new Intl.ListFormat("en").format(destinations)} for eligible Pakistani and Indian applicants who live in and apply from their own country.` : " UK and European routes have country-specific eligibility."}`,
+    },
+    {
+      question: "Can I prepare more than one application?",
+      answer: "Yes. You can keep separate applications in the same account. Select the application you want to work on before starting an interview, check or review.",
+    },
+    {
+      question: "How long are paid credits valid?",
+      answer: `Paid credits are valid for ${PACKAGE_VALIDITY_DAYS} days from purchase. Packages are one-time purchases without automatic renewal. Earlier purchases keep their original terms.`,
+    },
+    {
+      question: "Does the AI use my application details?",
+      answer: "Yes. The interviewer can ask questions based on the details you provide. Your feedback can point out where an answer needs clarification or differs from those details.",
+    },
+    {
+      question: "Will Visa Prepper help me get my visa?",
+      answer: "We help you prepare and find what to improve. The visa authority makes the decision. We do not guarantee approval.",
+    },
+    {
+      question: "Can I get a refund?",
+      answer: "Refunds apply to verified service or billing failures. We do not offer refunds simply because you change your mind or do not like the product when it works as described. If a genuine failure cannot be resolved, a full or partial refund applies to the affected service. Read our Refund Policy at visaprepper.com/refund-policy, or contact hello@visaprepper.com. Your rights under applicable law are unaffected.",
+    },
+    {
+      question: "What about privacy?",
+      answer: "Share only what you need for practice. Do not send visa documents through the partner form. Read our Privacy Policy for data use and deletion requests.",
+    },
+  ];
 }

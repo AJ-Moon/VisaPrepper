@@ -1,4 +1,4 @@
-import { US_INTERVIEW_LANGUAGES } from "@/lib/config/marketing-release";
+import { SHOW_INTERNATIONAL, US_INTERVIEW_LANGUAGES } from "@/lib/config/marketing-release";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
@@ -9,13 +9,14 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { BlogPostHeader } from "@/components/blog/BlogPostHeader";
 import { TableOfContents } from "@/components/blog/TableOfContents";
 import { RelatedPosts } from "@/components/blog/RelatedPosts";
-import { mdxComponents } from "@/components/blog/mdx-components";
+import { getMdxComponents } from "@/components/blog/mdx-components";
 import { FAQAccordion } from "@/components/faq/FAQAccordion";
 import { CTASection } from "@/components/marketing/CTASection";
 import { JsonLd, buildArticleJsonLd } from "@/lib/seo/json-ld";
 import { getAllPostSlugs, getPostBySlug, getRelatedPosts } from "@/lib/content/posts";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { SITE_URL } from "@/lib/config/site";
+import { US_CATEGORIES, type UsCategory } from "@/lib/config/handoff";
 
 export function generateStaticParams() {
   return getAllPostSlugs().map((slug) => ({ slug }));
@@ -58,6 +59,10 @@ export default async function BlogPostPage({
 
   const related = getRelatedPosts(post.slug, post.tags);
   const bangladeshGuide = post.market === "bangladesh";
+  const europe = slug === "schengen-visa-rejection-rate-pakistan-2025";
+  const category: UsCategory | undefined = slug === "spouse-visa-interview-questions-ir1-cr1"
+    ? US_CATEGORIES["family-immigrant"]
+    : (Object.entries(US_CATEGORIES) as [string, UsCategory][]).find(([prefix]) => slug.startsWith(`${prefix}-`))?.[1];
 
   return (
     <>
@@ -91,7 +96,7 @@ export default async function BlogPostPage({
             <div className="prose-vp article-prose mt-8">
               <MDXRemote
                 source={post.content}
-                components={mdxComponents}
+                components={getMdxComponents(category)}
                 options={{
                   mdxOptions: {
                     remarkPlugins: [remarkGfm],
@@ -128,8 +133,14 @@ export default async function BlogPostPage({
       </Container>
 
       <CTASection
-        title="Ready to practice your own answers?"
-        description="Eligible U.S. visa applicants worldwide can start with one free Document Check. Confirm your destination and use your actual applicant details in the app."
+        title={europe ? "Prepare your Schengen application." : "Ready to practice your own answers?"}
+        description={europe
+          ? SHOW_INTERNATIONAL
+            ? "Explore what a review can check across your application and supporting documents, and confirm that your route is supported."
+            : "Read the checklist to prepare your application and supporting documents."
+          : "Eligible U.S. visa applicants worldwide can start with one free Document Check. Confirm your destination and use your actual applicant details in the app."}
+        europe={europe}
+        category={category}
       />
     </>
   );

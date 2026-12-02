@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ComponentPropsWithoutRef } from "react";
 import { cn } from "@/lib/utils/cn";
 
 type ButtonVariant = "primary" | "accent" | "secondary" | "outline" | "ghost";
@@ -27,6 +28,19 @@ type CommonProps = {
   className?: string;
 };
 
+function buttonClasses(variant: ButtonVariant, size: ButtonSize, className?: string) {
+  return cn(
+    "inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-full text-center font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-teal focus-visible:outline-offset-2",
+    variantClasses[variant],
+    sizeClasses[size],
+    className,
+  );
+}
+
+export function Button({ variant = "primary", size = "md", className, type = "button", ...props }: CommonProps & ComponentPropsWithoutRef<"button">) {
+  return <button {...props} type={type} className={buttonClasses(variant, size, className)} />;
+}
+
 type LinkButtonProps = CommonProps & {
   href: string;
   external?: boolean;
@@ -44,12 +58,7 @@ export function LinkButton({
   "data-intent": dataIntent,
   "data-v2-handoff": dataHandoff,
 }: LinkButtonProps) {
-  const classes = cn(
-    "inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-full text-center font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-teal focus-visible:outline-offset-2",
-    variantClasses[variant],
-    sizeClasses[size],
-    className
-  );
+  const classes = buttonClasses(variant, size, className);
 
   if (external || href.startsWith("http")) {
     return (

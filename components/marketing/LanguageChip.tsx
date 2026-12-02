@@ -7,10 +7,12 @@ export function LanguageChip({
   locale,
   size = "md",
   onCharcoal = false,
+  showStatus = true,
 }: {
   locale: Locale;
   size?: "sm" | "md";
   onCharcoal?: boolean;
+  showStatus?: boolean;
 }) {
   const script = NATIVE_SCRIPT_BY_LOCALE[locale.code];
 
@@ -26,7 +28,7 @@ export function LanguageChip({
         lang={locale.code}
         dir={script?.dir}
         className={cn(
-          size === "md" ? "text-sm" : "text-xs",
+          size === "md" || !showStatus ? "text-sm" : "text-xs",
           "font-medium",
           onCharcoal ? "text-on-charcoal" : "text-foreground",
           script?.className
@@ -34,11 +36,11 @@ export function LanguageChip({
       >
         {locale.nativeLabel}
       </span>
-      {locale.status === "coming-soon" ? (
+      {showStatus && (locale.status === "coming-soon" ? (
         <Badge tone={onCharcoal ? "on-charcoal" : "neutral"}>Coming soon</Badge>
       ) : (
         <Badge tone="primary">Available</Badge>
-      )}
+      ))}
     </span>
   );
 }

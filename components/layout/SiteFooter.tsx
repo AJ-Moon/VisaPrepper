@@ -1,6 +1,6 @@
 import { PaymentTrust } from "@/components/marketing/PaymentTrust";
 import { DESTINATION_LINKS } from "@/lib/config/destination-offers";
-import { SITE_INTERVIEW_LOCALES, SHOW_INTERNATIONAL, RELEASE } from "@/lib/config/marketing-release";
+import { SITE_INTERVIEW_LOCALES, SHOW_INTERNATIONAL } from "@/lib/config/marketing-release";
 import Link from "next/link";
 import { SOCIAL_LINKS } from "@/lib/config/offering";
 import { Container } from "@/components/layout/Container";
@@ -15,11 +15,17 @@ import {
   WHATSAPP_NUMBER,
 } from "@/lib/config/site";
 
+const resourcePaths = new Set(["/blog", "/#faq", "/languages", "/visa-interview-practice/india", "/visa-interview-practice/pakistan"]);
+const companyPaths = new Set(["/partners", "/contact"]);
+const productLinks = FOOTER_PRODUCT_LINKS.filter(link => !resourcePaths.has(link.href) && !companyPaths.has(link.href));
+const resourceLinks = FOOTER_PRODUCT_LINKS.filter(link => resourcePaths.has(link.href));
+const companyLinks = FOOTER_PRODUCT_LINKS.filter(link => companyPaths.has(link.href));
+
 export function SiteFooter() {
   return (
     <footer data-help-clearance className="bg-charcoal-800 text-on-charcoal">
-      <Container className="grid gap-10 py-14 sm:py-16 md:grid-cols-[1.3fr_1fr_1fr]">
-        <div className="max-w-sm">
+      <Container className="grid grid-cols-2 gap-x-5 gap-y-8 py-12 sm:gap-x-8 sm:py-16 lg:grid-cols-[1.35fr_1fr_0.9fr_0.95fr]">
+        <div className="col-span-full max-w-sm lg:col-span-1">
           <Logo onCharcoal />
           <p className="mt-4 text-sm leading-relaxed text-on-charcoal-muted">
             Complete AI video visa interviews built around your own application.
@@ -27,14 +33,14 @@ export function SiteFooter() {
           <p className="mt-6 text-sm text-on-charcoal-muted">
             U.S. visa preparation for applicants worldwide. UK and European routes have country-specific eligibility.
           </p>
-          <ul className="mt-5 flex flex-wrap gap-2">
+          <p className="mt-5 text-sm font-semibold text-on-charcoal">U.S. interview languages</p>
+          <ul className="mt-2 flex flex-wrap gap-2">
             {SITE_INTERVIEW_LOCALES.map((locale) => (
               <li key={locale.code}>
-                <LanguageChip locale={locale} size="sm" onCharcoal />
+                <LanguageChip locale={locale} size="sm" onCharcoal showStatus={false} />
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-xs leading-relaxed text-on-charcoal-muted">English for supported U.S. interviews. {RELEASE.spanish ? "Urdu, Hindi and Spanish" : "Urdu and Hindi"} for U.S. interviews.</p>
           <nav aria-label="Social media" className="mt-6 flex flex-wrap gap-4">
             {SOCIAL_LINKS.map((link) => <a key={link.label} href={link.href} rel="noopener noreferrer" className="text-sm text-on-charcoal-muted underline-offset-4 hover:text-on-charcoal hover:underline">{link.label}</a>)}
           </nav>
@@ -45,7 +51,7 @@ export function SiteFooter() {
           <h2 className="footer-heading text-sm font-semibold text-on-charcoal">Product</h2>
           <ul className="mt-4 space-y-3">
             {SHOW_INTERNATIONAL && <><li><Link href={DESTINATION_LINKS.uk} className="text-sm text-on-charcoal-muted hover:text-on-charcoal">UK application review</Link></li><li><Link href={DESTINATION_LINKS.schengen} className="text-sm text-on-charcoal-muted hover:text-on-charcoal">Schengen application review</Link></li></>}
-            {FOOTER_PRODUCT_LINKS.map((link) => (
+            {productLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
@@ -59,6 +65,13 @@ export function SiteFooter() {
         </div>
 
         <div>
+          <h2 className="footer-heading text-sm font-semibold text-on-charcoal">Guides and support</h2>
+          <ul className="mt-4 space-y-3">
+            {resourceLinks.map(link => <li key={link.href}><Link href={link.href} className="text-sm text-on-charcoal-muted hover:text-on-charcoal">{link.href === "/blog" ? "Free Guides" : link.label}</Link></li>)}
+          </ul>
+        </div>
+
+        <div className="col-span-full lg:col-span-1">
           <h2 className="footer-heading text-sm font-semibold text-on-charcoal">Company</h2>
           <ul className="mt-4 space-y-3">
             <li>
@@ -69,7 +82,7 @@ export function SiteFooter() {
                 About
               </Link>
             </li>
-            {FOOTER_LEGAL_LINKS.map((link) => (
+            {[...companyLinks, ...FOOTER_LEGAL_LINKS].map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
@@ -82,7 +95,7 @@ export function SiteFooter() {
             <li>
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="text-sm text-on-charcoal-muted transition-colors hover:text-on-charcoal"
+                className="text-sm text-on-charcoal-muted [overflow-wrap:anywhere] transition-colors hover:text-on-charcoal"
               >
                 {CONTACT_EMAIL}
               </a>

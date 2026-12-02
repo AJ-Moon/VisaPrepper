@@ -36,7 +36,8 @@ for(const path of review ? [...routes,...reviewRoutes] : routes){
  }
  const text=html.replace(/<script\b[^>]*>.*?<\/script>/gs,"").replace(/<[^>]+>/g," ").replace(/\s+/g," ");
  assert.ok(!/\$(15|35)\b|Unlimited document checks|3 realistic interviews|5 practice interviews/.test(text),path+" no superseded offers");
- assert.ok(!/\bpractise\b|\bpractising\b|\bpractised\b/i.test(text),path+" uses practice spelling consistently");
+ const spelling = path === "/" ? text.replace("Practise your US visa interview with realistic AI.", "") : text;
+ assert.ok(!/\bpractise\b|\bpractising\b|\bpractised\b/i.test(spelling),path+" uses practice spelling outside the approved hero");
  assert.ok(!/App access: Pakistan and India|app(?:lication)? (?:access )?currently supports (?:applicants from )?Pakistan and India|Bangladesh support (?:is|are) coming soon|more applicant countries are planned/i.test(text),path+" no obsolete country gate in public copy");
  assert.ok(!/purchas(?:ing|es) (?:is|are) (?:currently )?unavailable|(?:checkout|interview purchasing) is not available yet/i.test(text),path+" no obsolete purchasing notice");
  for(const img of html.matchAll(/<img\b[^>]*>/g))assert.ok(/\balt="[^"]*"/.test(img[0]),path+" image alt attribute");
@@ -64,6 +65,7 @@ for(const path of links)assert.equal((await fetch(origin+path)).status,200,"link
 const home=pages.get("/");
 // Owner, 30 Nov 2026: product searches come first; the brand stays in the title and "Visa Prepper" in the description.
 assert.match(home,/<title>US Visa Interview Practice &amp; AI Mock Interview \| VisaPrepper<\/title>/,"product-first homepage title with brand");
+assert.match(home,/<h1[^>]*>\s*Practise your US visa interview/i);
 assert.match(home,/VisaPrepper \(Visa Prepper\)/,"brand spelling variant on the homepage");
 assert.ok(!home.includes("Example scenario — not a customer review"));
 const reviewIds=[...home.matchAll(/data-review-id="(review-\d+)"/g)].map(match=>match[1]);

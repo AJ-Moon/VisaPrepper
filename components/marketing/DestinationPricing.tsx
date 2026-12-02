@@ -50,7 +50,18 @@ function UsV2Pricing({ essential, complete, offerCheckedAt, category }: { essent
 }
 
 function InternationalPricing({ readiness, selectedRoute }: { readiness: Awaited<ReturnType<typeof getCommercialReadiness>>; selectedRoute?: string }) {
-  const canShowPlans = readiness.routes.length > 0 && (readiness.single || readiness.three);
+  const plans = readiness.routes.length > 0 ? [
+    ...(readiness.single ? [{
+      ...offers.single,
+      description: "For a first review of one application set.",
+      items: [`${offers.single.reviews} review of relevant documents together`, "Consistency and completeness findings with next steps", `${offers.single.validityDays}-day validity`],
+    }] : []),
+    ...(readiness.three ? [{
+      ...offers.three,
+      description: "Room to revise your documents and request another review.",
+      items: [`${offers.three.reviews} review allowances`, "Recheck an updated document set using another review", `${offers.three.validityDays}-day validity`],
+    }] : []),
+  ] : [];
   return (
     <>
       <h2 className="font-display text-2xl font-semibold">UK and European application reviews</h2>
@@ -62,17 +73,8 @@ function InternationalPricing({ readiness, selectedRoute }: { readiness: Awaited
         <Link className="underline underline-offset-4" href={DESTINATION_LINKS.schengen}>Schengen short stay</Link>
         <Link className="underline underline-offset-4" href={DESTINATION_LINKS.national}>European national routes</Link>
       </nav>
-      <ReviewRoutePicker key={selectedRoute ?? "review"} initialRoute={selectedRoute} routes={readiness.routes} localReview={RELEASE.localReview} renderPlans={canShowPlans ? {
-        singleReady: readiness.single, threeReady: readiness.three,
-        single: <PlanCard name={offers.single.name} price={offers.single.price}
-          description="For a first review of one application set."
-          items={[`${offers.single.reviews} review of relevant documents together`, "Consistency and completeness findings with next steps", `${offers.single.validityDays}-day validity`]} />,
-        three: <PlanCard featured name={offers.three.name} price={offers.three.price}
-          description="Room to revise your documents and request another review."
-          items={[`${offers.three.reviews} review allowances`, "Recheck an updated document set using another review", `${offers.three.validityDays}-day validity`]} />,
-      } : undefined} />
-      {canShowPlans && <PaymentTrust className="mt-5" />}
-      {!canShowPlans && readiness.routes.length > 0 && <p className="mt-4 text-sm text-muted-foreground">Review purchase options are currently unavailable.</p>}
+      <ReviewRoutePicker key={selectedRoute ?? "review"} initialRoute={selectedRoute} routes={readiness.routes} localReview={RELEASE.localReview} plans={plans} />
+      {plans.length > 0 && <PaymentTrust className="mt-5" />}
     </>
   );
 }
