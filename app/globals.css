@@ -209,6 +209,7 @@ body {
 .prose-vp {
   color: var(--color-foreground);
   max-width: 68ch;
+  overflow-wrap: anywhere;
 }
 
 .prose-vp h2 {

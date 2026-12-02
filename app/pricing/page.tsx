@@ -4,7 +4,7 @@ import { SHOW_INTERNATIONAL, SHOW_PACKAGES } from "@/lib/config/marketing-releas
 import { Container } from "@/components/layout/Container";
 import { Pricing } from "@/components/marketing/Pricing";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-export const metadata = buildPageMetadata({title:"Pricing: Six Interviews for $44 USD",description:"One free document check, or six AI interviews and ten document checks for $44 USD. One payment. 90 days to practice. No subscription.",path:"/pricing"});
+export const metadata = buildPageMetadata({title:SHOW_PACKAGES ? "Visa Preparation Plans and Pricing" : "Pricing: Six Interviews for $44 USD",description:SHOW_PACKAGES ? "Compare one-time U.S. interview and document check plans. Start with free preparation and choose a paid plan when you need more practice." : "One free document check, or six AI interviews and ten document checks for $44 USD. One payment. 90 days to practice. No subscription.",path:"/pricing"});
 export default async function PricingPage({ searchParams }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {

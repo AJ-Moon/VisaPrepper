@@ -31,8 +31,8 @@ export default function RefundPolicyPage() {
           <p>A refund may apply when we verify a genuine failure on Visa Prepper&apos;s side, such as:</p>
           <ul>
             <li>You were charged, but your purchased package or credits were not provided.</li>
-            <li>A technical failure prevents you from using a paid feature or receiving the interview report included in your purchase.</li>
-            <li>A failed interview or document check incorrectly uses a credit and we cannot restore it or provide the affected service.</li>
+            <li>A technical failure prevents you from using a paid feature or receiving a report included in your purchase.</li>
+            <li>A failed interview, document check or application review incorrectly uses a credit and we cannot restore it or provide the affected service.</li>
             <li>A billing error results in a duplicate or incorrect charge.</li>
           </ul>
           <p>We review the affected purchase and service records. Where possible, we first correct the problem, restore access or credits, or provide the missing service. If a verified service failure cannot be resolved within a reasonable time, a full or partial refund applies according to the part of your purchase affected. Verified duplicate or incorrect charges will be corrected.</p>
@@ -45,7 +45,7 @@ export default function RefundPolicyPage() {
             <li>Receiving a visa refusal, missing your real interview, or getting a result you hoped would be different.</li>
             <li>Not using your package or allowing its stated validity period to expire.</li>
             <li>Problems caused solely by your internet connection, device, browser permissions, camera or microphone.</li>
-            <li>Incorrect or incomplete information that you provide for your practice interview or document check.</li>
+            <li>Incorrect or incomplete information that you provide for your practice interview, document check or application review.</li>
           </ul>
           <p>If a feature is genuinely faulty or materially different from what was advertised, we review it as a service failure even if you also describe your experience as disappointing. Visa Prepper helps you prepare; it does not guarantee visa approval or a particular interview score.</p>
 

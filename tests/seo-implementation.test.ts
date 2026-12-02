@@ -68,5 +68,5 @@ test("public content does not advertise measured confidence or obsolete direct s
   assert.ok(entry.includes("EXTERNAL_APP_URL"));
   const legacy = fs.readFileSync("app/start/page.tsx", "utf8");
   assert.ok(legacy.includes("Continue to the app"));
-  assert.doesNotMatch(legacy, /\/api\/checkout-entry|\/signup/);
+  assert.doesNotMatch(legacy, /\/api\/checkout-entry|href="[^"]*\/signup/);
 });

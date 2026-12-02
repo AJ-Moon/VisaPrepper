@@ -5,9 +5,9 @@ export const US_CATEGORIES = {
 } as const;
 export type UsCategory = typeof US_CATEGORIES[keyof typeof US_CATEGORIES];
 
-const shortStay = [["TOURISM", "Tourism"], ["BUSINESS", "Business"], ["FAMILY_VISIT", "Family visit"]] as const;
-const national = [["STUDENT", "Student"], ["WORK", "Work"], ["FAMILY", "Family"]] as const;
-export const INTERNATIONAL_DESTINATIONS = ["GB", "FR", "IT", "DE", "ES", "NL", "CH"] as const;
+const shortStay = [["TOURISM", "Tourism"], ["BUSINESS", "Business"], ["FAMILY_VISIT", "Family/Friends Visit"]] as const;
+const national = [["STUDENT", "Student"], ["WORK", "Work & Employment"], ["FAMILY", "Family Reunion"]] as const;
+export const INTERNATIONAL_DESTINATIONS = ["GB", "FR", "DE", "IT", "ES", "NL", "CH"] as const;
 export type InternationalDestination = typeof INTERNATIONAL_DESTINATIONS[number];
 export const DESTINATION_NAMES: Record<InternationalDestination, string> = {
   GB: "United Kingdom", FR: "France", IT: "Italy", DE: "Germany", ES: "Spain", NL: "Netherlands", CH: "Switzerland",
@@ -22,10 +22,10 @@ export type ReviewRoute = {
 };
 
 export const REVIEW_ROUTES: readonly ReviewRoute[] = [
-  ...([["VISITOR", "Visitor"], ...national] as const).map(([code, label]): ReviewRoute => ({
+  ...([["VISITOR", "Standard Visitor"], ["STUDENT", "Student"], ["WORK", "Skilled Worker"], ["FAMILY", "Family"]] as const).map(([code, label]): ReviewRoute => ({
     destination: "GB", category: `GB_${code}`, label, kind: "uk",
   })),
-  ...(["FR", "IT", "DE"] as const).flatMap(destination => [
+  ...(["FR", "DE", "IT"] as const).flatMap(destination => [
     ...shortStay.map(([code, label]): ReviewRoute => ({ destination, category: `${destination}_${code}`, label, kind: "short-stay" })),
     ...national.map(([code, label]): ReviewRoute => ({ destination, category: `${destination}_${code}`, label, kind: "national" })),
   ]),
@@ -45,7 +45,7 @@ export function cleanPromo(value?: string | null) {
   return code && /^[A-Z0-9-]{1,32}$/.test(code) ? code : undefined;
 }
 
-export function parseSuggestion(params: URLSearchParams): Handoff | null {
+export function parseSuggestion(params: URLSearchParams, { includeStagedRoutes = false } = {}): Handoff | null {
   const destination = params.get("destination")?.toUpperCase();
   const category = params.get("category")?.toUpperCase();
   const intent = params.get("intent");
@@ -60,7 +60,7 @@ export function parseSuggestion(params: URLSearchParams): Handoff | null {
     }
     return null;
   }
-  const route = REVIEW_ROUTES.find(route => !route.appBlocked && route.destination === destination && route.category === category);
+  const route = REVIEW_ROUTES.find(route => (includeStagedRoutes || !route.appBlocked) && route.destination === destination && route.category === category);
   if (intent !== "review" || !route || (plan && plan !== "review_1" && plan !== "review_3")) return null;
   return { destination: route.destination, category: route.category, intent, package: plan === "review_1" || plan === "review_3" ? plan : undefined, promo: promo === "WELCOME25" ? undefined : promo };
 }
@@ -82,7 +82,7 @@ export function handoffUrl(suggestion: Handoff, options: {
   if (suggestion.category) params.set("category", suggestion.category);
   if (suggestion.package) params.set("package", suggestion.package);
   if (suggestion.promo) params.set("promo", suggestion.promo);
-  const clean = parseSuggestion(params);
+  const clean = parseSuggestion(params, { includeStagedRoutes: localReview });
   if (!clean) throw new Error("Incompatible app handoff");
   if (clean.promo) params.set("promo", clean.promo);
   else params.delete("promo");

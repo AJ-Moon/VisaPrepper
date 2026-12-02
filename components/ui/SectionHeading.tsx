@@ -22,7 +22,7 @@ export function SectionHeading({
       {eyebrow && (
         <p className="section-eyebrow mb-3 text-sm font-semibold uppercase tracking-wide text-teal">{eyebrow}</p>
       )}
-      <TitleTag className={cn("text-balance font-display text-3xl font-semibold leading-[1.14] tracking-[-0.022em] text-primary sm:text-4xl", titleClassName)}>
+      <TitleTag className={cn("font-display text-3xl font-semibold leading-tight text-foreground sm:text-4xl", titleClassName)}>
         {title}
       </TitleTag>
       {description && (

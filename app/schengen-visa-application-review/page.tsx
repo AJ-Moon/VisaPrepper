@@ -22,7 +22,8 @@ export async function generateMetadata() {
   return { ...pageMetadata, ...(RELEASE.localReview || routes.length === 0 ? { robots: { index: false, follow: false } } : {}) };
 }
 
-export default async function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<{ destination?: string; category?: string }> }) {
   if (!SHOW_INTERNATIONAL) notFound();
-  return <ReviewLanding route="schengen" releasedRoutes={await routesForPage()} />;
+  const { destination, category } = await searchParams;
+  return <ReviewLanding route="schengen" releasedRoutes={await routesForPage()} initialDestination={destination} initialRoute={destination && category ? `${destination}:${category}` : undefined} />;
 }

@@ -99,7 +99,7 @@ export default async function CountryPracticePage({ params }: Props) {
       <div className="mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-muted-foreground">
         <p>Free access includes one document check, a personalised checklist, guides and a sample report. Live AI video interviews are paid.</p>
         <p>One ${COMPLETE_OFFER.price} USD payment includes {COMPLETE_OFFER.interviews} complete AI video interviews and {COMPLETE_OFFER.checks} document checks, valid for {COMPLETE_OFFER.validityDays} days. Get answer clarity and consistency feedback plus tips after each attempt. <Link href="/pricing" className="font-semibold text-primary underline underline-offset-4">See the full package.</Link></p>
-        <p>Prepare for supported U.S., UK, France, Italy, Germany and Schengen routes. The web app is live; Google Play and Apple App Store apps are coming soon.</p>
+        <p>Practice for supported U.S. routes. UK and European application review eligibility depends on the destination and route. The web app is live; Google Play and Apple App Store apps are coming soon.</p>
         <p className="text-sm">Document checks flag missing or conflicting details; they do not certify documents. Practice cannot guarantee visa approval. Follow your visa authority&apos;s current instructions.</p>
       </div>
 

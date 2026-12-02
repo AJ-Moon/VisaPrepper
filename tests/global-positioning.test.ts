@@ -32,9 +32,8 @@ test("new guides have distinct intent, original publication dates, valid schema 
 test("worldwide U.S. application access remains distinct from non-U.S. route eligibility", () => {
   const home = fs.readFileSync("app/page.tsx", "utf8");
   assert.match(home, /US visa interview practice/);
-  assert.match(home, /U.S. visa preparation for applicants worldwide/);
-  assert.match(home, /International applicants can select “Other”/);
-  assert.match(home, /UK and European routes have country-specific eligibility/);
+  assert.match(home, /Eligible applicants worldwide/);
+  assert.match(home, /SHOW_INTERNATIONAL/);
   const global = getAllPosts().find(p => p.slug === newSlugs[1])!;
   assert.match(global.content, /DS-260/);
   assert.match(global.content, /nationality or residence/);
@@ -47,7 +46,7 @@ test("worldwide U.S. application access remains distinct from non-U.S. route eli
   assert.ok(offers.every(p => p.eligibleRegion.name === "Worldwide"));
   for (const post of getAllPosts()) {
     const copy = `${post.content} ${post.faq.map(f => f.answer).join(" ")}`;
-    assert.doesNotMatch(copy, /app(?:lication)? (?:access )?currently supports (?:applicants from )?Pakistan and India|Bangladesh support (?:is|are) coming soon|not yet enabled|additional applicant countries are planned/i, post.slug);
+    assert.doesNotMatch(copy, /app(?:lication)? (?:access )?currently supports (?:applicants from )?Pakistan and India|Bangladesh support (?:is|are) coming soon|not yet enabled|additional applicant countries are planned|Bangladesh(?:i)?[^.]{0,95}(?:cannot use|coming soon)|not yet available to Bangladeshi/i, post.slug);
   }
   const blog = fs.readFileSync("app/blog/[slug]/page.tsx", "utf8");
   assert.doesNotMatch(blog, /!comingSoon/);

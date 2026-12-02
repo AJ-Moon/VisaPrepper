@@ -1,3 +1,4 @@
+import { US_INTERVIEW_LANGUAGES } from "@/lib/config/marketing-release";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
@@ -85,7 +86,7 @@ export default async function BlogPostPage({
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_260px]">
           <article className="min-w-0">
             <BlogPostHeader post={post} />
-            {bangladeshGuide && <p className="mt-6 rounded-xl border border-border bg-sage-soft p-4 text-sm leading-relaxed">Applicants from Bangladesh can choose “Another country”, select Bangladesh as their nationality and use supported U.S. routes. U.S. interviews support English, Urdu and Hindi. Bengali interviews are coming soon; UK and European routes retain country-specific eligibility.</p>}
+            {bangladeshGuide && <p className="mt-6 rounded-xl border border-border bg-sage-soft p-4 text-sm leading-relaxed">Applicants from Bangladesh can use supported U.S. routes. Enter Bangladesh as your actual nationality when you set up your application. U.S. interview practice supports {US_INTERVIEW_LANGUAGES}.</p>}
 
             <div className="prose-vp article-prose mt-8">
               <MDXRemote
@@ -128,7 +129,7 @@ export default async function BlogPostPage({
 
       <CTASection
         title="Ready to practice your own answers?"
-        description="U.S. visa applicants worldwide can start with one free document check if eligible. Choose Another country, then select your actual nationality. U.S. interviews support English, Urdu and Hindi; UK and European routes have country-specific eligibility."
+        description="Eligible U.S. visa applicants worldwide can start with one free Document Check. Confirm your destination and use your actual applicant details in the app."
       />
     </>
   );

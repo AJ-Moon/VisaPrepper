@@ -1,3 +1,4 @@
+import DocumentSamples from "./DocumentSamples";
 import { ReviewRoutePicker } from "./ReviewRoutePicker";
 import type { ReviewRoute } from "@/lib/config/handoff";
 import Link from "next/link";
@@ -13,14 +14,14 @@ import { REPORT_SAMPLES } from "@/lib/content/report-samples";
 const reviews = {
   uk: {
     name: "UK application review",
-    title: "Review your UK visa application as a set.",
+    title: "Review your UK visa application before you submit.",
     intro: "Compare your application form and supporting documents. See which details differ, what remains unclear and what to check next.",
     scope: "For supported UK routes. Compare information that appears across your form and relevant records, such as a sponsor or employer letter and supporting financial evidence. The app must confirm your exact route and eligibility.",
     sample: REPORT_SAMPLES.find(sample => sample.id === "uk")!,
   },
   schengen: {
     name: "Schengen short-stay application review",
-    title: "See where your short-stay documents disagree.",
+    title: "Review your Schengen visa application before you submit.",
     intro: "Compare itinerary, accommodation, insurance and other relevant evidence for a supported Schengen short-stay application.",
     scope: "Choose the relevant destination and route using your actual application facts. If you are applying for a national visa, use the separate national-route guidance below.",
     sample: REPORT_SAMPLES.find(sample => sample.id === "schengen")!,
@@ -43,12 +44,12 @@ const nationalRoutes = [
 ];
 
 const steps = [
-  ["Confirm the route and your evidence", "Choose a supported route and a set of relevant, readable documents for the same application."],
+  ["Confirm the route and your evidence", "Use the route checklist to gather your form and supporting records. Confirm the details extracted from your documents before review."],
   ["Read the findings", "See what differs, what the submitted set does not establish and where to check before making a change."],
   ["Revise and review again", "Return to a saved report under its retention terms. A new review of a revised set uses another applicable allowance."],
 ];
 
-export function ReviewLanding({ route, releasedRoutes }: { route: keyof typeof reviews; releasedRoutes: ReviewRoute[] }) {
+export function ReviewLanding({ route, releasedRoutes, initialRoute, initialDestination }: { route: keyof typeof reviews; releasedRoutes: ReviewRoute[]; initialRoute?: string; initialDestination?: string }) {
   const review = reviews[route];
   const finding = review.sample.findings[0];
   return (
@@ -89,9 +90,10 @@ export function ReviewLanding({ route, releasedRoutes }: { route: keyof typeof r
           <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">{review.scope}</p>
           <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">For Pakistani and Indian nationals who live in and apply from their own country. The app confirms eligibility before opening the route or package.</p>
           <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">A review looks at a defined set of documents together. It helps you clarify discrepancies and missing or unclear information before you submit.</p>
-          <ReviewRoutePicker linkToPricing routes={releasedRoutes} localReview={RELEASE.localReview} />
+          <ReviewRoutePicker linkToPricing initialRoute={initialRoute} initialDestination={initialDestination} routes={releasedRoutes} localReview={RELEASE.localReview} />
         </Container>
       </section>
+      <DocumentSamples international={route} />
       {route === "schengen" && (
         <section id="national-routes" className="scroll-mt-28 border-b bg-sage-soft">
           <Container className="py-10 sm:py-14">

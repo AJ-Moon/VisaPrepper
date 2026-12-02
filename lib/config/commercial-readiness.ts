@@ -48,8 +48,8 @@ export const getCommercialReadiness = cache(async () => {
     } catch { /* Checkout or route availability could not be verified. */ }
   }
   return {
-    promotionCurrent: Date.now() <= Date.parse(offers.complete.promoUntil),
-    routes: RELEASE.localReview ? REVIEW_ROUTES.filter(route => !route.appBlocked) :
+    offerCheckedAt: Date.now(),
+    routes: RELEASE.localReview ? [...REVIEW_ROUTES] :
       SHOW_INTERNATIONAL ? releasedReviewRoutes(offering, process.env.MARKETING_INTERNATIONAL_ROUTES ?? "") : [],
     essential: RELEASE.localReview || (SHOW_PACKAGES && packageMatches(offering, offers.essential)),
     complete: RELEASE.localReview || (SHOW_PACKAGES && packageMatches(offering, offers.complete)),

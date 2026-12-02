@@ -1,7 +1,5 @@
 import type { UsCategory } from "@/lib/config/handoff";
-import type { ReactNode } from "react";
 import Link from "next/link";
-import { Check } from "lucide-react";
 import { Pricing } from "./Pricing";
 import { PricingSelector } from "./PricingSelector";
 import { PaymentTrust } from "./PaymentTrust";
@@ -13,36 +11,9 @@ import { getCommercialReadiness } from "@/lib/config/commercial-readiness";
 import { SHOW_PACKAGES, SHOW_PREVIEW } from "@/lib/config/marketing-release";
 import { DESTINATION_LINKS, DESTINATION_OFFERS as offers } from "@/lib/config/destination-offers";
 import { RELEASE } from "@/lib/config/marketing-release";
-import { cn } from "@/lib/utils/cn";
+import { PlanCard } from "./PlanCard";
 
-function PlanCard({ name, price, description, items, action, featured = false, id }: {
-  name: string;
-  price: number;
-  description: string;
-  items: string[];
-  action?: ReactNode;
-  featured?: boolean;
-  id?: string;
-}) {
-  return (
-    <article id={id} className={cn(
-      "flex min-w-0 scroll-mt-28 flex-col rounded-3xl border bg-surface p-6 shadow-sm sm:p-7",
-      featured && "pricing-featured border-primary/60 bg-sage-soft",
-    )}>
-      <h3 className="font-display text-2xl font-semibold text-primary">{name}</h3>
-      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{description}</p>
-      <p className="mt-5 text-4xl font-semibold tracking-tight">${price} <span className="text-sm font-medium tracking-normal">USD</span></p>
-      <ul className="my-6 flex-1 space-y-3 text-sm">
-        {items.map(item => <li key={item} className="flex gap-2.5">
-          <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />{item}
-        </li>)}
-      </ul>
-      <div className="grid gap-3">{action}</div>
-    </article>
-  );
-}
-
-function UsV2Pricing({ essential, complete, promotionCurrent, category }: { essential: boolean; complete: boolean; promotionCurrent: boolean; category?: UsCategory }) {
+function UsV2Pricing({ essential, complete, offerCheckedAt, category }: { essential: boolean; complete: boolean; offerCheckedAt: number; category?: UsCategory }) {
   return (
     <>
       <h2 className="mb-2 font-display text-2xl font-semibold">United States preparation</h2>
@@ -50,9 +21,9 @@ function UsV2Pricing({ essential, complete, promotionCurrent, category }: { esse
       <div className="grid gap-4 md:grid-cols-3">
         <PlanCard
           id="free-experience" name={offers.free.name} price={offers.free.price}
-          description="Start with your documents or try the interviewer when the preview is available."
+          description={SHOW_PREVIEW ? "Get started without a payment." : "Start with your documents."}
           items={[
-            ...(SHOW_PREVIEW ? [`One short AI interview preview per eligible account · about ${offers.free.minutes} minutes and ${offers.free.questions} questions`, "Brief coaching in the preview. Detailed reports come with full paid interviews."] : []),
+            ...(SHOW_PREVIEW ? [`One short AI interview preview per eligible account · about ${offers.free.minutes} minutes and ${offers.free.questions} questions`, "Brief personalised preview feedback. Full paid interviews include detailed reports."] : []),
             "One separate free U.S. Document Check for eligible applicants",
           ]}
           action={<><PreviewButton category={category} /><UsHandoffButton intent="documents" category={category} label="Check my documents free" variant="secondary" /></>}
@@ -69,15 +40,11 @@ function UsV2Pricing({ essential, complete, promotionCurrent, category }: { esse
           items={[
             `${offers.complete.interviews} complete AI interviews`, `${offers.complete.checks} U.S. Document Checks`,
             "Detailed personalised reports", `${offers.complete.validityDays}-day validity`,
-            ...(promotionCurrent ? [`$${offers.complete.eligiblePrice} with ${offers.complete.promotion} on the first paid purchase of an eligible verified account. One use, through 31 December 2026.`] : []),
           ]}
-          action={<>
-            <AppHandoffLink suggestion={{ destination: "US", category, intent: "interview", package: "launch" }} localReview={RELEASE.localReview} variant="accent">Choose Complete</AppHandoffLink>
-            {promotionCurrent && <AppHandoffLink suggestion={{ destination: "US", category, intent: "interview", package: "launch", promo: offers.complete.promotion }} localReview={RELEASE.localReview} variant="secondary">Check WELCOME25 in the app</AppHandoffLink>}
-          </>}
+          welcome={{ checkedAt: offerCheckedAt, category, localReview: RELEASE.localReview }}
         />}
       </div>
-      {(essential || complete) ? <PaymentTrust className="mt-5" /> : <p className="mt-4 text-sm text-muted-foreground">Paid interview options are currently unavailable.</p>}
+      {(essential || complete) ? <PaymentTrust className="mt-5" /> : <p className="mt-4 text-sm text-muted-foreground">Check the app for current package availability.</p>}
     </>
   );
 }
@@ -113,7 +80,7 @@ function InternationalPricing({ readiness, selectedRoute }: { readiness: Awaited
 export async function DestinationPricing({ international, usCategory, reviewRoute }: { international: boolean; usCategory?: UsCategory; reviewRoute?: string }) {
   const readiness = await getCommercialReadiness();
   const us = SHOW_PACKAGES
-    ? <UsV2Pricing essential={readiness.essential} complete={readiness.complete} promotionCurrent={readiness.promotionCurrent} category={usCategory} /> : <Pricing headingLevel={3} />;
+    ? <UsV2Pricing essential={readiness.essential} complete={readiness.complete} offerCheckedAt={readiness.offerCheckedAt} category={usCategory} /> : <Pricing headingLevel={3} />;
   if (!international) return us;
   return <div data-help-clearance><PricingSelector us={us} international={<InternationalPricing readiness={readiness} selectedRoute={reviewRoute} />} /></div>;
 }

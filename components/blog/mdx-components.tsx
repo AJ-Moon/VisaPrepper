@@ -2,8 +2,26 @@ import Link from "next/link";
 import type { MDXComponents } from "mdx/types";
 import { DisclaimerCallout } from "@/components/blog/DisclaimerCallout";
 import { CtaButton } from "@/components/layout/CtaButton";
+import { UsHandoffButton } from "@/components/marketing/UsHandoffButton";
+import { RELEASE } from "@/lib/config/marketing-release";
+import { handoffUrl } from "@/lib/config/handoff";
+import { CTA_PRIMARY_LABEL, EXTERNAL_APP_URL } from "@/lib/config/site";
+
+const v2 = RELEASE.handoffV2 || RELEASE.localReview;
+
+function ArticleAppCTA(props: React.ComponentProps<typeof CtaButton>) {
+  if (!v2) return <CtaButton {...props} />;
+  return <UsHandoffButton intent={props.intent === "free" ? "documents" : "interview"} label={props.label ?? CTA_PRIMARY_LABEL} variant={props.variant} size={props.size} />;
+}
 
 function MdxLink({ href = "", children, ...rest }: React.ComponentPropsWithoutRef<"a">) {
+  if (v2 && (href === EXTERNAL_APP_URL || href === `${EXTERNAL_APP_URL}/`) && typeof children === "string") {
+    const intent = /document/i.test(children) ? "documents" : /interview practice/i.test(children) ? "interview" : null;
+    if (intent) {
+      const target = handoffUrl({ destination: "US", intent }, { localReview: RELEASE.localReview });
+      return <a {...rest} href={target} data-v2-handoff={target}>{children}</a>;
+    }
+  }
   const isInternal = href.startsWith("/") || href.startsWith("#");
   if (isInternal) {
     return (
@@ -32,5 +50,5 @@ export const mdxComponents: MDXComponents = {
   th: ({ children, ...props }) => <th {...props} scope="col" className="border-b bg-marigold-soft px-4 py-3 align-top font-semibold text-foreground">{children}</th>,
   td: ({ children, ...props }) => <td {...props} className="border-b px-4 py-3 align-top">{children}</td>,
   Disclaimer: DisclaimerCallout,
-  AppCTA: CtaButton,
+  AppCTA: ArticleAppCTA,
 };

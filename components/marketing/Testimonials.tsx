@@ -15,6 +15,9 @@ function subscribeMotion(callback: () => void) {
 const readMotion = () => window.matchMedia(motionQuery).matches;
 const serverMotion = () => true;
 const PIXELS_PER_SECOND = 22;
+const supportedTestimonials = APPROVED_TESTIMONIALS.filter(review =>
+  review.destination === "United States" && review.visaCategory !== "US L-1 work visa",
+);
 
 export function Testimonials() {
   const viewport = useRef<HTMLDivElement>(null);
@@ -91,9 +94,8 @@ export function Testimonials() {
           </div>
           <div className="flex items-center gap-2" aria-label="Testimonial controls">
             <button type="button" onClick={() => move(-1)} aria-label="Previous testimonial" aria-controls="testimonial-track" className="rounded-full border bg-surface p-3"><ArrowLeft aria-hidden="true" className="h-5 w-5" /></button>
-            <button type="button" onClick={() => setPaused(value => !value)} disabled={reducedMotion} aria-label={reducedMotion ? "Automatic scrolling off: reduced motion" : paused ? "Play testimonials" : "Pause testimonials"} aria-controls="testimonial-track" className="inline-flex min-h-11 items-center gap-2 rounded-full border bg-surface px-4 py-3 text-sm font-semibold disabled:opacity-60">
+            <button type="button" onClick={() => setPaused(value => !value)} disabled={reducedMotion} aria-label={reducedMotion ? "Automatic scrolling off: reduced motion" : paused ? "Play testimonials" : "Pause testimonials"} aria-controls="testimonial-track" className="grid size-11 place-items-center rounded-full text-primary hover:bg-sage-soft disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-teal">
               {paused || reducedMotion ? <Play aria-hidden="true" className="h-4 w-4" /> : <Pause aria-hidden="true" className="h-4 w-4" />}
-              {reducedMotion ? "Motion off" : paused ? "Play" : "Pause"}
             </button>
             <button type="button" onClick={() => move(1)} aria-label="Next testimonial" aria-controls="testimonial-track" className="rounded-full border bg-surface p-3"><ArrowRight aria-hidden="true" className="h-5 w-5" /></button>
           </div>
@@ -114,7 +116,7 @@ export function Testimonials() {
           <div className="flex w-max items-stretch">
             {[false, true].map(copy => (
               <ul key={String(copy)} ref={copy ? undefined : firstSet} aria-label={copy ? undefined : "Applicant reviews"} aria-hidden={copy || undefined} inert={copy || undefined} data-review-set={copy ? "duplicate" : "original"} className={copy ? "testimonial-set testimonial-copy" : "testimonial-set"}>
-                {APPROVED_TESTIMONIALS.map(review => (
+                {supportedTestimonials.map(review => (
                   <li key={review.id} data-review-id={review.id} className="testimonial-card flex flex-col rounded-2xl border border-t-2 border-t-sage bg-surface p-6 sm:p-7">
                     <Quote className="h-6 w-6 text-primary/45" aria-hidden="true" />
                     <blockquote className="mt-5 flex-1 text-base leading-relaxed text-foreground">“{review.quote}”</blockquote>

@@ -1,3 +1,4 @@
+import { US_INTERVIEW_LANGUAGES } from "@/lib/config/marketing-release";
 import { UsHandoffButton } from "@/components/marketing/UsHandoffButton";
 import Link from "next/link";
 import { Check } from "lucide-react";
@@ -79,7 +80,7 @@ const faq = [
   {
     question: "Can I take the mock interview in Urdu or Hindi?",
     answer:
-      "Yes. U.S. interview practice is available in English, Urdu and Hindi. For the real interview, follow the language instructions on your official appointment notice.",
+      `Yes. U.S. interview practice is available in ${US_INTERVIEW_LANGUAGES}. For the real interview, follow the language instructions on your official appointment notice.`,
   },
   {
     question: "Is the mock interview the same as the real one?",
@@ -89,7 +90,7 @@ const faq = [
   {
     question: "Can I use it from any country?",
     answer:
-      "Yes. VisaPrepper supports U.S. visa applicants worldwide. Choose “Another country” in the app, then select your actual nationality.",
+      "Yes. VisaPrepper supports U.S. visa applicants worldwide. Confirm your U.S. route and use your actual nationality in the app.",
   },
   {
     question: "Does a mock interview guarantee approval?",

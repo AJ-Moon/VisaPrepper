@@ -44,7 +44,7 @@ export default async function VisaTypePage({ params }: { params: Promise<{ slug:
         <UsHandoffButton intent="interview" category={category} label="Continue to interview plans" variant="secondary" />
       </div>}
       <Link href={SHOW_PACKAGES && category ? `/pricing?category=${category}` : "/pricing"} className="mt-6 inline-flex items-center gap-2 font-semibold text-primary underline underline-offset-4">Six interviews for $44 <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-      <p className="mt-4 text-sm text-muted-foreground">Choose “Another country” in the app, then select your actual nationality. You can also read local preparation guides for <Link href="/visa-interview-practice/india" className="text-primary underline">India</Link> or <Link href="/visa-interview-practice/pakistan" className="text-primary underline">Pakistan</Link>, or explore <Link href="/visa-interview-practice" className="text-primary underline">all AI video interview practice</Link>.</p>
+      <p className="mt-4 text-sm text-muted-foreground">Confirm your U.S. visa category and use your actual nationality in the app. You can also read local preparation guides for <Link href="/visa-interview-practice/india" className="text-primary underline">India</Link> or <Link href="/visa-interview-practice/pakistan" className="text-primary underline">Pakistan</Link>, or explore <Link href="/visa-interview-practice" className="text-primary underline">all AI video interview practice</Link>.</p>
     </Container>
     <section className="bg-surface-muted"><Container className="py-12">
       <h2 className="font-display text-2xl font-semibold">Who this is for</h2>

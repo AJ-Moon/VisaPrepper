@@ -1,3 +1,4 @@
+import { US_INTERVIEW_LANGUAGES } from "@/lib/config/marketing-release";
 import { SITE_URL } from "@/lib/config/site";
 import type { FaqEntry } from "@/lib/seo/json-ld";
 
@@ -29,9 +30,9 @@ export const PRACTICE_MARKETS: PracticeMarket[] = [
     locale: "en-IN",
     href: "/visa-interview-practice/india",
     title: "U.S. Visa Interview Practice in India",
-    description: "Practice U.S. visa interviews from India in English, Hindi or Urdu. Supported international interviews are in English. Start with one free document check.",
+    description: "Practice U.S. visa interviews from India in English, Hindi or Urdu. Start with one free document check.",
     h1: "AI video visa interview practice for applicants in India.",
-    languages: "U.S.: English, Hindi and Urdu · International: English",
+    languages: US_INTERVIEW_LANGUAGES,
     nativeLang: "hi",
     nativeIntro: "अपने जवाब रटें नहीं। अपनी बात साफ़ कहने की तैयारी करें।",
     intro: "Your loan, work trip or family visit needs its own explanation. Practice a complete video conversation based on your form and personal details. Find unclear answers, then work on those points before your appointment.",
@@ -68,7 +69,7 @@ export const PRACTICE_MARKETS: PracticeMarket[] = [
     faqs: [
       {
         question: "Can I practice a visa interview in Hindi?",
-        answer: "Yes, for supported U.S. visa interviews. International interviews are in English. Follow your visa authority's language instructions for the real appointment.",
+        answer: "Yes, for supported U.S. visa interviews. Follow your visa authority's language instructions for the real appointment.",
       },
       {
         question: "Can I pay in Indian rupees?",
@@ -83,9 +84,9 @@ export const PRACTICE_MARKETS: PracticeMarket[] = [
     locale: "en-PK",
     href: "/visa-interview-practice/pakistan",
     title: "U.S. Visa Interview Practice in Pakistan",
-    description: "Practice U.S. visa interviews from Pakistan in English, Urdu or Hindi. Supported international interviews are in English. Start with one free document check.",
+    description: "Practice U.S. visa interviews from Pakistan in English, Urdu or Hindi. Start with one free document check.",
     h1: "AI video visa interview practice for applicants in Pakistan.",
-    languages: "U.S.: English, Urdu and Hindi · International: English",
+    languages: US_INTERVIEW_LANGUAGES,
     nativeLang: "ur",
     nativeIntro: "اپنے اصل حالات کے مطابق تیاری کریں، اعتماد سے جواب دیں۔",
     intro: "A difficult question can make familiar details hard to explain. Practice on video using your own form, documents and personal details. Find unclear answers and missing facts early, with feedback to use before trying again.",
@@ -122,7 +123,7 @@ export const PRACTICE_MARKETS: PracticeMarket[] = [
     faqs: [
       {
         question: "Can I practice my visa interview in Urdu?",
-        answer: "Yes, for supported U.S. visa interviews. International interviews are in English; international preparation questions also have Urdu versions. Follow the language arrangements given for your real appointment.",
+        answer: "Yes, for supported U.S. visa interviews. Follow the language arrangements given for your real appointment.",
       },
       {
         question: "Can I use a form prepared by an agent?",

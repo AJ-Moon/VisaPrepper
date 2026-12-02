@@ -27,6 +27,5 @@ export const US_INTERVIEW_LANGUAGES = RELEASE.spanish
 
 export const SITE_INTERVIEW_LOCALES: Locale[] = RELEASE.spanish
   ? [...LOCALES.filter(locale => locale.status === "live"),
-    { code: "es", label: "Spanish", nativeLabel: "Español", status: "live" },
-    ...LOCALES.filter(locale => locale.status !== "live")]
-  : LOCALES;
+    { code: "es", label: "Spanish", nativeLabel: "Español", status: "live" }]
+  : LOCALES.filter(locale => locale.status === "live");

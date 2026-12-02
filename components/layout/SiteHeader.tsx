@@ -6,21 +6,20 @@ import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { CtaButton } from "@/components/layout/CtaButton";
 import { Logo } from "@/components/ui/Logo";
-import { LinkButton } from "@/components/ui/Button";
 import { DESTINATION_LINKS } from "@/lib/config/destination-offers";
 import { PRIMARY_NAV, EXTERNAL_LOGIN_URL } from "@/lib/config/site";
 import { trapModalFocus } from "@/lib/utils/dialog";
 
 const destinations = [
-  { label: "United States", detail: "Full AI interview preparation", href: DESTINATION_LINKS.us },
+  { label: "United States", detail: "Interview preparation and Document Checks", href: DESTINATION_LINKS.us },
   { label: "United Kingdom", detail: "Application review", href: DESTINATION_LINKS.uk },
-  { label: "Schengen & Europe", detail: "Short-stay and national routes", href: DESTINATION_LINKS.schengen },
+  { label: "Schengen & Europe", detail: "Application review · short-stay and national visas", href: DESTINATION_LINKS.schengen },
 ];
 
 const reviewNav = [
-  { label: "Pricing", href: "/pricing" },
-  { label: "Guides", href: "/blog" },
   { label: "How It Works", href: "/how-it-works" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Free Guides", href: "/blog" },
   { label: "Partners", href: "/partners" },
 ];
 
@@ -35,6 +34,7 @@ function DestinationLinks({ close }: { close: () => void }) {
           </Link>
         </li>
       ))}
+      <li><Link href="/visa-types" onClick={close} className="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-primary underline underline-offset-4 hover:bg-sage-soft">All destinations and visa types</Link></li>
     </ul>
   );
 }
@@ -58,7 +58,7 @@ export function SiteHeader({ destinationNavigation = false }: { destinationNavig
               if (event.key === "Escape") { closeDisclosure(); summary.current?.focus(); }
             }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) closeDisclosure(); }}>
               <summary ref={summary} className="flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-primary hover:bg-sage-soft">
-                Explore destinations <ChevronDown className="size-4" aria-hidden="true" />
+                Explore Destinations <ChevronDown className="size-4" aria-hidden="true" />
               </summary>
               <div className="absolute start-0 top-[calc(100%+0.5rem)] w-72 rounded-2xl border bg-surface p-2 shadow-xl shadow-primary/10">
                 <DestinationLinks close={closeDisclosure} />
@@ -69,9 +69,7 @@ export function SiteHeader({ destinationNavigation = false }: { destinationNavig
         </nav>
         <div className="flex shrink-0 items-center gap-1 sm:gap-2 xl:gap-4">
           <a href={EXTERNAL_LOGIN_URL} className="hidden min-h-11 items-center text-sm font-medium xl:inline-flex">Log In</a>
-          {destinationNavigation
-            ? <LinkButton href="/#destinations" variant="secondary" className="max-[360px]:px-3 max-[360px]:text-xs">Choose destination</LinkButton>
-            : <CtaButton intent="free" variant="accent" label="Start Free" className="max-[560px]:px-3" />}
+          <CtaButton intent="free" variant="accent" label="Start Free" className="max-[560px]:px-3" />
           <button ref={menuButton} type="button" aria-label="Open menu" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()} className="grid size-11 shrink-0 place-items-center rounded-full text-primary hover:bg-sage-soft xl:hidden">
             <Menu className="size-5" aria-hidden="true" />
           </button>
@@ -85,7 +83,7 @@ export function SiteHeader({ destinationNavigation = false }: { destinationNavig
         <div className="flex items-center justify-between"><Logo /><button autoFocus onClick={close} aria-label="Close menu" className="grid size-11 place-items-center rounded-full hover:bg-sage-soft"><X aria-hidden="true" /></button></div>
         <nav aria-label="Mobile primary" className="mt-6 flex flex-col gap-1">
           {destinationNavigation && <div className="mb-3 rounded-2xl border bg-surface p-2">
-            <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Explore destinations</p>
+            <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Explore Destinations</p>
             <DestinationLinks close={close} />
           </div>}
           {nav.map(link => <Link key={link.href} href={link.href} className="flex min-h-11 items-center rounded-xl px-3 font-semibold text-primary hover:bg-marigold-soft">{link.label}</Link>)}

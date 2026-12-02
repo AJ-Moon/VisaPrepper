@@ -32,6 +32,20 @@ test("all 31 exact pairs are modeled and release requires the pair and current a
   assert.deepEqual(releasedReviewRoutes(rows, ""), []);
 });
 
+test("blocked destination codes can be inspected on loopback but cannot become app links", () => {
+  for (const route of REVIEW_ROUTES.filter(route => route.appBlocked)) {
+    const suggestion = { destination: route.destination, category: route.category, intent: "review" as const };
+    const local = handoffUrl(suggestion, { localReview: true });
+    const params = new URL(local, "http://localhost:3022").searchParams;
+    assert.equal(parseSuggestion(params), null);
+    assert.deepEqual(parseSuggestion(params, { includeStagedRoutes: true }), { ...suggestion, package: undefined, promo: undefined });
+    assert.throws(() => handoffUrl(suggestion));
+    const tracked = new URL(addHandoffContext(local, captureMarketingContext("?utm_source=review", "/pricing", null)), "http://localhost:3022");
+    assert.equal(tracked.pathname, "/start");
+    assert.equal(tracked.searchParams.get("utm_source"), "review");
+  }
+});
+
 test("package links fail closed when public checkout disagrees with any approved terms", () => {
   const plan = DESTINATION_OFFERS.essential;
   const published = { enabled: true, price_cents: 1999, interviews: 2, documents: 3, reviews: 0, validity_days: 90 };

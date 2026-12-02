@@ -25,7 +25,7 @@ export function SiteFooter() {
             Complete AI video visa interviews built around your own application.
           </p>
           <p className="mt-6 text-sm text-on-charcoal-muted">
-            U.S. visa preparation for applicants worldwide. Choose “Another country” in the app, then select your actual nationality. UK and European routes have country-specific eligibility.
+            U.S. visa preparation for applicants worldwide. UK and European routes have country-specific eligibility.
           </p>
           <ul className="mt-5 flex flex-wrap gap-2">
             {SITE_INTERVIEW_LOCALES.map((locale) => (
@@ -34,7 +34,7 @@ export function SiteFooter() {
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-xs leading-relaxed text-on-charcoal-muted">English across supported interview routes. {RELEASE.spanish ? "Urdu, Hindi and Spanish" : "Urdu and Hindi"} for U.S. interviews.</p>
+          <p className="mt-3 text-xs leading-relaxed text-on-charcoal-muted">English for supported U.S. interviews. {RELEASE.spanish ? "Urdu, Hindi and Spanish" : "Urdu and Hindi"} for U.S. interviews.</p>
           <nav aria-label="Social media" className="mt-6 flex flex-wrap gap-4">
             {SOCIAL_LINKS.map((link) => <a key={link.label} href={link.href} rel="noopener noreferrer" className="text-sm text-on-charcoal-muted underline-offset-4 hover:text-on-charcoal hover:underline">{link.label}</a>)}
           </nav>

@@ -1,3 +1,5 @@
+import { SHOW_PREVIEW } from "@/lib/config/marketing-release";
+import { PreviewButton } from "@/components/marketing/PreviewButton";
 import { UsHandoffButton } from "@/components/marketing/UsHandoffButton";
 import { Container } from "@/components/layout/Container";
 import { LinkButton } from "@/components/ui/Button";
@@ -20,7 +22,7 @@ export function CTASection({
           {description}
         </p>
         <div className="mt-2 flex flex-col gap-3 sm:flex-row">
-          <UsHandoffButton intent="documents" label="Check my documents free" size="lg" variant="accent" />
+          {SHOW_PREVIEW ? <PreviewButton /> : <UsHandoffButton intent="documents" label="Check my documents free" size="lg" variant="accent" />}
           <LinkButton
             href="/#pricing"
             variant="outline"
@@ -30,7 +32,7 @@ export function CTASection({
             {CTA_SECONDARY_LABEL}
           </LinkButton>
         </div>
-        <p className="max-w-xl text-sm leading-relaxed text-primary-foreground/85">Continue to the app to sign in or create an account. One document check is free; video interviews are part of the $44 one-time package.</p>
+        <p className="max-w-xl text-sm leading-relaxed text-primary-foreground/85">Continue to the app to sign in or create an account. Eligible applicants can start free. Complete interviews and their detailed reports are paid.</p>
       </Container>
     </section>
   );

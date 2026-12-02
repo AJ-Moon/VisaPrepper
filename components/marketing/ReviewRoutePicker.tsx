@@ -5,10 +5,11 @@ import { useId, useState, type ReactNode } from "react";
 import { DESTINATION_NAMES, type ReviewRoute } from "@/lib/config/handoff";
 import { AppHandoffLink } from "./AppHandoffLink";
 
-export function ReviewRoutePicker({ routes, localReview, renderPlans, initialRoute, linkToPricing = false }: {
+export function ReviewRoutePicker({ routes, localReview, renderPlans, initialRoute, initialDestination, linkToPricing = false }: {
   routes: ReviewRoute[];
   localReview: boolean;
   initialRoute?: string;
+  initialDestination?: string;
   linkToPricing?: boolean;
   renderPlans?: { single: ReactNode; three: ReactNode; singleReady: boolean; threeReady: boolean };
 }) {
@@ -16,6 +17,8 @@ export function ReviewRoutePicker({ routes, localReview, renderPlans, initialRou
   const [selected, select] = useState(() => initialRoute && routes.some(item => `${item.destination}:${item.category}` === initialRoute) ? initialRoute : "");
   const route = routes.find(item => `${item.destination}:${item.category}` === selected);
   const countries = [...new Set(routes.map(item => item.destination))];
+  const preferred = countries.find(country => country === initialDestination);
+  if (preferred) countries.sort((a, b) => Number(b === preferred) - Number(a === preferred));
   const suggestion = route ? { destination: route.destination, category: route.category, intent: "review" as const } : null;
 
   return (
@@ -28,13 +31,13 @@ export function ReviewRoutePicker({ routes, localReview, renderPlans, initialRou
             {countries.map(country => <optgroup key={country} label={DESTINATION_NAMES[country]}>
               {routes.filter(item => item.destination === country).map(item => (
                 <option key={item.category} value={`${country}:${item.category}`}>
-                  {item.label}{item.kind === "national" ? " · national visa" : item.kind === "short-stay" ? " · short stay" : ""}
+                  {item.label}{item.appBlocked ? " · preview only" : ""}{item.kind === "national" ? " · national visa" : item.kind === "short-stay" ? " · short stay" : ""}
                 </option>
               ))}
             </optgroup>)}
           </select>
           <p className="mt-2 text-sm text-muted-foreground">
-            {localReview ? "Local examples for link review. Production availability is not confirmed here." : "New applicants confirm their destination and category in the app before continuing."}
+            {localReview ? "Local review catalog. Routes marked preview only cannot open in the app." : "New applicants confirm their destination and category in the app before continuing."}
           </p>
           {suggestion && <div className="mt-3 flex flex-wrap items-center gap-4"><AppHandoffLink suggestion={suggestion} localReview={localReview} variant="secondary">Open route checklist</AppHandoffLink>
             {linkToPricing && <Link className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4" href={`/pricing?destination=${suggestion.destination}&category=${suggestion.category}#international`}>See packages for this route</Link>}

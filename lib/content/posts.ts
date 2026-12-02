@@ -3,6 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import GithubSlugger from "github-slugger";
 import { z } from "zod";
+import { RELEASE, SHOW_PACKAGES, SHOW_PREVIEW, US_INTERVIEW_LANGUAGES } from "@/lib/config/marketing-release";
 
 const BLOG_DIR = path.join(process.cwd(), "content", "blog");
 
@@ -57,6 +58,31 @@ function estimateReadingTime(markdown: string): number {
   return Math.max(1, Math.round(wordCount / 200));
 }
 
+const languageList = /\b(?:English, (?:Urdu (?:and |or )Hindi|Hindi (?:and |or )Urdu)|Hindi, English and Urdu)\b/g;
+
+function commercialCopy(text: string, slug: string) {
+  let current = RELEASE.spanish ? text.replace(languageList, US_INTERVIEW_LANGUAGES) : text;
+  if (RELEASE.localReview || RELEASE.handoffV2) {
+    current = current.replace(/International applicants can choose “Another country”, then select their actual nationality in the app\./g,
+      "Confirm your U.S. destination and enter your actual nationality in the app.")
+      .replace(/Choose “Another country” when[^.]*\./g, "Confirm your U.S. destination and enter your actual nationality in the app.")
+      .replace(/choose Another country, then select your actual nationality/g, "confirm your U.S. destination and enter your actual nationality");
+    if (slug === "us-visa-interview-questions-bangladesh") {
+      current = current.replace("can choose Another country, select Bangladesh as their nationality and use", "can enter Bangladesh as their nationality and use")
+        .replace("can choose **Another country**, select **Bangladesh** as their actual nationality and choose", "can enter **Bangladesh** as their actual nationality and choose");
+    }
+  }
+  if (slug === "best-ai-visa-interview-tools") {
+    if (SHOW_PREVIEW) current = current.replace("One Document Check for eligible users and free preparation resources", "Free interview preview and one Document Check for eligible U.S. applicants");
+    if (SHOW_PACKAGES) current = current.replace("$44 USD once: 6 interviews, 10 document checks, 90 days", "Essential $19.99: 2 interviews and 3 checks. Complete $44: 6 interviews and 10 checks. Both valid for 90 days.");
+  }
+  if (slug === "free-ai-visa-mock-interview-online" && SHOW_PREVIEW) {
+    current = current.replace("- free visa interview guides; and", "- a free AI interview preview for eligible U.S. applicants;\n- free visa interview guides; and")
+      .replace("Visa Prepper's free option includes one document check", "Eligible U.S. applicants can try the AI interviewer with a free preview. The free option also includes one document check");
+  }
+  return current;
+}
+
 let cachedPosts: Post[] | null = null;
 
 export function getAllPosts(): Post[] {
@@ -67,10 +93,12 @@ export function getAllPosts(): Post[] {
   const posts = filenames
     .map((filename) => {
       const raw = fs.readFileSync(path.join(BLOG_DIR, filename), "utf8");
-      const { data, content } = matter(raw);
+      const { data, content: source } = matter(raw);
       const frontmatter = frontmatterSchema.parse(data);
+      const content = commercialCopy(source, frontmatter.slug);
       return {
         ...frontmatter,
+        faq: frontmatter.faq.map(item => ({ ...item, answer: commercialCopy(item.answer, frontmatter.slug) })),
         content,
         toc: extractToc(content),
         readingTimeMinutes: estimateReadingTime(content),

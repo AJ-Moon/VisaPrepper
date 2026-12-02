@@ -1,4 +1,4 @@
-import { handoffUrl, parseSuggestion, DESTINATION_NAMES, FROM_PATH, V2_UTM_KEYS } from "@/lib/config/handoff";
+import { handoffUrl, parseSuggestion, DESTINATION_NAMES, FROM_PATH, REVIEW_ROUTES, V2_UTM_KEYS } from "@/lib/config/handoff";
 import { DESTINATION_OFFERS } from "@/lib/config/destination-offers";
 import { LinkButton } from "@/components/ui/Button";
 import { PaymentTrust } from "@/components/marketing/PaymentTrust";
@@ -22,7 +22,7 @@ export default async function StartPage({ searchParams }: { searchParams: Promis
   const intent = search.intent;
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(search)) if (typeof value === "string") params.set(key, value);
-  const suggestion = RELEASE.localReview ? parseSuggestion(params) : null;
+  const suggestion = RELEASE.localReview ? parseSuggestion(params, { includeStagedRoutes: true }) : null;
   if (suggestion) {
     const plan = Object.values(DESTINATION_OFFERS).find(offer => "id" in offer && offer.id === suggestion.package);
     const names = { preview: "Free interview preview", documents: "U.S. Document Check", interview: "U.S. interview preparation", review: "International application review" };
@@ -30,7 +30,10 @@ export default async function StartPage({ searchParams }: { searchParams: Promis
     const utm = Object.fromEntries(V2_UTM_KEYS.map(key => [key, params.get(key) ?? undefined]));
     const firstUtm = Object.fromEntries(V2_UTM_KEYS.map(key => [key, params.get(`first_${key}`) ?? undefined]));
     const appOrigin = loopbackAppOrigin();
-    const target = new URL(handoffUrl(suggestion, { appOrigin, from: FROM_PATH.test(from) ? from : undefined, utm, firstUtm }));
+    const blocked = REVIEW_ROUTES.some(route => route.appBlocked && route.destination === suggestion.destination && route.category === suggestion.category);
+    const context = { from: FROM_PATH.test(from) ? from : undefined, utm, firstUtm };
+    const localPath = handoffUrl(suggestion, { ...context, localReview: true });
+    const target = appOrigin && !blocked ? handoffUrl(suggestion, { ...context, appOrigin }) : undefined;
     return <Container className="max-w-3xl py-12 sm:py-16">
       <p className="section-eyebrow text-sm font-semibold text-primary">Local handoff review</p>
       <h1 className="mt-4 font-display text-4xl font-semibold text-primary">{names[suggestion.intent]}</h1>
@@ -42,12 +45,12 @@ export default async function StartPage({ searchParams }: { searchParams: Promis
         {suggestion.promo && <div><dt className="text-muted-foreground">Promo prefill</dt><dd className="mt-1 font-semibold">{suggestion.promo} · apply in the app</dd></div>}
       </dl>
       <p className="mt-5 text-sm font-semibold text-primary">App signup path</p>
-      <code className="mt-2 block break-all rounded-xl border bg-sage-soft p-4 text-xs">{target.pathname + target.search}</code>
+      <code className="mt-2 block break-all rounded-xl border bg-sage-soft p-4 text-xs">{localPath.replace(/^\/start\?/, "/signup?")}</code>
       <div className="mt-6 flex flex-wrap gap-3">
-        {appOrigin && <LinkButton href={target.href} external variant="accent">Continue to local app</LinkButton>}
+        {target && <LinkButton href={target} external variant="accent">Continue to local app</LinkButton>}
         <LinkButton href={suggestion.intent === "review" ? "/pricing#international" : "/pricing"} variant="secondary">Back to preparation plans</LinkButton>
       </div>
-      {!appOrigin && <p className="mt-4 text-sm text-muted-foreground">This preview shows the link without opening a live app or checkout.</p>}
+      {!target && <p className="mt-4 text-sm text-muted-foreground">{blocked ? "This route is shown for review. Access in the app still needs release approval." : "This preview shows the link without opening a live app or checkout."}</p>}
       {plan && <PaymentTrust className="mt-6" />}
     </Container>;
   }

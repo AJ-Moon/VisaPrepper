@@ -33,6 +33,6 @@ export default function FeaturesPage() {
       <p className="text-sm leading-relaxed lg:col-span-2 text-muted-foreground">Explore <Link href="/document-checks" className="text-primary underline">document-check scope and examples</Link>, <Link href="/#interview-example" className="text-primary underline">illustrative interview feedback</Link>, and the <Link href="/languages" className="text-primary underline">languages available for each practice route</Link>.</p>
     </Container></section>
     <section className="bg-surface-muted"><Container className="grid items-center gap-8 py-12 md:grid-cols-2"><SectionHeading eyebrow="Your next step" title="A low practice score gives you a place to start." description="Your report shows which answers need more explanation and where detail or consistency needs work. Use the tips, check your own facts and try again with your remaining interviews." /><div className="flex justify-center"><FeedbackExampleCard /></div></Container></section>
-    <CTASection title="See what needs work before you commit to more." description="Start with one free document check. Choose six complete AI video interviews and ten document checks for $44 when you want to take the next step." />
+    <CTASection title="See what needs work before you commit to more." description="Start with a free Document Check if eligible. Compare preparation plans when you’re ready for full interviews and detailed feedback." />
   </>;
 }
