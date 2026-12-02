@@ -41,7 +41,7 @@ test("application offers retain the current price and applicant availability", (
     assert.match(offer.description, /UK and European routes retain their applicant-country eligibility rules/);
     assert.ok(offer.url.startsWith(`${SITE_URL}/`));
   }
-  assert.equal(application.offers.find(offer => offer.price === 44)?.availability, "https://schema.org/InStock");
+  assert.equal(application.offers.find(offer => offer.price === 44)?.availability, undefined);
   assert.match(application.description, /U.S. interview practice supports English, Urdu and Hindi/);
   assert.doesNotMatch(application.description, /(?:Schengen|international) interviews/i);
   assert.doesNotMatch(application.description, /confidence scores/);

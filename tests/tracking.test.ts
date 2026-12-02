@@ -58,11 +58,11 @@ test("pixel code sends no customer data and stays off the app", () => {
   const calls = [...source.matchAll(/fbq\("(?:track|trackCustom)", "([A-Za-z]+)"\)/g)].map((m) => m[1]);
   assert.deepEqual(calls.sort(), ["PageView", "StartSignup", "ViewContent"]);
   assert.doesNotMatch(source, /\bem\b|email|phone|external_id|nationality/i);
-  assert.match(fs.readFileSync("app/layout.tsx", "utf8"), /<MetaPixel\b[^>]*\/>/);
+  assert.match(fs.readFileSync("app/(en)/layout.tsx", "utf8"), /<MetaPixel\b[^>]*\/>/);
 });
 
 test("the privacy policy describes the pixel", () => {
-  const privacy = fs.readFileSync("app/privacy/page.tsx", "utf8");
+  const privacy = fs.readFileSync("app/(en)/privacy/page.tsx", "utf8");
   assert.match(privacy, /<h2>Advertising measurement<\/h2>/);
   assert.match(privacy, /does not run inside the Visa Prepper app/);
   assert.match(privacy, /Automatic advanced matching is turned off/);

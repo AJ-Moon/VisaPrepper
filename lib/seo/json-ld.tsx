@@ -1,4 +1,5 @@
-import { RELEASE, SHOW_PREVIEW } from "@/lib/config/marketing-release";
+import { RELEASE, SHOW_PACKAGES, SHOW_PREVIEW } from "@/lib/config/marketing-release";
+import { DESTINATION_OFFERS } from "@/lib/config/destination-offers";
 import type { PublicPlan } from "@/lib/config/live-offering";
 import { CONTACT_EMAIL, SITE_ALTERNATE_NAMES, SITE_NAME, SITE_URL } from "@/lib/config/site";
 import { PLANS, SOCIAL_LINKS } from "@/lib/config/offering";
@@ -42,7 +43,7 @@ export function buildWebsiteJsonLd() {
   };
 }
 
-export function buildSoftwareApplicationJsonLd(plans:PublicPlan[] = [...PLANS]) {
+export function buildSoftwareApplicationJsonLd(catalog?: ReturnType<typeof buildPricingCatalog>) {
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -57,19 +58,50 @@ export function buildSoftwareApplicationJsonLd(plans:PublicPlan[] = [...PLANS]) 
       `Application-based AI visa interview practice and document consistency checks for supported categories. ${APPLICANT_SCOPE} ${INTERVIEW_LANGUAGE_SCOPE}`,
     url: `${SITE_URL}/`,
     inLanguage: ["en", "ur", "hi", ...(RELEASE.spanish ? ["es"] : [])],
-    offers: plans.map((plan) => ({
-      "@type": "Offer",
-      name: plan.name,
-      description: `${plan.price === 0
-        ? (SHOW_PREVIEW ? "One short U.S. interview preview, one separate U.S. Document Check and preparation tips for eligible users. Complete interviews are paid." : "One free document check and preparation tips for eligible users. No interviews.")
-        : `${plan.interviews} complete AI video interviews, ${plan.checks} document checks, personalised practice tips, and results after each interview. 90 days from purchase. One-time payment.`} ${APPLICANT_SCOPE}`,
-      price: plan.price,
-      priceCurrency: "USD",
-      ...(plan.price > 0 ? { availability: "https://schema.org/InStock" } : {}),
-      url: `${SITE_URL}/#pricing`,
-      eligibleRegion: { "@type": "Place", name: "Worldwide" },
-    })),
+    offers: catalog?.itemListElement.filter(offer => !offer.url.endsWith("#international")) ?? PLANS.map(plan => pricingOffer(plan)),
+
   };
+}
+
+function pricingOffer(plan: PublicPlan, { forReview = false, verifiedCheckout = false } = {}) {
+  return {
+    "@type": "Offer",
+    name: plan.name,
+    description: plan.price === 0
+      ? `${SHOW_PREVIEW
+        ? "One short U.S. interview preview and one separate U.S. Document Check for eligible users. Full interviews are paid."
+        : "One free U.S. Document Check and preparation resources for eligible users."} ${APPLICANT_SCOPE}`
+      : forReview
+        ? `${plan.description} For eligible applicants on supported UK and European routes. Valid for 90 days from purchase.`
+        : `${plan.interviews} complete AI video interviews and ${plan.checks} U.S. Document Checks. Valid for 90 days from purchase. ${APPLICANT_SCOPE}`,
+    price: plan.price,
+    priceCurrency: "USD",
+    ...(verifiedCheckout && plan.price > 0 ? { availability: "https://schema.org/InStock" } : {}),
+    url: `${SITE_URL}${forReview ? "/pricing#international" : "/#pricing"}`,
+    ...(!forReview ? { eligibleRegion: { "@type": "Place", name: "Worldwide" } } : {}),
+  };
+}
+
+export function buildPricingCatalog(readiness: { essential: boolean; complete: boolean; single: boolean; three: boolean; routes: readonly unknown[] }) {
+  const free = PLANS.find(plan => plan.price === 0);
+  const offers = free ? [pricingOffer(free)] : [];
+  const paid = [
+    { ready: readiness.essential, plan: DESTINATION_OFFERS.essential, forReview: false },
+    { ready: readiness.complete, plan: DESTINATION_OFFERS.complete, forReview: false },
+    { ready: readiness.single && readiness.routes.length > 0, plan: DESTINATION_OFFERS.single, forReview: true },
+    { ready: readiness.three && readiness.routes.length > 0, plan: DESTINATION_OFFERS.three, forReview: true },
+  ];
+  if (SHOW_PACKAGES) {
+    for (const { ready, plan, forReview } of paid) {
+      if (ready) offers.push(pricingOffer({
+        ...plan, personalized: true,
+        description: `${plan.reviews} Application Review${plan.reviews === 1 ? "" : "s"}`,
+      }, { forReview, verifiedCheckout: !RELEASE.localReview }));
+    }
+  } else {
+    offers.push(...PLANS.filter(plan => plan.price > 0).map(plan => pricingOffer(plan)));
+  }
+  return { "@context": "https://schema.org", "@type": "OfferCatalog", name: "VisaPrepper preparation plans", itemListElement: offers };
 }
 
 export type BreadcrumbEntry = {
@@ -112,7 +144,7 @@ export function buildFaqJsonLd(entries: FaqEntry[]) {
 
 // Bylines that name the in-house team rather than a person. The `name` in the
 // markup must stay identical to the visible byline.
-const ORGANIZATION_AUTHORS = new Set(["Visa Prepper Editorial Team"]);
+const ORGANIZATION_AUTHORS = new Set(["Visa Prepper Editorial Team", "Equipo editorial de VisaPrepper"]);
 
 export function buildArticleJsonLd(post: {
   title: string;
@@ -121,14 +153,16 @@ export function buildArticleJsonLd(post: {
   publishDate: string;
   updatedDate?: string;
   author: string;
+  path?: string;
+  language?: string;
 }) {
-  const url = `${SITE_URL}/blog/${post.slug}`;
+  const url = `${SITE_URL}${post.path ?? `/blog/${post.slug}`}`;
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     "@id": `${url}#article`,
     url,
-    inLanguage: "en",
+    inLanguage: post.language ?? "en",
     headline: post.title,
     description: post.description,
     image: [`${SITE_URL}/opengraph-image`],

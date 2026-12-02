@@ -10,7 +10,7 @@ export function getHomepageFaq({ essential, complete, single, three, routes }: {
   three: boolean;
   routes: ReviewRoute[];
 }): FaqEntry[] {
-  const destinations = [...new Set(routes.filter(route => !route.appBlocked).map(route => DESTINATION_NAMES[route.destination]))];
+  const destinations = [...new Set(routes.map(route => DESTINATION_NAMES[route.destination]))];
   const showReviews = SHOW_INTERNATIONAL && destinations.length > 0;
   const usPlans = [
     ...(SHOW_PACKAGES && essential ? [`Essential is $${offers.essential.price} and includes ${offers.essential.interviews} full AI interviews and ${offers.essential.checks} U.S. Document Checks.`] : []),
@@ -34,7 +34,7 @@ export function getHomepageFaq({ essential, complete, single, three, routes }: {
     },
     ...(showReviews ? [{
       question: "How do UK and European Application Reviews work?",
-      answer: ["One paid review compares documents for one supported visa application. You’ll see missing, unclear or inconsistent details and what to check next. The checklist and sample report are free.",
+      answer: ["One paid review compares documents for one supported visa application. You’ll see missing, unclear or inconsistent details and what to check next. The checklist and sample report are free. International review packages have their own allowances. The free U.S. Document Check applies to eligible U.S. applications.",
         ...reviewPlans, ...(reviewPlans.length ? ["Prices are in USD."] : [])].join(" "),
     }] : []),
     {

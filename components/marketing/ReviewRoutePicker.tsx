@@ -53,13 +53,13 @@ export function ReviewRoutePicker({ routes, localReview, plans = [], initialRout
             {countries.map(country => <optgroup key={country} label={DESTINATION_NAMES[country]}>
               {routes.filter(item => item.destination === country).map(item => (
                 <option key={item.category} value={`${country}:${item.category}`}>
-                  {item.label}{localReview && item.appBlocked ? " · preview only" : ""}{item.kind === "national" ? " · national visa" : item.kind === "short-stay" ? " · short stay" : ""}
+                  {item.label}{item.kind === "national" ? " · national visa" : item.kind === "short-stay" ? " · short stay" : ""}
                 </option>
               ))}
             </optgroup>)}
           </select>
           <p id={`${selectId}-hint`} className="mt-2 text-sm text-muted-foreground">
-            {localReview ? "Local review catalog. Routes marked preview only cannot open in the app." : "Confirm your destination and category in the app before continuing."}
+            Confirm your destination and category in the app before continuing.
           </p>
           {suggestion && <div className="mt-3 flex flex-wrap items-center gap-4">
             {selectedPlan && <AppHandoffLink suggestion={{ ...suggestion, package: selectedPlan.id }} localReview={localReview} variant="accent">Continue with {selectedPlan.name}</AppHandoffLink>}
@@ -68,7 +68,7 @@ export function ReviewRoutePicker({ routes, localReview, plans = [], initialRout
           </div>}
         </div>
       ) : (
-        <p className="rounded-xl border bg-sage-soft p-4 text-sm">Application Reviews aren&apos;t available for this destination yet.</p>
+        <p className="rounded-xl border bg-sage-soft p-4 text-sm">The app confirms your destination, visa category and eligibility when you sign in.</p>
       )}
       {plans.length > 0 && <div className="mt-5 grid gap-4 md:grid-cols-2">
         {plans.map(plan => {

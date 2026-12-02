@@ -66,7 +66,7 @@ test("public content does not advertise measured confidence or obsolete direct s
   for (const post of getAllPosts()) assert.doesNotMatch(post.content, /confidence (?:scores|dropped)|answer, confidence and consistency/);
   const entry = fs.readFileSync("components/layout/CtaButton.tsx", "utf8");
   assert.ok(entry.includes("EXTERNAL_APP_URL"));
-  const legacy = fs.readFileSync("app/start/page.tsx", "utf8");
+  const legacy = fs.readFileSync("app/(en)/start/page.tsx", "utf8");
   assert.ok(legacy.includes("Continue to the app"));
   assert.doesNotMatch(legacy, /\/api\/checkout-entry|href="[^"]*\/signup/);
 });

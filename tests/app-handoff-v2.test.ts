@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { handoffUrl, parseSuggestion, REVIEW_ROUTES } from "../lib/config/handoff";
-import { packageMatches, releasedReviewRoutes } from "../lib/config/commercial-readiness";
+import { packageMatches } from "../lib/config/commercial-readiness";
 import { DESTINATION_OFFERS } from "../lib/config/destination-offers";
 import { addHandoffContext, captureMarketingContext } from "../lib/tracking/handoff-context";
 
@@ -21,32 +21,25 @@ test("v2 links are signup suggestions with exact route and package codes", () =>
   assert.equal(parseSuggestion(new URLSearchParams("destination=US&intent=interview&package=review_3")), null);
 });
 
-test("all 31 exact pairs are modeled and release requires the pair and current app availability", () => {
+test("all 31 international pairs hand off to app signup with exact category and package", () => {
+  const context = captureMarketingContext("?utm_source=launch", "/pricing", null);
   assert.equal(REVIEW_ROUTES.length, 31);
   assert.equal(new Set(REVIEW_ROUTES.map(r => `${r.destination}:${r.category}`)).size, 31);
-  assert.equal(REVIEW_ROUTES.filter(r => r.appBlocked).length, 9);
-  const rows = { documents_available: true, enabled_visas: ["GB_STUDENT", "FR_STUDENT", "SCHENGEN_TOURISM"] };
-  const allowed = "GB:GB_STUDENT,FR:FR_WORK,ES:SCHENGEN_TOURISM";
-  assert.deepEqual(releasedReviewRoutes(rows, allowed).map(r => r.category), ["GB_STUDENT"]);
-  assert.deepEqual(releasedReviewRoutes({ ...rows, documents_available: false }, allowed), []);
-  assert.deepEqual(releasedReviewRoutes(rows, ""), []);
-});
-
-test("blocked destination codes can be inspected on loopback but cannot become app links", () => {
-  for (const route of REVIEW_ROUTES.filter(route => route.appBlocked)) {
-    const suggestion = { destination: route.destination, category: route.category, intent: "review" as const };
-    const local = handoffUrl(suggestion, { localReview: true });
-    const params = new URL(local, "http://localhost:3022").searchParams;
-    assert.equal(parseSuggestion(params), null);
-    assert.deepEqual(parseSuggestion(params, { includeStagedRoutes: true }), { ...suggestion, package: undefined, promo: undefined });
-    assert.throws(() => handoffUrl(suggestion));
-    const tracked = new URL(addHandoffContext(local, captureMarketingContext("?utm_source=review", "/pricing", null)), "http://localhost:3022");
-    assert.equal(tracked.pathname, "/start");
-    assert.equal(tracked.searchParams.get("utm_source"), "review");
+  for (const route of REVIEW_ROUTES) {
+    for (const plan of ["review_1", "review_3"] as const) {
+      const suggestion = { destination: route.destination, category: route.category, intent: "review" as const, package: plan };
+      const href = handoffUrl(suggestion);
+      const url = new URL(addHandoffContext(href, context));
+      assert.equal(url.origin, "https://app.visaprepper.com");
+      assert.equal(url.pathname, "/signup");
+      assert.equal(url.searchParams.get("utm_source"), "launch");
+      assert.deepEqual(parseSuggestion(url.searchParams), { ...suggestion, promo: undefined });
+    }
   }
+  assert.equal(parseSuggestion(new URLSearchParams("destination=GB&category=SCHENGEN_TOURISM&intent=review")), null);
 });
 
-test("package links fail closed when public checkout disagrees with any approved terms", () => {
+test("the published app offering fails verification when checkout disagrees with any approved terms", () => {
   const plan = DESTINATION_OFFERS.essential;
   const published = { enabled: true, price_cents: 1999, interviews: 2, documents: 3, reviews: 0, validity_days: 90 };
   assert.ok(packageMatches({ checkout_available: true, packages: { essential: published } }, plan));

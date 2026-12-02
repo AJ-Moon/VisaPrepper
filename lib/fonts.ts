@@ -20,9 +20,10 @@ export const fraunces = Fraunces({
 });
 
 // Native-script fonts — used only where Urdu/Hindi/Bengali text is actually
-// rendered today (homepage/footer language chips), not loaded globally.
+// rendered. Keep their preloads off so they don’t compete with above-the-fold text.
 export const notoUrdu = Noto_Sans_Arabic({
   subsets: ["arabic"],
+  preload: false,
   variable: "--font-noto-urdu",
   display: "swap",
   weight: ["500", "600"],
@@ -30,6 +31,7 @@ export const notoUrdu = Noto_Sans_Arabic({
 
 export const notoHindi = Noto_Sans_Devanagari({
   subsets: ["devanagari"],
+  preload: false,
   variable: "--font-noto-hindi",
   display: "swap",
   weight: ["500", "600"],
@@ -37,6 +39,7 @@ export const notoHindi = Noto_Sans_Devanagari({
 
 export const notoBengali = Noto_Sans_Bengali({
   subsets: ["bengali"],
+  preload: false,
   variable: "--font-noto-bengali",
   display: "swap",
   weight: ["500", "600"],

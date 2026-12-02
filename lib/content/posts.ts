@@ -5,7 +5,7 @@ import GithubSlugger from "github-slugger";
 import { z } from "zod";
 import { RELEASE, SHOW_PACKAGES, SHOW_PREVIEW, US_INTERVIEW_LANGUAGES } from "@/lib/config/marketing-release";
 
-const BLOG_DIR = path.join(process.cwd(), "content", "blog");
+const BLOG_ROOT = path.join(process.cwd(), "content");
 
 const frontmatterSchema = z.object({
   title: z.string(),
@@ -80,22 +80,28 @@ function commercialCopy(text: string, slug: string) {
     current = current.replace("- free visa interview guides; and", "- a free AI interview preview for eligible U.S. applicants;\n- free visa interview guides; and")
       .replace("Visa Prepper's free option includes one document check", "Eligible U.S. applicants can try the AI interviewer with a free preview. The free option also includes one document check");
   }
+  if (SHOW_PREVIEW) {
+    current = current.replace(/It does not include an AI interview\./g, "Eligible U.S. applicants can also try one short AI interview preview.")
+      .replace(/; it does not include an AI interview/g, "; eligible U.S. applicants can also try a short AI interview preview");
+  }
   return current;
 }
 
-let cachedPosts: Post[] | null = null;
+const cachedPosts = new Map<string, Post[]>();
 
-export function getAllPosts(): Post[] {
-  if (cachedPosts) return cachedPosts;
+export function getAllPosts(language: "en" | "es" = "en"): Post[] {
+  const cached = cachedPosts.get(language);
+  if (cached) return cached;
 
-  const filenames = fs.readdirSync(BLOG_DIR).filter((name) => name.endsWith(".mdx"));
+  const blogDir = language === "es" ? path.join(BLOG_ROOT, "es", "blog") : path.join(BLOG_ROOT, "blog");
+  const filenames = fs.readdirSync(blogDir).filter((name) => name.endsWith(".mdx"));
 
   const posts = filenames
     .map((filename) => {
-      const raw = fs.readFileSync(path.join(BLOG_DIR, filename), "utf8");
+      const raw = fs.readFileSync(path.join(blogDir, filename), "utf8");
       const { data, content: source } = matter(raw);
       const frontmatter = frontmatterSchema.parse(data);
-      const content = commercialCopy(source, frontmatter.slug);
+      const content = language === "en" ? commercialCopy(source, frontmatter.slug) : source;
       return {
         ...frontmatter,
         faq: frontmatter.faq.map(item => ({ ...item, answer: commercialCopy(item.answer, frontmatter.slug) })),
@@ -107,7 +113,7 @@ export function getAllPosts(): Post[] {
     .filter((post) => !post.draft)
     .sort((a, b) => (a.publishDate < b.publishDate ? 1 : -1));
 
-  cachedPosts = posts;
+  cachedPosts.set(language, posts);
   return posts;
 }
 

@@ -30,7 +30,7 @@ test("new guides have distinct intent, original publication dates, valid schema 
 });
 
 test("worldwide U.S. application access remains distinct from non-U.S. route eligibility", () => {
-  const home = fs.readFileSync("app/page.tsx", "utf8");
+  const home = fs.readFileSync("app/(en)/page.tsx", "utf8");
   assert.match(home, /Practise your US visa interview/);
   assert.match(home, /Eligible applicants worldwide/);
   assert.match(home, /SHOW_INTERNATIONAL/);
@@ -42,13 +42,13 @@ test("worldwide U.S. application access remains distinct from non-U.S. route eli
   assert.match(global.content, /actual nationality/);
   assert.match(global.content, /UK and European routes retain their applicant-country eligibility rules/);
   const offers = buildSoftwareApplicationJsonLd().offers;
-  assert.equal(offers.find(p => p.price === 44)?.availability, "https://schema.org/InStock");
-  assert.ok(offers.every(p => p.eligibleRegion.name === "Worldwide"));
+  assert.equal(offers.find(p => p.price === 44)?.availability, undefined);
+  assert.ok(offers.every(p => p.eligibleRegion?.name === "Worldwide"));
   for (const post of getAllPosts()) {
     const copy = `${post.content} ${post.faq.map(f => f.answer).join(" ")}`;
     assert.doesNotMatch(copy, /app(?:lication)? (?:access )?currently supports (?:applicants from )?Pakistan and India|Bangladesh support (?:is|are) coming soon|not yet enabled|additional applicant countries are planned|Bangladesh(?:i)?[^.]{0,95}(?:cannot use|coming soon)|not yet available to Bangladeshi/i, post.slug);
   }
-  const blog = fs.readFileSync("app/blog/[slug]/page.tsx", "utf8");
+  const blog = fs.readFileSync("app/(en)/blog/[slug]/page.tsx", "utf8");
   assert.doesNotMatch(blog, /!comingSoon/);
   const countries = fs.readFileSync("lib/config/offering.ts", "utf8");
   assert.match(countries, /name: "Bangladesh"[^\n]*Supported U.S. routes/);

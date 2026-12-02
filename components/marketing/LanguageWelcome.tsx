@@ -1,5 +1,6 @@
 import { SITE_INTERVIEW_LOCALES } from "@/lib/config/marketing-release";
 import { NATIVE_SCRIPT_BY_LOCALE } from "@/lib/fonts";
+import { LanguageAudioButton } from "@/components/marketing/LanguageAudioButton";
 import { LanguageChip } from "@/components/marketing/LanguageChip";
 
 const MESSAGES: Record<string, { text: string; status: string }> = {
@@ -15,11 +16,13 @@ export function LanguageWelcome() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(170px,1fr))]">
         {SITE_INTERVIEW_LOCALES.map((locale) => {
           const script = NATIVE_SCRIPT_BY_LOCALE[locale.code];
-          return <div key={locale.code} className="lift-card rounded-2xl border border-border bg-surface p-5 shadow-sm">
+          const message = MESSAGES[locale.code];
+          return <div key={locale.code} className="lift-card flex min-w-0 flex-col items-start rounded-2xl border border-border bg-surface p-5 shadow-sm">
             <LanguageChip locale={locale} size="sm" />
             {locale.status === "live" && <p className="mt-3 text-sm font-semibold text-primary">U.S. interview practice</p>}
-            <p lang={locale.code} dir={script?.dir} className={`mt-5 text-lg leading-loose ${script?.className ?? ""}`}>{MESSAGES[locale.code].text}</p>
-            {locale.code !== "en" && <p lang={locale.code} dir={script?.dir} className={`mt-3 text-sm text-muted-foreground ${script?.className ?? ""}`}>{MESSAGES[locale.code].status}</p>}
+            <p lang={locale.code} dir={script?.dir} className={`mt-5 text-lg leading-loose ${script?.className ?? ""}`}>{message.text}</p>
+            {locale.code !== "en" && <p lang={locale.code} dir={script?.dir} className={`mt-3 text-sm text-muted-foreground ${script?.className ?? ""}`}>{message.status}</p>}
+            <LanguageAudioButton language={locale.label} src={`/audio/language-samples/${locale.code}.mp3`} />
           </div>;
         })}
       </div>

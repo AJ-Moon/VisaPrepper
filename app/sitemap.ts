@@ -1,4 +1,7 @@
 import type { MetadataRoute } from "next";
+import { PUBLISH_SPANISH_CONTENT, RELEASE, SHOW_INTERNATIONAL } from "@/lib/config/marketing-release";
+import { interviewAlternates, SPANISH_SIMULATOR } from "@/lib/seo/spanish";
+import { DESTINATION_LINKS } from "@/lib/config/destination-offers";
 import { SITE_URL } from "@/lib/config/site";
 import { PAGE_UPDATED } from "@/lib/seo/content-dates";
 import { getAllVisaTypeSlugs } from "@/lib/content/visa-types";
@@ -43,11 +46,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
+  const spanishRoutes: MetadataRoute.Sitemap = PUBLISH_SPANISH_CONTENT && !RELEASE.localReview ? [
+    { url: SITE_URL + SPANISH_SIMULATOR },
+    ...getAllPosts("es").map(post => ({ url: `${SITE_URL}/es/blog/${post.slug}`, lastModified: post.updatedDate ?? post.publishDate })),
+  ] : [];
   return [
     ...[...staticRoutes, ...visaTypeRoutes].map((route) => {
       const date = PAGE_UPDATED[new URL(route.url).pathname];
       return date ? { ...route, lastModified: date } : route;
     }),
     ...blogRoutes,
-  ];
+    ...spanishRoutes,
+    ...(SHOW_INTERNATIONAL && !RELEASE.localReview
+      ? [DESTINATION_LINKS.uk, DESTINATION_LINKS.schengen].map(path => ({ url: SITE_URL + path }))
+      : []),
+  ].map(route => {
+    const languages = interviewAlternates(new URL(route.url).pathname);
+    return languages && PUBLISH_SPANISH_CONTENT && !RELEASE.localReview ? { ...route, alternates: { languages } } : route;
+  });
 }

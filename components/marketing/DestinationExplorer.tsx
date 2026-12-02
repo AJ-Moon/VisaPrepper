@@ -93,7 +93,6 @@ export function DestinationExplorer({ routes }: { routes: ReviewRoute[] }) {
                       }))} />;
                     })
                   )}
-                  {routes.some(route => route.destination === destination.code && route.appBlocked) && <p className="mt-3 text-xs text-sage-soft">Preview only. App access needs release approval.</p>}
                 </div>
                 <LinkButton href={destination.href} className="relative mt-6 max-w-full bg-primary-foreground text-primary hover:bg-white focus-visible:outline-white">
                   {destination.action}

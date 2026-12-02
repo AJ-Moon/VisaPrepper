@@ -6,11 +6,13 @@ export function buildPageMetadata({
   description,
   path,
   ogImage = "/opengraph-image",
+  languages,
 }: {
   title: string;
   description: string;
   path: string;
   ogImage?: string;
+  languages?: Record<string, string>;
 }): Metadata {
   const url = `${SITE_URL}${path}`;
 
@@ -19,6 +21,7 @@ export function buildPageMetadata({
     description,
     alternates: {
       canonical: url,
+      ...(languages ? { languages } : {}),
     },
     openGraph: {
       title,

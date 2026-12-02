@@ -18,7 +18,6 @@ export type ReviewRoute = {
   category: string;
   label: string;
   kind: "uk" | "short-stay" | "national";
-  appBlocked?: true;
 };
 
 export const REVIEW_ROUTES: readonly ReviewRoute[] = [
@@ -29,9 +28,9 @@ export const REVIEW_ROUTES: readonly ReviewRoute[] = [
     ...shortStay.map(([code, label]): ReviewRoute => ({ destination, category: `${destination}_${code}`, label, kind: "short-stay" })),
     ...national.map(([code, label]): ReviewRoute => ({ destination, category: `${destination}_${code}`, label, kind: "national" })),
   ]),
-  // The app contract knows the codes, but its destination screen blocks these three.
+  // These destinations share the app’s short-stay schemas.
   ...(["ES", "NL", "CH"] as const).flatMap(destination => shortStay.map(([code, label]): ReviewRoute => ({
-    destination, category: `SCHENGEN_${code}`, label, kind: "short-stay", appBlocked: true,
+    destination, category: `SCHENGEN_${code}`, label, kind: "short-stay",
   }))),
 ];
 
@@ -47,7 +46,7 @@ export function cleanPromo(value?: string | null) {
   return code && /^[A-Z0-9-]{1,32}$/.test(code) ? code : undefined;
 }
 
-export function parseSuggestion(params: URLSearchParams, { includeStagedRoutes = false } = {}): Handoff | null {
+export function parseSuggestion(params: URLSearchParams): Handoff | null {
   const destination = params.get("destination")?.toUpperCase();
   const category = params.get("category")?.toUpperCase();
   const intent = params.get("intent");
@@ -62,7 +61,7 @@ export function parseSuggestion(params: URLSearchParams, { includeStagedRoutes =
     }
     return null;
   }
-  const route = REVIEW_ROUTES.find(route => (includeStagedRoutes || !route.appBlocked) && route.destination === destination && route.category === category);
+  const route = REVIEW_ROUTES.find(route => route.destination === destination && route.category === category);
   if (intent !== "review" || !route || (plan && plan !== "review_1" && plan !== "review_3")) return null;
   return { destination: route.destination, category: route.category, intent, package: plan === "review_1" || plan === "review_3" ? plan : undefined, promo: promo === "WELCOME25" ? undefined : promo };
 }
@@ -84,7 +83,7 @@ export function handoffUrl(suggestion: Handoff, options: {
   if (suggestion.category) params.set("category", suggestion.category);
   if (suggestion.package) params.set("package", suggestion.package);
   if (suggestion.promo) params.set("promo", suggestion.promo);
-  const clean = parseSuggestion(params, { includeStagedRoutes: localReview });
+  const clean = parseSuggestion(params);
   if (!clean) throw new Error("Incompatible app handoff");
   if (clean.promo) params.set("promo", clean.promo);
   else params.delete("promo");

@@ -19,6 +19,11 @@ export function marketingRelease(env: ReleaseEnvironment) {
 export const RELEASE = marketingRelease(process.env);
 export const SHOW_INTERNATIONAL = RELEASE.localReview || (RELEASE.handoffV2 && RELEASE.international);
 export const SHOW_PREVIEW = RELEASE.localReview || (RELEASE.handoffV2 && RELEASE.preview);
+// Acquisition content can be reviewed locally and approved independently of live app features.
+export const PUBLISH_SPANISH_CONTENT = process.env.MARKETING_SPANISH_CONTENT_ENABLED === "true";
+export const SHOW_SPANISH_CONTENT = RELEASE.localReview || PUBLISH_SPANISH_CONTENT;
+
+export const SHOW_WELCOME25 = RELEASE.localReview || (RELEASE.handoffV2 && RELEASE.packagesV2 && process.env.MARKETING_WELCOME25_ENABLED === "true");
 export const SHOW_PACKAGES = RELEASE.localReview || (RELEASE.handoffV2 && RELEASE.packagesV2);
 
 export const US_INTERVIEW_LANGUAGES = RELEASE.spanish

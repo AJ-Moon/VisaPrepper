@@ -43,7 +43,7 @@ export function addHandoffContext(href: string, context: MarketingContext) {
     return href;
   }
   if (url.origin !== EXTERNAL_APP_URL || (url.pathname !== "/signup" && !href.startsWith("/start?"))) return href;
-  const suggestion = parseSuggestion(url.searchParams, { includeStagedRoutes: url.pathname === "/start" });
+  const suggestion = parseSuggestion(url.searchParams);
   if (!suggestion) return href;
   // Explicit codes on individual buttons take precedence. The app still requires Apply.
   const packageId = suggestion.package ?? (suggestion.intent === "interview" ? "launch" : undefined);

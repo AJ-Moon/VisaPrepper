@@ -54,7 +54,7 @@ function WelcomePrice({ checkedAt, category, localReview, items }: {
         </div>)}
       </div>
     </div>}
-    {active && <p className="mt-3 text-xs leading-relaxed text-muted-foreground">WELCOME25 applies once to eligible verified accounts on their first paid purchase. Confirm eligibility in the app.</p>}
+    {active && <p className="mt-3 text-xs leading-relaxed text-muted-foreground">WELCOME25 applies to Complete for eligible verified accounts making their first paid U.S. package purchase. Earlier international purchases do not affect eligibility. The app confirms the final price.</p>}
     <PlanItems items={items} />
     <AppHandoffLink suggestion={{ destination: "US", category, intent: "interview", package: "launch", promo: active ? offer.promotion : undefined }} localReview={localReview} variant="accent">Choose Complete</AppHandoffLink>
   </>;

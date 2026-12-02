@@ -7,8 +7,8 @@ import { PreviewButton } from "./PreviewButton";
 import { AppHandoffLink } from "./AppHandoffLink";
 import { UsHandoffButton } from "./UsHandoffButton";
 import { ReviewRoutePicker } from "./ReviewRoutePicker";
-import { getCommercialReadiness } from "@/lib/config/commercial-readiness";
-import { SHOW_PACKAGES, SHOW_PREVIEW } from "@/lib/config/marketing-release";
+import { getMarketingCatalog } from "@/lib/config/commercial-readiness";
+import { SHOW_PACKAGES, SHOW_PREVIEW, SHOW_WELCOME25 } from "@/lib/config/marketing-release";
 import { DESTINATION_LINKS, DESTINATION_OFFERS as offers } from "@/lib/config/destination-offers";
 import { RELEASE } from "@/lib/config/marketing-release";
 import { PlanCard } from "./PlanCard";
@@ -41,7 +41,8 @@ function UsV2Pricing({ essential, complete, offerCheckedAt, category }: { essent
             `${offers.complete.interviews} complete AI interviews`, `${offers.complete.checks} U.S. Document Checks`,
             "Detailed personalised reports", `${offers.complete.validityDays}-day validity`,
           ]}
-          welcome={{ checkedAt: offerCheckedAt, category, localReview: RELEASE.localReview }}
+          welcome={SHOW_WELCOME25 ? { checkedAt: offerCheckedAt, category, localReview: RELEASE.localReview } : undefined}
+          action={!SHOW_WELCOME25 && <AppHandoffLink suggestion={{ destination: "US", category, intent: "interview", package: "launch" }} localReview={RELEASE.localReview} variant="accent">Choose Complete</AppHandoffLink>}
         />}
       </div>
       {(essential || complete) ? <PaymentTrust className="mt-5" /> : <p className="mt-4 text-sm text-muted-foreground">Check the app for current package availability.</p>}
@@ -49,7 +50,7 @@ function UsV2Pricing({ essential, complete, offerCheckedAt, category }: { essent
   );
 }
 
-function InternationalPricing({ readiness, selectedRoute }: { readiness: Awaited<ReturnType<typeof getCommercialReadiness>>; selectedRoute?: string }) {
+function InternationalPricing({ readiness, selectedRoute }: { readiness: ReturnType<typeof getMarketingCatalog>; selectedRoute?: string }) {
   const plans = readiness.routes.length > 0 ? [
     ...(readiness.single ? [{
       ...offers.single,
@@ -79,8 +80,8 @@ function InternationalPricing({ readiness, selectedRoute }: { readiness: Awaited
   );
 }
 
-export async function DestinationPricing({ international, usCategory, reviewRoute }: { international: boolean; usCategory?: UsCategory; reviewRoute?: string }) {
-  const readiness = await getCommercialReadiness();
+export function DestinationPricing({ international, usCategory, reviewRoute }: { international: boolean; usCategory?: UsCategory; reviewRoute?: string }) {
+  const readiness = getMarketingCatalog();
   const us = SHOW_PACKAGES
     ? <UsV2Pricing essential={readiness.essential} complete={readiness.complete} offerCheckedAt={readiness.offerCheckedAt} category={usCategory} /> : <Pricing headingLevel={3} />;
   if (!international) return us;

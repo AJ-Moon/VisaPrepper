@@ -7,7 +7,7 @@ import { DESTINATION_OFFERS } from "@/lib/config/destination-offers";
 import BundleExplanation from "@/components/marketing/BundleExplanation";
 import CheckCreditsFAQ from "@/components/marketing/CheckCreditsFAQ";
 import Link from "next/link";
-import { Check, Minus } from "lucide-react";
+import { Check } from "lucide-react";
 import { COMPLETE_OFFER } from "@/lib/config/offer";
 import { CtaButton } from "@/components/layout/CtaButton";
 export function Pricing({ headingLevel = 3, showDetails = true }: { headingLevel?: 2 | 3; showDetails?: boolean } = {}) {
@@ -19,7 +19,7 @@ export function Pricing({ headingLevel = 3, showDetails = true }: { headingLevel
         <Heading className="mt-3 font-display text-2xl font-semibold">{RELEASE.handoffV2 && RELEASE.preview ? DESTINATION_OFFERS.free.name : "Free"}</Heading>
         <p className="mt-3 text-muted-foreground">Find out what needs attention before deciding whether to pay for interviews.</p>
         <p className="mt-6 text-5xl font-semibold">$0 <span className="text-base font-normal">USD</span></p>
-        <ul className="my-7 flex-1 space-y-4">{["1 document check for eligible users", "Personalised document checklist", "Free preparation guides", "Selected document report examples"].map(text => <li key={text} className="flex gap-3"><Check className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true"/>{text}</li>)}{RELEASE.handoffV2 && RELEASE.preview ? <li className="flex gap-3"><Check className="mt-1 size-4 shrink-0 text-primary" aria-hidden="true" /><span>One eligible U.S. interview preview{showDetails && ` · about ${DESTINATION_OFFERS.free.minutes} minutes and ${DESTINATION_OFFERS.free.questions} questions`}. Full interviews and detailed reports are paid.</span></li> : <li className="flex gap-3 text-muted-foreground"><Minus className="mt-1 h-4 w-4 shrink-0" aria-hidden="true"/><span>No AI video interview</span></li>}</ul>
+        <ul className="my-7 flex-1 space-y-4">{["1 document check for eligible users", "Personalised document checklist", "Free preparation guides", "Selected document report examples"].map(text => <li key={text} className="flex gap-3"><Check className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true"/>{text}</li>)}{RELEASE.handoffV2 && RELEASE.preview ? <li className="flex gap-3"><Check className="mt-1 size-4 shrink-0 text-primary" aria-hidden="true" /><span>One eligible U.S. interview preview{showDetails && ` · about ${DESTINATION_OFFERS.free.minutes} minutes and ${DESTINATION_OFFERS.free.questions} questions`}. Full interviews and detailed reports are paid.</span></li> : null}</ul>
         {RELEASE.handoffV2 && RELEASE.preview && <div className="mb-3 grid"><PreviewButton /></div>}
         <UsHandoffButton intent="documents" label="Check my documents free" variant="primary" size="lg" />
         <Link href="/#sample-report" className="mt-4 text-center text-sm underline underline-offset-4">See the sample document report</Link>

@@ -63,7 +63,7 @@ test("new guides are dated today, unique in intent, cite official sources and ar
 });
 
 test("root layout no longer hands the homepage canonical to error pages", () => {
-  const layout = fs.readFileSync("app/layout.tsx", "utf8");
+  const layout = fs.readFileSync("app/(en)/layout.tsx", "utf8");
   assert.doesNotMatch(layout, /canonical:\s*"\/"/);
   assert.match(layout, /"max-image-preview": "large"/);
 });

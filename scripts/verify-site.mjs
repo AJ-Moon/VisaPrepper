@@ -1,16 +1,24 @@
 import assert from "node:assert/strict";
 const origin=process.argv[2]||"http://localhost:3004";
 const review=process.argv.includes("--review");
+const commercial=process.argv.includes("--commercial");
+const fullCatalog=review||commercial;
 const reviewRoutes=["/uk-visa-application-review","/schengen-visa-application-review"];
 const canonicalOrigin="https://visaprepper.com";
 const sitemapResponse=await fetch(origin+"/sitemap.xml");
 assert.equal(sitemapResponse.status,200);
 const sitemap=await sitemapResponse.text();
 const routes=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
-assert.equal(routes.length,57);
+assert.equal(routes.length,commercial ? 67 : 57);
+if(commercial){
+ const spanish=routes.filter(path=>path.startsWith("/es/"));
+ assert.equal(spanish.length,8);
+ assert.ok(spanish.includes("/es/simulador-entrevista-visa-americana"));
+ assert.equal(spanish.filter(path=>path.startsWith("/es/blog/")).length,7);
+}
 for(const path of ["/us-visa-mock-interview","/ai-visa-interview"])assert.ok(routes.includes(path),"product page in sitemap "+path);
 assert.equal(new Set(routes).size,routes.length);
-for(const path of reviewRoutes) assert.ok(!routes.includes(path), "unreleased route excluded from sitemap: "+path);
+for(const path of reviewRoutes) assert.equal(routes.includes(path),commercial,"international review in commercial sitemap only: "+path);
 assert.ok(!routes.includes("/start"));
 assert.ok(routes.includes("/blog/best-ai-visa-interview-tools"));
 assert.ok(routes.includes("/blog/free-ai-visa-mock-interview-online"));
@@ -22,6 +30,7 @@ for(const path of review ? [...routes,...reviewRoutes] : routes){
  const response=await fetch(origin+path);assert.equal(response.status,200,path);
  const html=await response.text();pages.set(path,html);
  assert.ok(!/noindex/i.test(response.headers.get("x-robots-tag")||""),path);
+ if(path.startsWith("/es/"))assert.match(html, /<html[^>]+lang="es"/);
  assert.equal([...html.matchAll(/<h1(?:\s|>)/g)].length,1,path+" one h1");
  const title=html.match(/<title>(.*?)<\/title>/s)?.[1];
  assert.ok(title&&!titles.has(title),path+" unique title");titles.add(title);
@@ -84,12 +93,13 @@ for(const path of practiceRoutes){
  const alternates=[...html.matchAll(/<link\b[^>]*rel="alternate"[^>]*>/gi)].map(m=>m[0]);
  for(const [language,href]of [["en","/visa-interview-practice"],["en-IN","/visa-interview-practice/india"],["en-PK","/visa-interview-practice/pakistan"],["x-default","/visa-interview-practice"]])assert.ok(alternates.some(tag=>new RegExp(`hreflang="${language}"`,"i").test(tag)&&tag.includes(`href="${canonicalOrigin}${href}"`)),path+" reciprocal regional alternate "+language);
 }
-assert.deepEqual(product.offers.map(p=>p.price),[0,44]);
-assert.deepEqual(product.inLanguage,review ? ["en","ur","hi","es"] : ["en","ur","hi"]);
+assert.deepEqual(product.offers.map(p=>p.price),fullCatalog ? [0,19.99,44] : [0,44]);
+assert.deepEqual(product.inLanguage,fullCatalog ? ["en","ur","hi","es"] : ["en","ur","hi"]);
 for(const phrase of ["Explore sample document report", "U.S. Document Check", "UK Application Review", "Schengen Application Review", "Illustrative sample", "Self", "Family support", "WhatsApp help", "Chat with us on WhatsApp", "Secure payments powered by Stripe"])assert.ok(home.includes(phrase),phrase);
 for(const offer of product.offers){assert.equal(offer.eligibleRegion.name,"Worldwide");assert.match(offer.description,/UK and European routes retain their applicant-country eligibility rules/);}
-assert.equal(product.offers.find(p=>p.price===44).availability,"https://schema.org/InStock");
-for(const phrase of ["U.S. visa preparation for applicants worldwide", "UK and European routes have country-specific eligibility"])assert.ok(home.includes(phrase),phrase);
+assert.equal(product.offers.find(p=>p.price===44).availability,commercial ? "https://schema.org/InStock" : undefined);
+assert.ok(home.includes("U.S. visa preparation for applicants worldwide"));
+assert.ok(home.includes(fullCatalog ? "live in and apply from their own country" : "UK and European routes have country-specific eligibility"));
 for(const slug of ["f1-visa-mock-interview-online-7-day-plan","us-visa-interview-preparation-any-country","b1-b2-visa-mock-interview-scenarios"]){
  const path="/blog/"+slug;assert.ok(routes.includes(path),"new article in sitemap "+path);
  assert.ok(home.includes(path),"new article linked from home "+path);
@@ -100,11 +110,13 @@ for(const slug of ["f1-visa-mock-interview-online-7-day-plan","us-visa-interview
 
 assert.ok(!home.includes("Application Check limits:"), "no technical upload limits on the homepage");
 assert.match(home, /powered-by-stripe-white\.svg/);
-assert.equal(home.includes("Try a free interview preview"),review,"preview primary CTA only staged");
+assert.equal(home.includes("Try a free interview preview"),fullCatalog,"preview primary CTA only staged");
 assert.doesNotMatch(home.slice(0,home.indexOf('id="pricing"')), /about 2 minutes|2 questions/);
-if(review){
+if(fullCatalog){
   assert.ok(home.indexOf('id="hero-title"') < home.indexOf('id="destination-paths"') && home.indexOf('id="destination-paths"') < home.indexOf('<video'));
-  assert.match(home, /href="\/start\?destination=US&amp;intent=preview"/);
+  assert.match(home, commercial
+    ? /href="https:\/\/app\.visaprepper\.com\/signup\?destination=US&amp;intent=preview"/
+    : /href="\/start\?destination=US&amp;intent=preview"/);
   assert.match(home, /View preparation plans/);
   const pricing=pages.get("/pricing").replaceAll("<!-- -->","");
   for(const phrase of ["Free Experience","$19.99","$8.99","$16.99","WELCOME25","2 questions","Secure payments powered by Stripe","UK &amp; Europe"])assert.ok(pricing.includes(phrase),phrase);
@@ -115,13 +127,18 @@ if(review){
   assert.match(pages.get("/visa-types/f1"),/destination=US&amp;intent=preview&amp;category=F1/);
   assert.equal([...pricing.matchAll(/<option[^>]*value="[A-Z]{2}:[A-Z_]+"/g)].length,31);
   for(const destination of ["ES","NL","CH"]) assert.match(pricing,new RegExp(`value="${destination}:SCHENGEN_TOURISM"`));
-  const blocked=await(await fetch(origin+"/start?destination=ES&category=SCHENGEN_TOURISM&intent=review&package=review_1")).text();
-  assert.match(blocked,/Access in the app still needs release approval/);
-  assert.doesNotMatch(blocked,/Continue to local app/);
-  const reviewLink = await fetch(origin+"/start?destination=GB&category=GB_STUDENT&intent=review&package=review_3&promo=PARTNER1&utm_source=newsletter&from=/pricing");
-  assert.equal(reviewLink.status,200);
-  assert.match(await reviewLink.text(),/Preselected package.*?Three Reviews/);
-  assert.doesNotMatch(pricing,/https:\/\/app\.visaprepper\.com[^" ]*intent=preview/);
+  if(commercial){
+    assert.match(pricing,/https:\/\/app\.visaprepper\.com\/signup\?destination=US&amp;intent=preview/);
+    assert.doesNotMatch(pricing+" "+home,/coming soon|awaiting (?:activation|availability)|preview only|release approval/i);
+    for(const path of routes.filter(path=>path.startsWith("/es/"))){
+      assert.match(pages.get(path),/https:\/\/app\.visaprepper\.com\/signup\?destination=US&amp;intent=preview/);
+    }
+  }else{
+    const reviewLink=await fetch(origin+"/start?destination=GB&category=GB_STUDENT&intent=review&package=review_3&promo=PARTNER1&utm_source=newsletter&from=/pricing");
+    assert.equal(reviewLink.status,200);
+    assert.match(await reviewLink.text(),/Preselected package.*?Three Reviews/);
+    assert.doesNotMatch(pricing,/https:\/\/app\.visaprepper\.com[^" ]*intent=preview/);
+  }
 }else{
   for(const path of reviewRoutes)assert.equal((await fetch(origin+path)).status,404,path);
   assert.doesNotMatch(pages.get("/pricing"),/\$19\.99|\$8\.99|\$16\.99|WELCOME25/);
@@ -142,7 +159,7 @@ assert.ok(!home.includes('src="/reference-screenshots/'));
 assert.ok(!pages.get("/partners").includes("ajmoon2202@gmail.com"),"partner email is not shown on the public page");
 assert.ok(!pages.get("/partners/apply").includes("ajmoon2202@gmail.com"),"partner email is not shown in the form HTML");
 for(const phrase of ["Full name","Email","WhatsApp or phone","Website or social profile URL","Send Application"])assert.ok(pages.get("/partners/apply").includes(phrase),`partner form ${phrase}`);
-for(const lang of review ? ["ur","hi","es"] : ["ur","hi"])assert.ok(home.includes('lang="'+lang+'"'),lang+" language tag");
+for(const lang of fullCatalog ? ["ur","hi","es"] : ["ur","hi"])assert.ok(home.includes('lang="'+lang+'"'),lang+" language tag");
 assert.match(await(await fetch(origin+"/start")).text(),/noindex/);
 assert.equal((await fetch(origin+"/does-not-exist")).status,404);
 assert.equal((await fetch(origin+"/visa-interview-practice/unsupported-country")).status,404);
