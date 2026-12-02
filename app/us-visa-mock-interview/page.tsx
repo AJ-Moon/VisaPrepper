@@ -1,9 +1,9 @@
+import { UsHandoffButton } from "@/components/marketing/UsHandoffButton";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { CtaButton } from "@/components/layout/CtaButton";
 import { CTASection } from "@/components/marketing/CTASection";
 import { FAQAccordion } from "@/components/faq/FAQAccordion";
 import { JsonLd } from "@/lib/seo/json-ld";
@@ -116,7 +116,7 @@ export default function UsVisaMockInterviewPage() {
     <Container className="py-12 sm:py-16">
       <SectionHeading titleAs="h1" eyebrow="US visa mock interview" title="A US visa mock interview on video, built from your own application." description="Practice the conversation before the real one: answer out loud, handle follow-up questions and see exactly which answers need work." />
       <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">A good mock visa interview is not a list of questions to memorize. It is a rehearsal of your own facts: why you are traveling or studying, who pays, what ties you have at home and what you will do next. VisaPrepper runs that rehearsal as an online video interview with an AI interviewer, using the details from your DS-160, so the questions sound like your case and not someone else&apos;s.</p>
-      <div className="mt-7 flex flex-wrap gap-4"><CtaButton intent="free" label="Check my documents free" size="lg" variant="accent" /><Link href="/pricing" className="self-center font-semibold text-primary underline underline-offset-4">See the mock interview package</Link></div>
+      <div className="mt-7 flex flex-wrap gap-4"><UsHandoffButton intent="documents" label="Check my documents free" size="lg" variant="accent" /><Link href="/pricing" className="self-center font-semibold text-primary underline underline-offset-4">See the mock interview package</Link></div>
       <p className="mt-4 max-w-3xl text-sm text-muted-foreground">One free document check for eligible users. Full AI video mock interviews are in the $44 one-time package (6 interviews, 10 document checks, 90 days). Independent practice tool, not affiliated with any government.</p>
     </Container>
 

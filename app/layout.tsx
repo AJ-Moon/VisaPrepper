@@ -48,7 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <SiteFooter />
         <WhatsAppHelp />
-        <MetaPixel />
+        <MetaPixel handoffV2={RELEASE.localReview || RELEASE.handoffV2} />
       </body>
     </html>
   );

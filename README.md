@@ -112,3 +112,17 @@ npm run test:site -- http://localhost:3004
 The site checker is read-only against non-local origins. Synthetic partner
 submission tests run only on localhost. See `docs/release-readiness.md` for
 the remaining app, partner, store-link and SEO dependencies.
+
+### Local commercial handoff review
+
+Build and start the review on loopback:
+
+```sh
+MARKETING_LOCAL_REVIEW=true npm run build -- --webpack
+MARKETING_LOCAL_REVIEW=true npm start -- --hostname 127.0.0.1 --port 3022
+npm run test:site -- http://127.0.0.1:3022 --review
+```
+
+The review shows v2 signup links as previews on the marketing `/start` page. If the isolated commercial app is already running, optionally set `MARKETING_LOCAL_APP_ORIGIN=http://localhost:5190` when starting the marketing server to enable a local continuation. The review only accepts a loopback app origin.
+
+The production switches in `.env.example` all default off. Enable `MARKETING_HANDOFF_V2_ENABLED` only once the app's v2 links and destination confirmation are released. Preview, Spanish, UK/Europe and package switches remain separate. Paid v2 offers require matching public app terms through `MARKETING_APP_API_ORIGIN`. International route links require both a matching app-enabled category and the exact pair in `MARKETING_INTERNATIONAL_ROUTES` (for example `GB:GB_STUDENT`). ES, NL and CH remain blocked by the current app contract. The 57 public sitemap URLs are unchanged.

@@ -1,3 +1,7 @@
+import { US_CATEGORIES } from "@/lib/config/handoff";
+import { RELEASE, SHOW_PACKAGES } from "@/lib/config/marketing-release";
+import { PreviewButton } from "@/components/marketing/PreviewButton";
+import { UsHandoffButton } from "@/components/marketing/UsHandoffButton";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -27,13 +31,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function VisaTypePage({ params }: { params: Promise<{ slug: string }> }) {
   const visaType = getVisaTypeBySlug((await params).slug);
   if (!visaType) notFound();
+  const category = US_CATEGORIES[visaType.slug as keyof typeof US_CATEGORIES];
   return <>
     <Container className="pt-8"><Breadcrumbs entries={[{ name: "Home", path: "/" }, { name: "Visa types", path: "/visa-types" }, { name: visaType.code, path: `/visa-types/${visaType.slug}` }]} /></Container>
     <Container className="py-12 sm:py-16">
       <p className="section-eyebrow text-sm font-semibold text-primary">U.S. applicants worldwide · English, Urdu & Hindi</p>
       <h1 className="mt-4 max-w-3xl font-display text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">{visaType.h1}</h1>
       <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">{visaType.intro}</p>
-      <Link href="/pricing" className="mt-6 inline-flex items-center gap-2 font-semibold text-primary underline underline-offset-4">Six interviews for $44 <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+      {(RELEASE.handoffV2 || RELEASE.localReview) && <div className="mt-5 flex flex-wrap gap-3">
+        <PreviewButton category={category} />
+        <UsHandoffButton intent="documents" category={category} label="Check my documents" variant="secondary" />
+        <UsHandoffButton intent="interview" category={category} label="Continue to interview plans" variant="secondary" />
+      </div>}
+      <Link href={SHOW_PACKAGES && category ? `/pricing?category=${category}` : "/pricing"} className="mt-6 inline-flex items-center gap-2 font-semibold text-primary underline underline-offset-4">Six interviews for $44 <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
       <p className="mt-4 text-sm text-muted-foreground">Choose “Another country” in the app, then select your actual nationality. You can also read local preparation guides for <Link href="/visa-interview-practice/india" className="text-primary underline">India</Link> or <Link href="/visa-interview-practice/pakistan" className="text-primary underline">Pakistan</Link>, or explore <Link href="/visa-interview-practice" className="text-primary underline">all AI video interview practice</Link>.</p>
     </Container>
     <section className="bg-surface-muted"><Container className="py-12">

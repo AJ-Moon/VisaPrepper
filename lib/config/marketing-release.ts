@@ -7,6 +7,8 @@ export function marketingRelease(env: ReleaseEnvironment) {
   const localReview = env.MARKETING_LOCAL_REVIEW === "true" && !env.VERCEL && !env.CI;
   return {
     localReview,
+    handoffV2: env.MARKETING_HANDOFF_V2_ENABLED === "true",
+    packagesV2: env.MARKETING_PACKAGES_V2_ENABLED === "true",
     preview: env.MARKETING_PREVIEW_ENABLED === "true",
     spanish: env.MARKETING_SPANISH_ENABLED === "true",
     international: env.MARKETING_INTERNATIONAL_ENABLED === "true",
@@ -15,8 +17,10 @@ export function marketingRelease(env: ReleaseEnvironment) {
 
 // Read only in server modules. Local review can show designs without enabling an app handoff.
 export const RELEASE = marketingRelease(process.env);
-export const SHOW_INTERNATIONAL = RELEASE.localReview || RELEASE.international;
-export const SHOW_PREVIEW = RELEASE.localReview || RELEASE.preview;
+export const SHOW_INTERNATIONAL = RELEASE.localReview || (RELEASE.handoffV2 && RELEASE.international);
+export const SHOW_PREVIEW = RELEASE.localReview || (RELEASE.handoffV2 && RELEASE.preview);
+export const SHOW_PACKAGES = RELEASE.localReview || (RELEASE.handoffV2 && RELEASE.packagesV2);
+
 export const US_INTERVIEW_LANGUAGES = RELEASE.spanish
   ? "English, Urdu, Hindi and Spanish"
   : "English, Urdu and Hindi";

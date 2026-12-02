@@ -1,19 +1,28 @@
+import { getCommercialReadiness } from "@/lib/config/commercial-readiness";
 import { notFound } from "next/navigation";
 import { ReviewLanding } from "@/components/marketing/ReviewLanding";
 import { RELEASE, SHOW_INTERNATIONAL } from "@/lib/config/marketing-release";
 import { DESTINATION_LINKS } from "@/lib/config/destination-offers";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata = {
+const pageMetadata = {
   ...buildPageMetadata({
     title: "Schengen Short-Stay Visa Application Review",
     description: "Compare itinerary, accommodation and insurance in a supported Schengen short-stay application. See separate national visa routes for France, Germany and Italy.",
     path: DESTINATION_LINKS.schengen,
   }),
-  ...(!RELEASE.international || RELEASE.localReview ? { robots: { index: false, follow: false } } : {}),
 };
 
-export default function Page() {
+async function routesForPage() {
+  return (await getCommercialReadiness()).routes.filter(route => route.destination !== "GB");
+}
+
+export async function generateMetadata() {
+  const routes = await routesForPage();
+  return { ...pageMetadata, ...(RELEASE.localReview || routes.length === 0 ? { robots: { index: false, follow: false } } : {}) };
+}
+
+export default async function Page() {
   if (!SHOW_INTERNATIONAL) notFound();
-  return <ReviewLanding route="schengen" />;
+  return <ReviewLanding route="schengen" releasedRoutes={await routesForPage()} />;
 }

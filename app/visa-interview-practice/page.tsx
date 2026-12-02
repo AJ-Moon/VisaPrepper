@@ -1,3 +1,4 @@
+import { UsHandoffButton } from "@/components/marketing/UsHandoffButton";
 import { HeroFixVisual } from "@/components/marketing/HeroFixVisual";
 import { PreviewButton } from "@/components/marketing/PreviewButton";
 import { SHOW_PREVIEW, US_INTERVIEW_LANGUAGES } from "@/lib/config/marketing-release";
@@ -6,7 +7,6 @@ import { Check } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { CtaButton } from "@/components/layout/CtaButton";
 import { CTASection } from "@/components/marketing/CTASection";
 import { FAQAccordion } from "@/components/faq/FAQAccordion";
 import { JsonLd } from "@/lib/seo/json-ld";
@@ -47,7 +47,7 @@ export default function VisaInterviewPracticePage() {
     <section className="brand-hero mt-5 border-y"><Container className="grid items-center gap-8 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.88fr)] lg:gap-12"><div className="min-w-0">
       <SectionHeading titleAs="h1" eyebrow="VisaPrepper" title="US visa interview practice online, built around your application." description="A real interview is about your plans. Practice explaining them on camera, answer follow-up questions and leave knowing what to work on." />
       <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">If you are looking for an online <Link href="/us-visa-mock-interview" className="text-primary underline">US visa mock interview</Link> or an <Link href="/ai-visa-interview" className="text-primary underline">AI visa interview</Link> to practice with, VisaPrepper offers a complete video conversation using your camera and microphone. Your own form and personal details guide the questions. You get feedback on your answer clarity and consistency after each paid interview. New to preparing? Start with <Link href="/blog/how-to-practice-for-us-visa-interview" className="text-primary underline">how to practice for a US visa interview</Link>.</p>
-      <div className="mt-7 flex flex-wrap gap-4">{SHOW_PREVIEW ? <PreviewButton /> : <CtaButton intent="free" label="Check my documents free" size="lg" variant="accent" />}<Link href="/pricing" className="self-center font-semibold text-primary underline underline-offset-4">See the interview package</Link></div>
+      <div className="mt-7 flex flex-wrap gap-4">{SHOW_PREVIEW ? <PreviewButton /> : <UsHandoffButton intent="documents" label="Check my documents free" size="lg" variant="accent" />}<Link href="/pricing" className="self-center font-semibold text-primary underline underline-offset-4">See the interview package</Link></div>
       <p className="mt-4 max-w-3xl text-sm text-muted-foreground">One free document check for eligible users. Complete AI video interviews are included in the paid package. Supported U.S. routes welcome applicants worldwide. Choose “Another country” in the app, then select your actual nationality.</p>
     </div><div className="hidden min-w-0 lg:block"><HeroFixVisual /></div></Container></section>
 

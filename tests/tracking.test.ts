@@ -58,7 +58,7 @@ test("pixel code sends no customer data and stays off the app", () => {
   const calls = [...source.matchAll(/fbq\("(?:track|trackCustom)", "([A-Za-z]+)"\)/g)].map((m) => m[1]);
   assert.deepEqual(calls.sort(), ["PageView", "StartSignup", "ViewContent"]);
   assert.doesNotMatch(source, /\bem\b|email|phone|external_id|nationality/i);
-  assert.ok(fs.readFileSync("app/layout.tsx", "utf8").includes("<MetaPixel />"));
+  assert.match(fs.readFileSync("app/layout.tsx", "utf8"), /<MetaPixel\b[^>]*\/>/);
 });
 
 test("the privacy policy describes the pixel", () => {

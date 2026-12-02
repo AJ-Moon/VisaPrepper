@@ -99,11 +99,19 @@ assert.equal(home.includes("Try a free interview preview"),review,"preview prima
 assert.doesNotMatch(home, /about 2 minutes|2 questions/);
 if(review){
   assert.ok(home.indexOf('id="hero-title"') < home.indexOf('id="destinations"') && home.indexOf('id="destinations"') < home.indexOf('<video'));
-  assert.match(home, /href="\/start\?intent=preview"/);
+  assert.match(home, /href="\/start\?destination=US&amp;intent=preview"/);
   assert.match(home, /View preparation plans/);
   const pricing=pages.get("/pricing").replaceAll("<!-- -->","");
   for(const phrase of ["Free Experience","$19.99","$8.99","$16.99","WELCOME25","2 questions","Secure payments powered by Stripe","UK &amp; Europe"])assert.ok(pricing.includes(phrase),phrase);
-  assert.equal((await fetch(origin+"/start?intent=preview")).status,200);
+  assert.equal((await fetch(origin+"/start?destination=US&intent=preview")).status,200);
+  assert.match(pricing,/2 complete AI interviews/);
+  assert.match(pricing,/3 U.S. Document Checks/);
+  assert.match(pricing,/destination=US&amp;intent=interview&amp;package=launch&amp;promo=WELCOME25/);
+  assert.match(pages.get("/visa-types/f1"),/destination=US&amp;intent=preview&amp;category=F1/);
+  assert.doesNotMatch(pricing, /value="(?:ES|NL|CH):/);
+  const reviewLink = await fetch(origin+"/start?destination=GB&category=GB_STUDENT&intent=review&package=review_3&promo=PARTNER1&utm_source=newsletter&from=/pricing");
+  assert.equal(reviewLink.status,200);
+  assert.match(await reviewLink.text(),/Preselected package.*?International Three Reviews/);
   assert.doesNotMatch(pricing,/https:\/\/app\.visaprepper\.com[^" ]*intent=preview/);
 }else{
   for(const path of reviewRoutes)assert.equal((await fetch(origin+path)).status,404,path);

@@ -1,8 +1,8 @@
+import { UsHandoffButton } from "@/components/marketing/UsHandoffButton";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { CtaButton } from "@/components/layout/CtaButton";
 import { CTASection } from "@/components/marketing/CTASection";
 import DocumentSamples from "@/components/marketing/DocumentSamples";
 import BundleExplanation from "@/components/marketing/BundleExplanation";
@@ -21,7 +21,7 @@ export default function DocumentChecksPage() {
     <Container className="pt-8"><Breadcrumbs entries={[{ name: "Home", path: "/" }, { name: "Document checks", path: "/document-checks" }]} /></Container>
     <Container className="py-12 sm:py-16">
       <SectionHeading titleAs="h1" eyebrow="Before you practice" title="Check how your visa documents fit together." description="A form, a letter and a supporting record can describe the same plan differently. Compare the information in your selected bundle, understand what needs attention and decide what to check next." />
-      <div className="mt-7"><CtaButton label="Check my documents" intent="free" size="lg" variant="accent" /></div>
+      <div className="mt-7"><UsHandoffButton label="Check my documents" intent="documents" size="lg" variant="accent" /></div>
       <p className="mt-4 max-w-3xl text-sm text-muted-foreground">Continue to the app to sign in or create an account. Eligible users receive one free document check. Document checking is available for supported U.S. visa routes worldwide. Choose “Another country” in the app, then select your actual nationality.</p>
       <h2 className="mt-12 font-display text-2xl font-semibold">What a document check can help you notice</h2>
       <div className="mt-6 grid gap-5 md:grid-cols-3">{[

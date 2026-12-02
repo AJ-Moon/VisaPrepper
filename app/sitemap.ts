@@ -1,5 +1,3 @@
-import { RELEASE } from "@/lib/config/marketing-release";
-import { DESTINATION_LINKS } from "@/lib/config/destination-offers";
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/config/site";
 import { PAGE_UPDATED } from "@/lib/seo/content-dates";
@@ -51,9 +49,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       return date ? { ...route, lastModified: date } : route;
     }),
     ...blogRoutes,
-    ...(RELEASE.international && !RELEASE.localReview ? [
-      { url: SITE_URL + DESTINATION_LINKS.uk },
-      { url: SITE_URL + DESTINATION_LINKS.schengen },
-    ] : []),
   ];
 }

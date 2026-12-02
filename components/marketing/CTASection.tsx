@@ -1,5 +1,5 @@
+import { UsHandoffButton } from "@/components/marketing/UsHandoffButton";
 import { Container } from "@/components/layout/Container";
-import { CtaButton } from "@/components/layout/CtaButton";
 import { LinkButton } from "@/components/ui/Button";
 import { CTA_SECONDARY_LABEL } from "@/lib/config/site";
 
@@ -20,7 +20,7 @@ export function CTASection({
           {description}
         </p>
         <div className="mt-2 flex flex-col gap-3 sm:flex-row">
-          <CtaButton intent="free" label="Check my documents free" size="lg" variant="accent" />
+          <UsHandoffButton intent="documents" label="Check my documents free" size="lg" variant="accent" />
           <LinkButton
             href="/#pricing"
             variant="outline"

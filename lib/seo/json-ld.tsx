@@ -61,7 +61,7 @@ export function buildSoftwareApplicationJsonLd(plans:PublicPlan[] = [...PLANS]) 
       "@type": "Offer",
       name: plan.name,
       description: `${plan.price === 0
-        ? (RELEASE.preview ? "One short U.S. interview preview, one separate U.S. Document Check and preparation tips for eligible users. Complete interviews are paid." : "One free document check and preparation tips for eligible users. No interviews.")
+        ? (RELEASE.handoffV2 && RELEASE.preview ? "One short U.S. interview preview, one separate U.S. Document Check and preparation tips for eligible users. Complete interviews are paid." : "One free document check and preparation tips for eligible users. No interviews.")
         : `${plan.interviews} complete AI video interviews, ${plan.checks} document checks, personalised practice tips, and results after each interview. 90 days from purchase. One-time payment.`} ${APPLICANT_SCOPE}`,
       price: plan.price,
       priceCurrency: "USD",

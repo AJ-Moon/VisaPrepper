@@ -1,3 +1,5 @@
+import { ReviewRoutePicker } from "./ReviewRoutePicker";
+import type { ReviewRoute } from "@/lib/config/handoff";
 import Link from "next/link";
 import { ArrowRight, FileCheck2 } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
@@ -46,7 +48,7 @@ const steps = [
   ["Revise and review again", "Return to a saved report under its retention terms. A new review of a revised set uses another applicable allowance."],
 ];
 
-export function ReviewLanding({ route }: { route: keyof typeof reviews }) {
+export function ReviewLanding({ route, releasedRoutes }: { route: keyof typeof reviews; releasedRoutes: ReviewRoute[] }) {
   const review = reviews[route];
   const finding = review.sample.findings[0];
   return (
@@ -85,7 +87,9 @@ export function ReviewLanding({ route }: { route: keyof typeof reviews }) {
         <Container className="py-10 sm:py-14">
           <h2 className="font-display text-3xl font-semibold text-primary">What the review covers</h2>
           <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">{review.scope}</p>
+          <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">For Pakistani and Indian nationals who live in and apply from their own country. The app confirms eligibility before opening the route or package.</p>
           <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">A review looks at a defined set of documents together. It helps you clarify discrepancies and missing or unclear information before you submit.</p>
+          <ReviewRoutePicker linkToPricing routes={releasedRoutes} localReview={RELEASE.localReview} />
         </Container>
       </section>
       {route === "schengen" && (
@@ -122,7 +126,7 @@ export function ReviewLanding({ route }: { route: keyof typeof reviews }) {
             <LinkButton href={DESTINATION_LINKS.internationalPricing} variant="accent" size="lg">Compare review packages</LinkButton>
             <Link href="/#destinations" className="inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">Switch destination <ArrowRight className="size-4" aria-hidden="true" /></Link>
           </div>
-          {RELEASE.localReview && <PaymentTrust tone="dark" className="mt-5 max-w-3xl" />}
+          {(RELEASE.localReview || releasedRoutes.length > 0) && <PaymentTrust tone="dark" className="mt-5 max-w-3xl" />}
         </Container>
       </section>
     </>

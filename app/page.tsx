@@ -1,3 +1,4 @@
+import { UsHandoffButton } from "@/components/marketing/UsHandoffButton";
 import Link from "next/link";
 import { ArrowRight, AudioLines, Files, Play, Sparkles } from "lucide-react";
 import { Container } from "@/components/layout/Container";
@@ -50,7 +51,7 @@ export default function Home() {
      <p className="mt-5 max-w-[43ch] text-base leading-relaxed text-muted-foreground sm:text-lg">Rehearse a complete video interview around your application. Answer adaptive follow-ups and get a detailed evaluation with personalised coaching.</p>
      <div className="mt-6 grid gap-2.5 min-[440px]:flex min-[440px]:flex-wrap">
       {SHOW_PREVIEW ? <><PreviewButton /><LinkButton href="/pricing" variant="secondary" size="lg">View preparation plans</LinkButton></> : <>
-       <CtaButton intent="free" variant="accent" label="Check my documents free" size="lg"/>
+       <UsHandoffButton intent="documents" variant="accent" label="Check my documents free" size="lg" />
        <CtaButton label="Explore interview practice" size="lg" className="border bg-surface text-primary hover:bg-sage-soft"/>
       </>}
      </div>
@@ -134,6 +135,6 @@ export default function Home() {
   ].map(([slug,label])=><Link href={slug} key={slug} className="group flex min-h-12 items-center justify-between gap-2 border-t px-1 py-3 text-sm font-semibold text-primary hover:underline">{label} <ArrowRight className="size-4 shrink-0" aria-hidden="true" /></Link>)}</div><Link href="/blog" className="mt-6 inline-block underline">Explore all free visa preparation guides</Link></Container></section>
   <section className="bg-sage-soft"><Container className="py-14"><h2 className="max-w-3xl font-display text-3xl font-semibold">Help your applicants prepare. Earn when they join Visa Prepper.</h2><p className="mt-4 max-w-2xl text-lg">Do you help visa applicants or create visa content? Apply to become a partner. Earn commission on eligible paid referrals.</p><div className="mt-6"><LinkButton href="/partners/apply">Apply to Become a Partner</LinkButton></div></Container></section>
   <section id="faq" className="scroll-mt-24"><Container className="grid gap-8 py-16 lg:grid-cols-[1fr_1.5fr]"><SectionHeading eyebrow="Before you begin" title="A few things to know."/><FAQAccordion items={getHomepageFaq()}/></Container></section>
-  <section className="home-forest text-primary-foreground"><Container className="py-16 text-center sm:py-24"><h2 className="mx-auto max-w-3xl font-display text-3xl font-semibold sm:text-4xl">Take one free step toward feeling prepared.</h2><p className="mx-auto mt-5 max-w-2xl text-lg">Check your documents today. Choose interview practice when you are ready. You do not need perfect answers to begin.</p><div className="mt-7 flex flex-wrap justify-center gap-3">{SHOW_PREVIEW ? <PreviewButton /> : <CtaButton intent="free" label="Check my documents free" size="lg" variant="accent"/>}<LinkButton href="/#sample-report" variant="outline" size="lg" className="border-primary-foreground/40 text-primary-foreground hover:bg-white/10">Explore sample document report</LinkButton></div><p className="mt-5 text-sm">One free document check for eligible users, including international applicants on supported U.S. routes. The visa authority makes the final decision.</p></Container></section>
+  <section className="home-forest text-primary-foreground"><Container className="py-16 text-center sm:py-24"><h2 className="mx-auto max-w-3xl font-display text-3xl font-semibold sm:text-4xl">Take one free step toward feeling prepared.</h2><p className="mx-auto mt-5 max-w-2xl text-lg">Check your documents today. Choose interview practice when you are ready. You do not need perfect answers to begin.</p><div className="mt-7 flex flex-wrap justify-center gap-3">{SHOW_PREVIEW ? <PreviewButton /> : <UsHandoffButton intent="documents" label="Check my documents free" size="lg" variant="accent" />}<LinkButton href="/#sample-report" variant="outline" size="lg" className="border-primary-foreground/40 text-primary-foreground hover:bg-white/10">Explore sample document report</LinkButton></div><p className="mt-5 text-sm">One free document check for eligible users, including international applicants on supported U.S. routes. The visa authority makes the final decision.</p></Container></section>
  </>;
 }

@@ -1,10 +1,10 @@
+import { UsHandoffButton } from "@/components/marketing/UsHandoffButton";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2, Video } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
-import { CtaButton } from "@/components/layout/CtaButton";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CTASection } from "@/components/marketing/CTASection";
 import { FAQAccordion } from "@/components/faq/FAQAccordion";
@@ -75,7 +75,7 @@ export default async function CountryPracticePage({ params }: Props) {
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">{market.intro}</p>
         <p lang={market.nativeLang} dir={market.nativeLang === "ur" ? "rtl" : "ltr"} className={`mt-5 max-w-xl text-lg leading-loose text-primary ${NATIVE_SCRIPT_BY_LOCALE[market.nativeLang].className}`}>{market.nativeIntro}</p>
         <div className="mt-7 flex flex-wrap items-center gap-4">
-          <CtaButton intent="free" label="Check my documents free" size="lg" variant="accent" />
+          <UsHandoffButton intent="documents" label="Check my documents free" size="lg" variant="accent" />
           <Link href="/how-it-works" className="inline-flex items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4">See how it works <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </div>
       </div>

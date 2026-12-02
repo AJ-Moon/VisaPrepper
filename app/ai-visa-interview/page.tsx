@@ -1,9 +1,9 @@
+import { UsHandoffButton } from "@/components/marketing/UsHandoffButton";
 import Link from "next/link";
 import { Check, X } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { CtaButton } from "@/components/layout/CtaButton";
 import { CTASection } from "@/components/marketing/CTASection";
 import { FAQAccordion } from "@/components/faq/FAQAccordion";
 import { JsonLd } from "@/lib/seo/json-ld";
@@ -97,7 +97,7 @@ export default function AiVisaInterviewPage() {
     <Container className="py-12 sm:py-16">
       <SectionHeading titleAs="h1" eyebrow="AI visa interview" title="AI visa interview practice for your US visa." description="An AI interviewer that asks about your own application, follows up like a real conversation and shows you which answers to fix." />
       <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">Most applicants have read the common US visa interview questions. Far fewer have ever said their answers out loud to someone who asks a follow-up. VisaPrepper&apos;s AI visa interview gives you that practice on video, any time, built from the details in your DS-160: students, visitors, workers, exchange visitors and family applicants, from any country.</p>
-      <div className="mt-7 flex flex-wrap gap-4"><CtaButton intent="free" label="Check my documents free" size="lg" variant="accent" /><Link href="/us-visa-mock-interview" className="self-center font-semibold text-primary underline underline-offset-4">What a mock interview covers</Link></div>
+      <div className="mt-7 flex flex-wrap gap-4"><UsHandoffButton intent="documents" label="Check my documents free" size="lg" variant="accent" /><Link href="/us-visa-mock-interview" className="self-center font-semibold text-primary underline underline-offset-4">What a mock interview covers</Link></div>
       <p className="mt-4 max-w-3xl text-sm text-muted-foreground">Independent practice tool. Not affiliated with the U.S. government or any embassy. Practice can help you prepare; the consular officer makes the decision.</p>
     </Container>
 

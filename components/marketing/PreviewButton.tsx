@@ -1,11 +1,12 @@
-import { LinkButton } from "@/components/ui/Button";
-import { EXTERNAL_SIGNUP_URL } from "@/lib/config/site";
+import { AppHandoffLink } from "./AppHandoffLink";
 import { RELEASE, SHOW_PREVIEW } from "@/lib/config/marketing-release";
+import type { UsCategory } from "@/lib/config/handoff";
 
-export function PreviewButton() {
+export function PreviewButton({ category }: { category?: UsCategory } = {}) {
   if (!SHOW_PREVIEW) return null;
-  const href = RELEASE.preview && !RELEASE.localReview
-    ? `${EXTERNAL_SIGNUP_URL}?intent=preview`
-    : "/start?intent=preview";
-  return <LinkButton href={href} variant="accent" size="lg">Try a free interview preview</LinkButton>;
+  return (
+    <AppHandoffLink suggestion={{ destination: "US", category, intent: "preview" }} localReview={RELEASE.localReview} variant="accent" size="lg">
+      Try a free interview preview
+    </AppHandoffLink>
+  );
 }

@@ -30,6 +30,7 @@ type CommonProps = {
 type LinkButtonProps = CommonProps & {
   href: string;
   external?: boolean;
+  "data-v2-handoff"?: string;
   "data-intent"?: "paid" | "free";
 };
 
@@ -41,6 +42,7 @@ export function LinkButton({
   className,
   external = false,
   "data-intent": dataIntent,
+  "data-v2-handoff": dataHandoff,
 }: LinkButtonProps) {
   const classes = cn(
     "inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-full text-center font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-teal focus-visible:outline-offset-2",
@@ -51,14 +53,14 @@ export function LinkButton({
 
   if (external || href.startsWith("http")) {
     return (
-      <a href={href} className={classes} rel="noopener noreferrer" data-intent={dataIntent}>
+      <a href={href} className={classes} rel="noopener noreferrer" data-intent={dataIntent} data-v2-handoff={dataHandoff}>
         {children}
       </a>
     );
   }
 
   return (
-    <Link href={href} className={classes} data-intent={dataIntent}>
+    <Link href={href} className={classes} data-intent={dataIntent} data-v2-handoff={dataHandoff}>
       {children}
     </Link>
   );

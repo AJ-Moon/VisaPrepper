@@ -4,6 +4,7 @@ import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { EXTERNAL_APP_URL, EXTERNAL_SIGNUP_URL } from "@/lib/config/site";
+import { addHandoffContext, captureMarketingContext, type MarketingContext } from "@/lib/tracking/handoff-context";
 import { META_PIXEL_ID } from "@/lib/tracking/config";
 import {
   type Attribution,
@@ -51,7 +52,7 @@ function rememberAttribution(): Attribution {
 
 function decorateAppLinks(attribution: Attribution) {
   if (!toQueryString(attribution)) return;
-  for (const link of document.querySelectorAll<HTMLAnchorElement>(`a[href^="${EXTERNAL_APP_URL}"]`)) {
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(`a[href^="${EXTERNAL_APP_URL}"]:not([data-v2-handoff])`)) {
     link.href = withAttribution(link.href, attribution);
   }
 }
@@ -84,30 +85,56 @@ function initPixel(pixelId: string): Fbq {
   return fbq;
 }
 
-export function MetaPixel() {
+function contextualizeLink(link: HTMLAnchorElement, context: MarketingContext) {
+  const initial = link.dataset.v2Handoff;
+  if (initial) link.href = addHandoffContext(initial, context);
+}
+
+function rememberHandoffContext(pathname: string): MarketingContext {
+  const key = "vp_marketing_handoff_v2";
+  let previous: MarketingContext | null = null;
+  try { previous = JSON.parse(window.sessionStorage.getItem(key) ?? "null"); } catch { /* Optional. */ }
+  const context = captureMarketingContext(window.location.search, pathname, previous);
+  try { window.sessionStorage.setItem(key, JSON.stringify(context)); } catch { /* Optional. */ }
+  return context;
+}
+
+export function MetaPixel({ handoffV2 = false }: { handoffV2?: boolean }) {
   const pathname = usePathname();
   const [pixelOn, setPixelOn] = useState(false);
   const attribution = useRef<Attribution>({});
+  const handoff = useRef<MarketingContext | null>(null);
   const eligible = useRef<Promise<boolean> | null>(null);
 
   // Campaign tags travel to the app on every page; this involves no Meta code.
   useEffect(() => {
     attribution.current = rememberAttribution();
     decorateAppLinks(attribution.current);
-  }, [pathname]);
+    if (handoffV2) {
+      const context = rememberHandoffContext(pathname);
+      handoff.current = context;
+      for (const link of document.querySelectorAll<HTMLAnchorElement>("a[data-v2-handoff]")) contextualizeLink(link, context);
+    }
+  }, [pathname, handoffV2]);
 
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       const target = event.target instanceof Element ? event.target : null;
       const link = target?.closest<HTMLAnchorElement>("a[href]");
-      if (!link || !link.href.startsWith(EXTERNAL_APP_URL)) return;
-      link.href = withAttribution(link.href, attribution.current);
+      if (!link) return;
+      if (link.dataset.v2Handoff && handoff.current) contextualizeLink(link, handoff.current);
+      if (!link.href.startsWith(EXTERNAL_APP_URL)) return;
+      if (!link.dataset.v2Handoff) link.href = withAttribution(link.href, attribution.current);
       if (window.fbq && link.href.startsWith(EXTERNAL_SIGNUP_URL) && isTrackedPath(window.location.pathname)) {
         window.fbq("trackCustom", "StartSignup");
       }
     };
     document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
+    document.addEventListener("auxclick", onClick, true);
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      document.removeEventListener("auxclick", onClick, true);
+    };
   }, []);
 
   useEffect(() => {
