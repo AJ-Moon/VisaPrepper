@@ -328,6 +328,24 @@ body:has(dialog[open]) { overflow: hidden; }
 html { scroll-padding-block-end: calc(4.5rem + env(safe-area-inset-bottom)); }
 body:has(dialog[open]) .help-rail { visibility: hidden; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .help-trigger::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    animation: help-pulse 1.8s ease-out 7s 2;
+  }
+
+  .help-trigger:is(:hover, :focus-visible)::after { opacity: 0; }
+
+  @keyframes help-pulse {
+    from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--vp-marigold) 55%, transparent); }
+    to { box-shadow: 0 0 0 .45rem transparent; }
+  }
+}
+
 @media (max-width: 63.999rem) {
   body { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
   .help-rail {

@@ -37,7 +37,7 @@ export default function WhatsAppHelp() {
   }, [pathname]);
   return <>
     <div data-clearance={needsClearance ? "true" : undefined} className="help-rail fixed bottom-0 start-0 z-40 px-4 pt-2 sm:px-6">
-      <button ref={trigger} type="button" onClick={() => dialog.current?.showModal()} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/40 bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-lg transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal" aria-haspopup="dialog"><WhatsAppIcon />WhatsApp help</button>
+      <button ref={trigger} type="button" onClick={() => dialog.current?.showModal()} className="help-trigger relative inline-flex min-h-11 items-center gap-2 rounded-full border border-marigold-border bg-marigold-soft px-4 py-2 text-sm font-semibold text-primary-hover shadow-lg transition-colors hover:bg-marigold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal" aria-haspopup="dialog"><WhatsAppIcon />WhatsApp help</button>
     </div>
     <dialog onKeyDown={trapModalFocus} ref={dialog} aria-labelledby="help-title" className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl border bg-background p-6 text-foreground shadow-xl backdrop:bg-black/40" onClose={() => trigger.current?.focus()}>
       <div className="flex items-start justify-between gap-3"><h2 id="help-title" className="font-display text-xl font-semibold">Help getting started</h2><button autoFocus type="button" className="rounded-full p-2" aria-label="Close help" onClick={() => dialog.current?.close()}><X size={19} aria-hidden="true"/></button></div>
