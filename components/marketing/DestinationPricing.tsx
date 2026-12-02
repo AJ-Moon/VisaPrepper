@@ -8,7 +8,7 @@ import { AppHandoffLink } from "./AppHandoffLink";
 import { UsHandoffButton } from "./UsHandoffButton";
 import { ReviewRoutePicker } from "./ReviewRoutePicker";
 import { getMarketingCatalog } from "@/lib/config/commercial-readiness";
-import { SHOW_PACKAGES, SHOW_PREVIEW, SHOW_WELCOME25 } from "@/lib/config/marketing-release";
+import { SHOW_PACKAGES, SHOW_PREVIEW, SHOW_WELCOME25, welcomeSpotlightEnd } from "@/lib/config/marketing-release";
 import { DESTINATION_LINKS, DESTINATION_OFFERS as offers } from "@/lib/config/destination-offers";
 import { RELEASE } from "@/lib/config/marketing-release";
 import { PlanCard } from "./PlanCard";
@@ -41,7 +41,7 @@ function UsV2Pricing({ essential, complete, offerCheckedAt, category }: { essent
             `${offers.complete.interviews} complete AI interviews`, `${offers.complete.checks} U.S. Document Checks`,
             "Detailed personalised reports", `${offers.complete.validityDays}-day validity`,
           ]}
-          welcome={SHOW_WELCOME25 ? { checkedAt: offerCheckedAt, category, localReview: RELEASE.localReview } : undefined}
+          welcome={SHOW_WELCOME25 ? { checkedAt: offerCheckedAt, category, localReview: RELEASE.localReview, spotlightEndsAt: welcomeSpotlightEnd() } : undefined}
           action={!SHOW_WELCOME25 && <AppHandoffLink suggestion={{ destination: "US", category, intent: "interview", package: "launch" }} localReview={RELEASE.localReview} variant="accent">Choose Complete</AppHandoffLink>}
         />}
       </div>

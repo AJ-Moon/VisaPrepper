@@ -74,7 +74,8 @@
   --vp-teal-soft: #e1eeec;
 
   --vp-marigold: #f5b841;
-  --vp-marigold-hover: #edaa2a;
+  /* Match the applicant app's 95% brightness on hover. */
+  --vp-marigold-hover: color-mix(in srgb, var(--vp-marigold) 95%, black);
   --vp-marigold-soft: #fdf0d2;
   --vp-marigold-ink: #7a4f00;
   --vp-marigold-border: #dfc58f;

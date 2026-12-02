@@ -92,6 +92,12 @@ buttons send customers to app signup with destination, route, intent and package
 suggestions. Application eligibility, credits, promotion and checkout are owned by
 the app. Keep the legacy direct checkout readiness switch disabled.
 
+The seven-day WELCOME25 website spotlight ends on December 10, 2026, at
+11:59:59 PM Pakistan time. Set `MARKETING_WELCOME25_SPOTLIGHT_UNTIL` in Vercel
+Production and redeploy to extend the countdown. Use a timestamp with a timezone
+offset, such as `2026-12-17T23:59:59+05:00`. The app discount still follows its
+December 31 expiry, and the website timer cannot run beyond that deadline.
+
 For local production-equivalent verification, export the same marketing booleans
 and keep `MARKETING_LOCAL_REVIEW=false`. Run:
 

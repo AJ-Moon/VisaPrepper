@@ -1,4 +1,5 @@
 import { LOCALES, type Locale } from "./site";
+import { DESTINATION_OFFERS } from "./destination-offers";
 
 type ReleaseEnvironment = Readonly<Record<string, string | undefined>>;
 
@@ -25,6 +26,15 @@ export const SHOW_SPANISH_CONTENT = RELEASE.localReview || PUBLISH_SPANISH_CONTE
 
 export const SHOW_WELCOME25 = RELEASE.localReview || (RELEASE.handoffV2 && RELEASE.packagesV2 && process.env.MARKETING_WELCOME25_ENABLED === "true");
 export const SHOW_PACKAGES = RELEASE.localReview || (RELEASE.handoffV2 && RELEASE.packagesV2);
+
+export function welcomeSpotlightEnd(
+  value = process.env.MARKETING_WELCOME25_SPOTLIGHT_UNTIL ?? "2026-12-10T23:59:59+05:00",
+): number | null {
+  // The site-wide spotlight has a fixed end. The application's offer keeps its own deadline.
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/.test(value)) return null;
+  const time = Date.parse(value);
+  return Number.isFinite(time) ? Math.min(time, Date.parse(DESTINATION_OFFERS.complete.promoUntil)) : null;
+}
 
 export const US_INTERVIEW_LANGUAGES = RELEASE.spanish
   ? "English, Urdu, Hindi and Spanish"

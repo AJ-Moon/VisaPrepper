@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { marketingRelease } from "../lib/config/marketing-release";
+import { marketingRelease, welcomeSpotlightEnd } from "../lib/config/marketing-release";
 import { DESTINATION_OFFERS } from "../lib/config/destination-offers";
 
 test("preview, Spanish and international each have an independent default-off release control", () => {
@@ -37,4 +37,15 @@ test("proposed review data preserves the approved v2 comparison and conditional 
   assert.deepEqual([[single.price, single.reviews], [three.price, three.reviews]], [[8.99, 1], [16.99, 3]]);
   assert.deepEqual([essential.id, complete.id, single.id, three.id], ["essential", "launch", "review_1", "review_3"]);
   assert.ok([essential, complete, single, three].every(plan => plan.validityDays === 90));
+});
+
+test("the website spotlight can be extended independently of the WELCOME25 deadline", () => {
+  const expiry = Date.parse(DESTINATION_OFFERS.complete.promoUntil);
+  const first = welcomeSpotlightEnd("2026-12-10T23:59:59+05:00");
+  const extended = welcomeSpotlightEnd("2026-12-17T23:59:59+05:00");
+  assert.equal(first, Date.parse("2026-12-10T18:59:59Z"));
+  assert.equal(extended, Date.parse("2026-12-17T18:59:59Z"));
+  assert.equal(welcomeSpotlightEnd("2027-01-07T18:59:59Z"), expiry);
+  assert.equal(welcomeSpotlightEnd("2026-12-17T23:59:59"), null);
+  assert.equal(welcomeSpotlightEnd("invalid"), null);
 });
