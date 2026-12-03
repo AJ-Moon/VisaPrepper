@@ -63,7 +63,6 @@ export default function Home() {
    <Container className="py-12 text-center sm:py-16">
     <p className="inline-flex items-center gap-2 text-sm font-semibold text-marigold"><Play className="size-4" aria-hidden="true" /> Full interview demonstration</p>
     <h2 className="mt-4 font-display text-3xl font-semibold leading-tight sm:text-4xl">See how a practice interview feels.</h2>
-    <p className="mx-auto mt-4 max-w-lg leading-relaxed text-primary-foreground/90">Watch the conversation. Then explore the feedback.</p>
     <div id="full-interview-video" className="mx-auto mt-7 w-full max-w-[1100px]"><ProductDemoVideo /></div>
     <div data-help-clearance className="mt-6 flex flex-wrap items-center justify-center gap-4">
      {SHOW_PREVIEW && <PreviewButton />}
@@ -71,20 +70,15 @@ export default function Home() {
     </div>
    </Container>
   </section>
+  <section id="languages"><Container className="py-14"><SectionHeading eyebrow="U.S. interview practice" title="Find your words. Not someone else’s."/><div className="mt-8"><LanguageWelcome/></div></Container></section>
   <InterviewSamples />
   <DocumentSamples showcase action={<UsHandoffButton intent="documents" label="Check My Application Free" />} />
-  <section id="how-it-helps" className="scroll-mt-24 border-y bg-sage-soft">
-   <Container className="py-12 sm:py-18">
-    <SectionHeading eyebrow="How it works" title="Your next practice interview is three steps away."/>
-    <ol className="mt-6 grid grid-cols-3 gap-3 sm:gap-8">
-     {steps.map((title, index) => <li key={title} className="home-enter border-t border-primary/25 pt-4">
-      <span className="grid size-9 place-items-center rounded-full bg-marigold font-semibold text-primary-hover" aria-hidden="true">{index + 1}</span>
-      <h3 className="mt-4 font-display text-base font-semibold text-primary sm:text-xl">{title}</h3>
-     </li>)}
-    </ol>
-    <div className="mt-5 flex flex-wrap items-center gap-4"><PreviewButton label="Try My Free Interview" /><Link href="/how-it-works" className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline underline-offset-4">See how preparation works <ArrowRight className="size-4" aria-hidden="true" /></Link></div>
+  <nav id="how-it-helps" aria-label="How interview practice works" className="border-b bg-sage-soft">
+   <Container className="flex flex-wrap items-center justify-between gap-4 py-5">
+    <ol className="flex flex-wrap gap-x-5 gap-y-2">{steps.map((step,index)=><li key={step} className="font-semibold text-primary"><span className="mr-1 text-teal">{index+1}.</span> {step}</li>)}</ol>
+    <Link href="/how-it-works" className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4">See how preparation works <ArrowRight size={16}/></Link>
    </Container>
-  </section>
+  </nav>
   <section id="destinations" data-help-clearance className="scroll-mt-24 bg-surface-muted">
    <Container className="py-12 sm:py-16">
     <SectionHeading eyebrow="Visa routes" title="Prepare for the plans that matter to you."/>
@@ -99,7 +93,6 @@ export default function Home() {
     <div className="mt-8">{SHOW_PACKAGES || SHOW_INTERNATIONAL ? <DestinationPricing international={SHOW_INTERNATIONAL}/> : <Pricing showDetails={false}/>}</div>
    </Container>
   </section>
-  <section id="languages"><Container className="py-14"><SectionHeading eyebrow="U.S. interview practice" title="Find your words. Not someone else’s." description="Hear a sample and practise explaining your circumstances in the language you feel most comfortable speaking."/><div className="mt-8"><LanguageWelcome/></div></Container></section>
   <MobileApps/>
   <section><Container className="py-14"><SectionHeading eyebrow="Free guides" title="Start with the question worrying you."/><div className="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-4">{[
    ["/us-visa-mock-interview","US visa mock interview: how it works"],

@@ -2,17 +2,31 @@
 import Link from "next/link";
 import { trapModalFocus } from "@/lib/utils/dialog";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { ArrowUpRight, FileText, X } from "lucide-react";
 import BundleExplanation from "@/components/marketing/BundleExplanation";
 import { Container } from "@/components/layout/Container";
 import { PREPARATION_EXAMPLE_NOTE, REPORT_SAMPLES, type SampleFinding, type ReportSample } from "@/lib/content/report-samples";
 
 function Finding({ finding, homepage = false, route }: { finding: SampleFinding; homepage?: boolean; route?: string }) {
-  return <article data-document-finding={homepage ? "" : undefined} className={homepage ? "sample-report p-5 sm:p-7" : "rounded-xl border bg-surface p-5"}>
+  const panel = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const node = panel.current;
+    if (!homepage || !node || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        node.dataset.compare = "true";
+        observer.disconnect();
+      }
+    }, { threshold: 0.35 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [homepage]);
+  return <article ref={panel} data-document-finding={homepage ? "" : undefined} className={homepage ? "sample-report p-5 sm:p-7" : "rounded-xl border bg-surface p-5"}>
     {route && <p className="text-xs font-semibold uppercase tracking-wide text-teal">{route} · Document comparison</p>}
-    <h3 className={homepage ? "mt-3 font-display text-2xl font-semibold" : "font-display text-xl font-semibold"}>{finding.title}</h3>
-    <dl className="mt-5 grid gap-3 sm:grid-cols-2">{finding.values.map(item => <div key={item.label} className="rounded-xl border bg-surface p-4"><dt className="text-sm text-muted-foreground">{item.label}</dt><dd className="mt-1 font-semibold">{item.value}</dd></div>)}</dl>
+    {!homepage && <h3 className="font-display text-xl font-semibold">{finding.title}</h3>}
+    <dl className="mt-5 grid gap-3 sm:grid-cols-2">{finding.values.map(item => <div key={item.label} className="rounded-xl border bg-surface p-4"><dt className="text-sm text-muted-foreground">{item.label}</dt><dd className="mt-1 font-semibold"><span>{item.value}</span></dd></div>)}</dl>
+    {homepage && <h3 className="mt-5 font-display text-2xl font-semibold">{finding.title}</h3>}
     <p className="mt-4 text-sm leading-relaxed">{finding.explanation}</p>
     <p className="mt-3 text-sm leading-relaxed"><strong>Next step: </strong>{finding.nextStep}</p>
   </article>;
@@ -50,12 +64,12 @@ export default function DocumentSamples({ showcase = false, international, actio
   }
   return <section id="sample-report" className={`scroll-mt-24 border-y ${showcase ? "bg-sage-soft" : "bg-sage-soft/35"}`} aria-labelledby={`${id}-heading`}>
     <Container className={showcase ? "py-14 sm:py-20" : "py-12 sm:py-16"}>
-      <div className="mb-7 flex flex-wrap items-end justify-between gap-5"><div className="max-w-2xl"><p className="flex items-center gap-2 text-sm font-semibold text-primary"><FileText size={17} aria-hidden="true"/>See the document review</p><h2 id={`${id}-heading`} className="mt-3 font-display text-3xl font-semibold sm:text-4xl">{international ? "Explore an illustrative Application Review" : showcase ? "Your application says one thing. Will your answers say the same?" : "See what a document comparison can find"}</h2><p className="mt-4 leading-relaxed text-muted-foreground">Compare the details in your forms and documents, then see what needs attention.</p><p className="mt-3 text-xs font-semibold uppercase tracking-wide text-teal">Illustrative sample</p></div><button ref={opener} type="button" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground" onClick={() => dialog.current?.showModal()}>Explore sample document report <ArrowUpRight size={16} aria-hidden="true"/></button></div>
+      <div className="mb-7 flex flex-wrap items-end justify-between gap-5"><div className="max-w-2xl"><p className="flex items-center gap-2 text-sm font-semibold text-primary"><FileText size={17} aria-hidden="true"/>See the document review</p><h2 id={`${id}-heading`} className="mt-3 font-display text-3xl font-semibold sm:text-4xl">{international ? "Explore an illustrative Application Review" : showcase ? "Your application says one thing. Will your answers say the same?" : "See what a document comparison can find"}</h2><p className="mt-3 text-xs font-semibold uppercase tracking-wide text-teal">Illustrative sample</p></div><button ref={opener} type="button" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground" onClick={() => dialog.current?.showModal()}>Explore sample document report <ArrowUpRight size={16} aria-hidden="true"/></button></div>
       {international ? null : showcase ? (
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">A U.S. Document Check reviews a supported application PDF. UK and European Application Reviews compare a set of relevant documents. <Link href="/document-checks" className="font-semibold text-primary underline underline-offset-4">See document-check details</Link>.</p>
       ) : <BundleExplanation />}
       {tabs("inline")}
-      <div role="tabpanel" id={`${id}-inline-panel`} aria-labelledby={`${id}-inline-tab-${selected}`} tabIndex={0} className={`mt-4 overflow-hidden rounded-2xl border ${showcase ? "border-primary/15 shadow-lg shadow-primary/10" : ""}`}><Finding homepage finding={sample.findings[0]} route={sample.route}/></div>
+      <div role="tabpanel" id={`${id}-inline-panel`} aria-labelledby={`${id}-inline-tab-${selected}`} tabIndex={0} className={`mt-4 overflow-hidden rounded-2xl border ${showcase ? "border-primary/15 shadow-lg shadow-primary/10" : ""}`}><Finding key={sample.id} homepage finding={sample.findings[0]} route={sample.route}/></div>
       <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{PREPARATION_EXAMPLE_NOTE}</p>
       {action && sample.id === "us" && <div className="mt-5">{action}</div>}
     </Container>

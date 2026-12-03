@@ -635,3 +635,37 @@ footer a:not(:has(img)):hover {
   .campaign-shot[data-current="true"] strong { animation:campaign-hit .24s ease-out; }
   .campaign-film[data-playing="false"] .campaign-shot img { animation-play-state:paused; }
 }
+
+/* Five editorial beats. Each caption sits away from the subject's face. */
+.campaign-shot::after { background:linear-gradient(0deg, rgb(5 24 19 / .77), transparent 40%); }
+.campaign-shot > strong { right:auto; max-width:94%; overflow:hidden; padding:.08em .09em .14em 0; }
+.campaign-shot > strong span { display:block; }
+.campaign-shot[data-scene="applications"] > strong, .campaign-shot[data-scene="interview"] > strong { color:var(--vp-primary-hover); background:var(--vp-marigold); padding:.05em .2em .14em; }
+.campaign-shot[data-scene="investment"] > strong { top:18%; bottom:auto; left:auto; right:0; background:var(--vp-primary-hover); padding:.12em .3em .2em; font-style:italic; }
+.campaign-shot[data-scene="waiting"] > strong { left:0; padding:.1em .3em .2em; background:var(--vp-primary-hover); border-left:5px solid var(--vp-marigold); }
+.campaign-shot[data-scene="waiting"] img { object-position:65% center; }
+.campaign-shot[data-scene="interview"] > strong { left:auto; right:3%; transform:rotate(-2deg); }
+.campaign-shot[data-scene="end"]::after { display:none; }
+.campaign-signature { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:.6em; background:var(--vp-primary-hover); }
+.campaign-signature > span { font-weight:bold; letter-spacing:.07em; }
+.campaign-signature strong { position:static; font-size:clamp(3.3rem,6vw,6.3rem); }
+.campaign-signature em { color:var(--vp-marigold); }
+.campaign-signature small { border-top:2px solid var(--vp-marigold); padding-top:.65em; }
+@media(prefers-reduced-motion:no-preference) {
+  @keyframes caption-in { from { transform:translateY(110%); } }
+  .campaign-shot[data-current="true"] > strong span { animation:caption-in .28s cubic-bezier(.12,.86,.22,1) both; }
+  .campaign-shot[data-current="true"] .campaign-signature small { animation:campaign-appear .3s .25s ease-out both; }
+  @keyframes mark-value { from { background-size:0% 100%; } to { background-size:100% 100%; } }
+  [data-compare="true"] dd span { background:linear-gradient(transparent 44%,var(--vp-marigold) 44%) left center/no-repeat; animation:mark-value .45s .15s both; }
+  [data-compare="true"] dl > :nth-child(2) dd span { animation-delay:.65s; }
+  [data-compare="true"] > p:last-child { animation:campaign-appear .4s 1.15s both; }
+}
+.exchange-meter { display:inline-flex; height:1em; align-items:center; gap:2px; margin-inline-start:.4em; }
+.exchange-meter i { width:3px; height:40%; background:var(--vp-marigold); border-radius:4px; }
+.exchange-meter i:nth-child(even) { height:90%; }
+.exchange-meter i:nth-child(3) { height:65%; }
+@media(prefers-reduced-motion:no-preference) {
+  @keyframes speak { to { transform:scaleY(.35); } }
+  .exchange-meter[data-speaking="true"] i { animation:speak .38s alternate infinite; }
+  .exchange-meter[data-speaking="true"] i:nth-child(even) { animation-delay:-.2s; }
+}

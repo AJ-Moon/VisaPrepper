@@ -5,10 +5,11 @@ import { Pause, Play, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const scenes = [
-  ["01-late-night", "The applications."],
-  ["02-passport", "The fees."],
-  ["03-anticipation", "The waiting."],
-  ["04-practice", "Now, make it count."],
+  ["applications", "The applications.", 2000],
+  ["investment", "The investment.", 1500],
+  ["waiting", "The waiting.", 1500],
+  ["interview", "The interview.", 2000],
+  ["end", "Make it count.", 2000],
 ] as const;
 
 export function CampaignFilm() {
@@ -42,15 +43,15 @@ export function CampaignFilm() {
   }, []);
   const playing = visible && !paused && !reduced;
   useEffect(() => {
-    if (!playing || last || !loaded[current + 1]) return;
-    const timer = window.setTimeout(() => setCurrent(current + 1), 2200);
+    if (!playing || last || (current < scenes.length - 2 && !loaded[current + 1])) return;
+    const timer = window.setTimeout(() => setCurrent(current + 1), scenes[current][2]);
     return () => window.clearTimeout(timer);
   }, [current, last, loaded, playing]);
 
   return <figure className="campaign-film" ref={frame} data-playing={playing} aria-label="Illustrative visa preparation photo sequence">
-    {scenes.map(([file, line], index) => (index <= current + 1) && <div key={file} className="campaign-shot" data-current={current === index} aria-hidden={current !== index}>
-      <Image src={'/images/campaign/' + file + '.webp'} fill sizes="(min-width: 768px) 52vw, 100vw" alt="" preload={index === 0} loading={index === 0 ? undefined : "eager"} onLoad={() => setLoaded(previous => ({...previous, [index]: true}))} />
-      <strong>{line}</strong>
+    {scenes.map(([file, line], index) => (index <= current + 1) && <div key={file} className="campaign-shot" data-scene={file} data-current={current === index} aria-hidden={current !== index}>
+      {file !== "end" && <Image src={'/images/campaign/' + file + '.webp'} fill sizes="(min-width: 1400px) 620px, (min-width: 768px) 46vw, 92vw" alt="" preload={index === 0} loading={index === 0 ? undefined : "eager"} onLoad={() => setLoaded(previous => ({...previous, [index]: true}))} />}
+      {file === "end" ? <div className="campaign-signature"><span>VisaPrepper</span><strong>Make it <em>count.</em></strong><small>Practise before it matters.</small></div> : <strong><span>{line}</span></strong>}
     </div>)}
     <figcaption className="campaign-film-caption">Illustrative scenes</figcaption>
     <div className="campaign-controls">
