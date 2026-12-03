@@ -48,14 +48,14 @@ export default async function VisaTypePage({ params }: { params: Promise<{ slug:
     <Container className="grid items-center gap-8 py-9 sm:py-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-12"><div>
       <p className="section-eyebrow text-sm font-semibold text-primary">{visaType.code} · {visaType.name} · U.S. interview practice</p>
       <h1 className="mt-4 max-w-3xl font-display text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">{visaType.h1}</h1>
-      <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">{visaType.intro}</p>
+
       {(RELEASE.handoffV2 || RELEASE.localReview) && <div className="mt-5 flex flex-wrap gap-3">
         <PreviewButton category={category} />
         <UsHandoffButton intent="documents" category={category} label="Check my documents" variant="secondary" />
         <UsHandoffButton intent="interview" category={category} label="Continue to interview plans" variant="secondary" />
       </div>}
       <Link href={SHOW_PACKAGES && category ? `/pricing?category=${category}` : "/pricing"} className="mt-6 inline-flex items-center gap-2 font-semibold text-primary underline underline-offset-4">{SHOW_PACKAGES ? "Compare U.S. plans" : "Six interviews for $44"} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-      <p className="mt-4 text-sm text-muted-foreground">U.S. applicants worldwide can practise in {US_INTERVIEW_LANGUAGES}. Confirm your visa category and actual nationality in the app. You can also read local preparation guides for <Link href="/visa-interview-practice/india" className="text-primary underline">India</Link> or <Link href="/visa-interview-practice/pakistan" className="text-primary underline">Pakistan</Link>, or explore <Link href="/visa-interview-practice" className="text-primary underline">all AI video interview practice</Link>.</p>
+
     </div><aside className="campaign-exchange">
       <p className="text-xs font-semibold uppercase tracking-widest text-marigold">Illustrative practice · {visaType.code}</p>
       <p className="mt-5 font-display text-3xl">{prompt[0]}</p>
@@ -63,6 +63,8 @@ export default async function VisaTypePage({ params }: { params: Promise<{ slug:
     </aside></Container>
     <section className="bg-surface-muted"><Container className="py-12">
       <h2 className="font-display text-2xl font-semibold">Who this is for</h2>
+      <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">{visaType.intro}</p>
+      <p className="mt-4 text-sm text-muted-foreground">U.S. applicants worldwide can practise in {US_INTERVIEW_LANGUAGES}. Confirm your visa category and actual nationality in the app. You can also read local preparation guides for <Link href="/visa-interview-practice/india" className="text-primary underline">India</Link> or <Link href="/visa-interview-practice/pakistan" className="text-primary underline">Pakistan</Link>, or explore <Link href="/visa-interview-practice" className="text-primary underline">all AI video interview practice</Link>.</p>
       <ul className="mt-6 grid gap-4 sm:grid-cols-2">{visaType.whoItsFor.map((item) => <li key={item} className="flex items-start gap-3 text-sm"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />{item}</li>)}</ul>
     </Container></section>
     <Container className="py-12 sm:py-16">

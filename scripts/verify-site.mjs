@@ -76,7 +76,7 @@ for(const path of links)assert.equal((await fetch(origin+path)).status,200,"link
 const home=pages.get("/");
 // Owner, 30 Nov 2026: product searches come first; the brand stays in the title and "Visa Prepper" in the description.
 assert.match(home,/<title>US Visa Interview Practice &amp; AI Mock Interview \| VisaPrepper<\/title>/,"product-first homepage title with brand");
-assert.match(home,/<h1[^>]*>\s*Months of preparation\./i);
+assert.match(home,/<h1[^>]*>\s*<span>Months of preparation\./i);
 assert.match(home,/VisaPrepper \(Visa Prepper\)/,"brand spelling variant on the homepage");
 assert.ok(!home.includes("Example scenario — not a customer review"));
 const reviewIds=[...home.matchAll(/data-review-id="(review-\d+)"/g)].map(match=>match[1]);
@@ -153,7 +153,7 @@ const videoTag=home.match(/<video[^>]*>/i)?.[0]||"";
 assert.ok(videoTag.includes('controls=""'));
 assert.ok(!/autoPlay|autoplay/.test(videoTag),"video requires user playback");
 assert.ok(home.indexOf('<video') < home.indexOf('id="sample-report"'),"video before document examples");
-assert.ok(home.indexOf('id="sample-report"') < home.indexOf('id="interview-example"'),"document examples before interview feedback");
+assert.ok(home.indexOf('id="interview-example"') < home.indexOf('id="sample-report"'),"interview feedback grouped with the film");
 for(const text of ["Your application says one thing. Will your answers say the same?", "Don’t just practise. Know what to improve.", "Explore sample interview report", "My father is sponsoring me.", "A U.S. Document Check reviews a supported application PDF."])assert.ok(home.includes(text),text);
 assert.ok(!home.includes("Confidence drops on follow-up questions"));
 for(const text of ["Supporting evidence and limitations", "View source evidence", "Document_08.pdf", "Saved application details", "Excerpts from a real mock interview", "He afford me.", "Yeah, yeah, yeah.", "136 words/min", "41/100"])assert.ok(!home.includes(text),"no obsolete public sample content: "+text);

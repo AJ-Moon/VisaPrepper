@@ -121,13 +121,14 @@ export default function UsVisaMockInterviewPage() {
       <SectionHeading titleAs="h1" eyebrow="US visa mock interview" title="A US visa mock interview on video, built from your own application." description="Practice the conversation before the real one: answer out loud, handle follow-up questions and see exactly which answers need work." />
       <div className="mt-7 flex flex-wrap gap-4">{SHOW_PREVIEW ? <PreviewButton label="Try My Free Mock Interview" /> : <UsHandoffButton intent="documents" label="Check my documents free" size="lg" variant="accent" />}<Link href="/pricing" className="self-center font-semibold text-primary underline underline-offset-4">Compare interview plans</Link></div>
       {SHOW_PREVIEW && <p className="mt-3 text-sm text-muted-foreground">Two spoken questions and personalised feedback. No payment required.</p>}
-      <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">A good mock visa interview is not a list of questions to memorize. It is a rehearsal of your own facts: why you are traveling or studying, who pays, what ties you have at home and what you will do next. VisaPrepper runs that rehearsal as an online video interview with an AI interviewer, using the details from your DS-160, so the questions sound like your case and not someone else&apos;s.</p>
+
       <p className="mt-4 max-w-3xl text-sm text-muted-foreground">One free document check for eligible users. Full AI video mock interviews are included in paid U.S. plans. Independent practice tool, not affiliated with any government.</p>
       <FreePreviewDetails />
     </Container>
 
     <section className="bg-surface-muted"><Container className="py-12 sm:py-16">
       <SectionHeading eyebrow="How it works" title="What happens in a VisaPrepper mock interview" />
+      <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">A good mock visa interview is not a list of questions to memorize. It is a rehearsal of your own facts: why you are traveling or studying, who pays, what ties you have at home and what you will do next. VisaPrepper runs that rehearsal as an online video interview with an AI interviewer, using the details from your DS-160, so the questions sound like your case and not someone else&apos;s.</p>
       <ol className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">{steps.map(([title, text], i) => <li key={title} className="rounded-2xl border bg-surface p-6"><p className="text-sm font-bold text-primary">Step {i + 1}</p><h3 className="mt-2 text-xl font-semibold">{title}</h3><p className="mt-3 leading-relaxed text-muted-foreground">{text}</p></li>)}</ol>
       <Link href="/how-it-works" className="mt-6 inline-block font-semibold text-primary underline underline-offset-4">See the full walkthrough</Link>
     </Container></section>

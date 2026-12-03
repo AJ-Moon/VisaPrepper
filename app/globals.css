@@ -594,17 +594,7 @@ footer a:not(:has(img)):hover {
   letter-spacing: -.035em;
   color: var(--vp-primary);
 }
-.film-cover {
-  overflow: hidden;
-  border-radius: 1rem;
-  background: var(--vp-primary-hover);
-  color: var(--vp-primary-foreground);
-  box-shadow: 0 18px 35px -25px var(--vp-primary);
-}
-.film-cover img { width: 100%; height: clamp(17rem, 25vw, 22rem); object-fit: cover; object-position: 50% 4%; }
-.film-cover figcaption { padding: 1.1rem 1.5rem; }
-.film-cover a:focus-visible, .campaign-reveal summary:focus-visible { outline: 2px solid var(--vp-marigold); outline-offset: 4px; }
-.campaign-stakes { background: var(--vp-foreground); color: var(--vp-on-charcoal); }
+.campaign-reveal summary:focus-visible { outline: 2px solid var(--vp-marigold); outline-offset: 4px; }
 .campaign-exchange { padding: clamp(1.4rem, 4vw, 2.6rem); background: var(--vp-primary-hover); color: var(--vp-primary-foreground); border-radius: 1rem; }
 .campaign-reveal { margin-top: 1.3rem; border-top: 1px solid var(--vp-sage); padding-top: .7rem; }
 .campaign-reveal summary { display: flex; width: fit-content; min-height: 44px; cursor: pointer; align-items: center; gap: .7rem; color: var(--vp-marigold); font-weight: 650; }
@@ -614,6 +604,34 @@ footer a:not(:has(img)):hover {
   .campaign-reveal[open] > p { animation: campaign-appear .22s ease-out; }
   @keyframes campaign-appear { from { opacity: .4; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 }
-@media (max-width: 48rem) {
-  .campaign-title span { display: block; width: fit-content; text-wrap: balance; }
+.campaign-hero-inner { max-width: 83rem; display:grid; align-items:center; gap:clamp(1.25rem,4vw,4rem); padding-block:clamp(1.2rem,3.5vw,3.5rem); }
+.campaign-title { margin-top:clamp(.75rem,1.6vw,1.5rem); font-size:clamp(2.25rem,4.35vw,4.35rem); line-height:1.03; }
+.campaign-title span { display:block; text-decoration:none; }
+.campaign-title span:last-child { text-decoration:underline; text-decoration-color:var(--vp-marigold); text-decoration-thickness:.11em; text-underline-offset:.05em; text-decoration-skip-ink:none; text-wrap:balance; }
+.campaign-film { position:relative; overflow:hidden; isolation:isolate; aspect-ratio:16/10; background:var(--vp-primary-hover); border-radius:.8rem; color:white; box-shadow:0 16px 42px -28px var(--vp-primary); }
+.campaign-shot { position:absolute; inset:0; overflow:hidden; visibility:hidden; }
+.campaign-shot[data-current="true"] { visibility:visible; }
+.campaign-shot img { object-fit:cover; }
+.campaign-shot::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 38%,rgb(6 22 17 / .22) 56%,rgb(4 18 13 / .94)); }
+.campaign-shot strong { position:absolute; z-index:1; bottom:4.1rem; left:clamp(1.2rem,3vw,2.6rem); right:1.2rem; font:550 clamp(2.45rem,4.6vw,4.8rem)/.98 var(--font-fraunces),Georgia,serif; letter-spacing:-.045em; }
+.campaign-film-caption { position:absolute; top:1rem; left:1rem; padding:.35rem .6rem; border-radius:.3rem; background:rgb(9 31 24 / .84); font-size:.65rem; font-weight:650; letter-spacing:.12em; text-transform:uppercase; }
+.campaign-controls { position:absolute; bottom:.55rem; inset-inline:clamp(1rem,3vw,2.5rem); display:flex; align-items:center; gap:1rem; }
+.scene-cue { display:grid; align-items:center; flex:1; height:44px; cursor:pointer; }
+.scene-cue span { display:block; width:100%; height:2px; background:#ffffff80; }
+.scene-cue[aria-pressed="true"] span { background:var(--vp-marigold); height:4px; }
+.scene-toggle { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; border:1px solid #ffffff80; background:var(--vp-primary-hover); cursor:pointer; }
+.campaign-controls button:focus-visible { outline:2px solid white; outline-offset:2px; }
+.campaign-manifesto { background:var(--vp-primary-hover); color:var(--vp-primary-foreground); text-align:center; padding-block:clamp(2rem,4vw,4rem); }
+.campaign-manifesto h2 { font:520 clamp(2rem,3.5vw,3.5rem)/1.1 var(--font-fraunces), Georgia, serif; letter-spacing:-.04em; text-wrap:balance; }
+.campaign-manifesto em { color:var(--vp-marigold); }
+@media (min-width:48rem) { .campaign-hero-inner { grid-template-columns:1fr 1fr; } .campaign-film { aspect-ratio:1.15; } }
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes campaign-hit { from { transform:translateY(.18em) scale(.965); } to { transform:none; } }
+  @keyframes campaign-push { from { transform:scale(1); } to { transform:scale(1.055); } }
+  .campaign-title span { transform-origin:left bottom; animation:campaign-hit .36s cubic-bezier(.12,.84,.27,1.12) backwards; }
+  .campaign-title span:nth-child(2) { animation-delay:.12s; }
+  .campaign-title span:last-child { animation-delay:.24s; }
+  .campaign-shot[data-current="true"] img { animation:campaign-push 2.2s ease-out both; }
+  .campaign-shot[data-current="true"] strong { animation:campaign-hit .24s ease-out; }
+  .campaign-film[data-playing="false"] .campaign-shot img { animation-play-state:paused; }
 }
