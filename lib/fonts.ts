@@ -1,48 +1,55 @@
-import {
-  Figtree,
-  Fraunces,
-  Noto_Sans_Arabic,
-  Noto_Sans_Bengali,
-  Noto_Sans_Devanagari,
-} from "next/font/google";
+import localFont from "next/font/local";
 
-export const figtree = Figtree({
-  subsets: ["latin"],
+export const figtree = localFont({
+  src: "./font-assets/figtree.woff2",
+  weight: "300 900",
+  style: "normal",
   variable: "--font-figtree",
   display: "swap",
 });
 
-export const fraunces = Fraunces({
-  subsets: ["latin"],
+export const fraunces = localFont({
+  src: "./font-assets/fraunces.woff2",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-fraunces",
   display: "swap",
-  axes: ["opsz", "SOFT", "WONK"],
+  adjustFontFallback: "Times New Roman",
 });
 
 // Native-script fonts — used only where Urdu/Hindi/Bengali text is actually
 // rendered. Keep their preloads off so they don’t compete with above-the-fold text.
-export const notoUrdu = Noto_Sans_Arabic({
-  subsets: ["arabic"],
+export const notoUrdu = localFont({
+  src: [
+    { path: "./font-assets/noto-sans-arabic.woff2", weight: "500" },
+    { path: "./font-assets/noto-sans-arabic.woff2", weight: "600" },
+  ],
+  style: "normal",
   preload: false,
   variable: "--font-noto-urdu",
   display: "swap",
-  weight: ["500", "600"],
 });
 
-export const notoHindi = Noto_Sans_Devanagari({
-  subsets: ["devanagari"],
+export const notoHindi = localFont({
+  src: [
+    { path: "./font-assets/noto-sans-devanagari.woff2", weight: "500" },
+    { path: "./font-assets/noto-sans-devanagari.woff2", weight: "600" },
+  ],
+  style: "normal",
   preload: false,
   variable: "--font-noto-hindi",
   display: "swap",
-  weight: ["500", "600"],
 });
 
-export const notoBengali = Noto_Sans_Bengali({
-  subsets: ["bengali"],
+export const notoBengali = localFont({
+  src: [
+    { path: "./font-assets/noto-sans-bengali.woff2", weight: "500" },
+    { path: "./font-assets/noto-sans-bengali.woff2", weight: "600" },
+  ],
+  style: "normal",
   preload: false,
   variable: "--font-noto-bengali",
   display: "swap",
-  weight: ["500", "600"],
 });
 
 export const NATIVE_SCRIPT_BY_LOCALE: Record<string, { className: string; dir?: "rtl" }> = {
