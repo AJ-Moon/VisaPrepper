@@ -146,7 +146,7 @@ export default async function BlogPostPage({
       </Container>
 
       <CTASection
-        title={europe ? "Prepare your Schengen application." : "Ready to practice your own answers?"}
+        title={europe ? "Prepare your Schengen application." : slug.includes("214b") ? "A new interview deserves a better-prepared you." : "Ready to practice your own answers?"}
         description={europe
           ? SHOW_INTERNATIONAL
             ? "Explore what a review can check across your application and supporting documents, and confirm that your route is supported."

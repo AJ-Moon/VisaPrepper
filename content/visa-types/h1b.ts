@@ -6,7 +6,7 @@ export const h1b: VisaTypeContent = {
   name: "Work Visa",
   metaTitle: "H1B Visa Mock Interview Practice (AI Video)",
   metaDescription: "Practice explaining your employer, job duties, worksite and petition details. Application-based H1B mock interviews with follow-up questions.",
-  h1: "Practice your H1B work visa interview around your own role and petition",
+  h1: "You know your job. Be ready to explain it clearly.",
   intro:
     "H1B interviews focus on your job, your employer, and whether your role genuinely requires your specific qualifications. Visa Prepper builds your practice interview around your actual petition and role, so you can explain your own job clearly and confidently.",
   whoItsFor: [

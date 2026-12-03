@@ -6,7 +6,7 @@ export const j1: VisaTypeContent = {
   name: "Exchange Visitor Visa",
   metaTitle: "J1 Visa Mock Interview Practice (AI Video)",
   metaDescription: "Practice your J1 exchange interview around your program, sponsor, funding and plans. Prepare for specific follow-ups using your application details.",
-  h1: "Practice your J1 exchange visitor visa interview around your own program",
+  h1: "You’ve been selected for an exchange. Prepare for the questions that come with it.",
   intro:
     "J1 interviews focus on your specific exchange program, your sponsor, and your plans during and after the program. Visa Prepper builds your practice interview around your actual program category — student, scholar, intern, trainee, au pair, or work-and-travel.",
   whoItsFor: [

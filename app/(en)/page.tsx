@@ -18,8 +18,8 @@ import { DestinationPaths } from "@/components/marketing/DestinationPaths";
 import { DestinationPricing } from "@/components/marketing/DestinationPricing";
 import { PreviewButton } from "@/components/marketing/PreviewButton";
 import { getMarketingCatalog } from "@/lib/config/commercial-readiness";
-import { SHOW_PACKAGES, SHOW_INTERNATIONAL, SHOW_PREVIEW } from "@/lib/config/marketing-release";
-import { HeroFixVisual } from "@/components/marketing/HeroFixVisual";
+import { SHOW_PACKAGES, SHOW_INTERNATIONAL, SHOW_PREVIEW, US_INTERVIEW_LANGUAGES } from "@/lib/config/marketing-release";
+import { ApplicantConcerns, PreparationStakes, InterviewFilmCover, FollowUpStory } from "@/components/marketing/InterviewStory";
 import { FAQAccordion } from "@/components/faq/FAQAccordion";
 import { getHomepageFaq } from "@/lib/content/faq";
 import { buildPageMetadata } from "@/lib/seo/metadata";
@@ -33,9 +33,9 @@ const capabilities = [
 ];
 
 const steps = [
-  ["Choose your route", "Confirm the application details you want to practice with."],
-  ["Answer out loud", "Build familiarity with spoken questions and realistic follow-ups."],
-  ["Put the report to work", "Pick one detail to clarify before your next practice interview."],
+  ["Tell us about your application", "Choose your visa category and confirm the details you want to practise explaining."],
+  ["Answer realistic questions", "Speak in your own words. The interviewer follows up on what you say."],
+  ["Know what needs work", "Use your feedback to choose one detail to clarify before you practise again."],
 ];
 
 export default function Home() {
@@ -43,24 +43,44 @@ export default function Home() {
  return <>
   <JsonLd data={buildSoftwareApplicationJsonLd(buildPricingCatalog(readiness))}/><JsonLd data={buildWebsiteJsonLd()}/>
   <section className="hero-grid relative overflow-hidden border-b bg-background" aria-labelledby="hero-title">
-   <Container className="relative grid items-center gap-8 py-12 sm:gap-12 sm:py-20 lg:min-h-[680px] lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-16">
+   <Container className="relative grid items-center gap-8 py-9 sm:py-14 md:grid-cols-[1.2fr_0.8fr] md:gap-8 lg:gap-12">
     <div className="min-w-0">
-     <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-primary"><span className="h-0.5 w-9 shrink-0 bg-marigold" aria-hidden="true"/>U.S. visa preparation · Worldwide</p>
-     <h1 id="hero-title" className="mt-6 max-w-2xl font-sans text-4xl font-semibold leading-[1.06] tracking-[-0.04em] text-primary sm:text-5xl lg:text-6xl">
-      Practise your US visa interview <span className="mt-2 block">with <span className="marigold-highlight">realistic AI.</span></span>
+     <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-primary"><span className="h-0.5 w-9 shrink-0 bg-marigold" aria-hidden="true"/>U.S. visa interview preparation · Worldwide</p>
+     <h1 id="hero-title" className="campaign-title">
+      Months of preparation.<br/>Thousands spent.<br/><span>Minutes to make your case.</span>
      </h1>
-     <p className="mt-5 max-w-[43ch] text-base leading-relaxed text-muted-foreground sm:text-lg">Rehearse a complete video interview around your application. Answer adaptive follow-ups and get a detailed evaluation with personalised coaching.</p>
+     <p className="mt-5 max-w-[48ch] leading-relaxed text-muted-foreground sm:text-lg">You’ve worked too hard to walk in unprepared. Practise realistic visa interviews based on your own application, face unexpected follow-ups and discover what needs improvement before interview day.</p>
      <div data-help-clearance className="mt-6 grid gap-2.5 min-[440px]:flex min-[440px]:flex-wrap">
-      {SHOW_PREVIEW ? <><PreviewButton /><LinkButton href="/pricing" variant="secondary" size="lg">View preparation plans</LinkButton></> : <>
+      {SHOW_PREVIEW ? <><PreviewButton label="Try My Free Mock Interview" /><LinkButton href="#how-it-helps" variant="secondary" size="lg">See How It Works</LinkButton></> : <>
        <UsHandoffButton intent="documents" variant="accent" label="Check my documents free" size="lg" />
        <CtaButton label="Explore interview practice" size="lg" className="border bg-surface text-primary hover:bg-sage-soft"/>
       </>}
      </div>
+     {SHOW_PREVIEW && <p className="mt-3 text-sm text-muted-foreground">Two questions. Personalised feedback. No payment required.</p>}
+     <a href="#languages" className="mt-3 inline-block text-sm font-medium text-primary underline decoration-marigold underline-offset-4">Hear samples in {US_INTERVIEW_LANGUAGES}</a>
+     {SHOW_INTERNATIONAL && <p className="mt-2 text-sm text-muted-foreground">Applying elsewhere? <a href="#destination-paths" className="text-primary underline underline-offset-4">Explore UK and European reviews</a>.</p>}
     </div>
-    <div className="min-w-0"><HeroFixVisual /></div>
+    <InterviewFilmCover />
    </Container>
   </section>
+  <ApplicantConcerns />
   {SHOW_INTERNATIONAL && <DestinationPaths />}
+  <PreparationStakes />
+  <section id="features" className="scroll-mt-24 bg-surface">
+   <Container className="grid gap-8 py-12 sm:py-18 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+    <div>
+     <SectionHeading eyebrow="Built around your application" title="Stop preparing someone else’s answers." description="A video can show you how someone else answered. A question list can help you start. Neither hears your explanation. Here, your university, your travel plans and your funding shape the conversation."/>
+     <Link href="/visa-interview-practice" className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline underline-offset-4">Explore US visa interview practice <ArrowRight className="size-4" aria-hidden="true" /></Link>
+    </div>
+    <ul className="divide-y border-y">
+     {capabilities.map(({ title, icon: Icon, description }) => <li className="home-enter flex gap-4 py-5 sm:py-6" key={title}>
+      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-marigold-soft text-primary"><Icon className="size-5" aria-hidden="true" /></span>
+      <div className="min-w-0"><h3 className="font-semibold text-primary sm:text-lg">{title}</h3><p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">{description}</p></div>
+     </li>)}
+    </ul>
+   </Container>
+  </section>
+  <FollowUpStory />
   <section className="home-forest border-b text-primary-foreground" aria-label="Visa Prepper AI video interview demonstration">
    <Container className="py-12 text-center sm:py-16">
     <p className="inline-flex items-center gap-2 text-sm font-semibold text-marigold"><Play className="size-4" aria-hidden="true" /> Full interview demonstration</p>
@@ -73,32 +93,18 @@ export default function Home() {
     </div>
    </Container>
   </section>
-  <section id="features" className="scroll-mt-24 bg-surface">
-   <Container className="grid gap-8 py-12 sm:py-18 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-    <div>
-     <SectionHeading eyebrow="Built around your application" title="The questions fit your case. The feedback gives you a next step." description="Put your documents and spoken answers together in one preparation workflow."/>
-     <Link href="/visa-interview-practice" className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline underline-offset-4">Explore US visa interview practice <ArrowRight className="size-4" aria-hidden="true" /></Link>
-    </div>
-    <ul className="divide-y border-y">
-     {capabilities.map(({ title, icon: Icon, description }) => <li className="home-enter flex gap-4 py-5 sm:py-6" key={title}>
-      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-marigold-soft text-primary"><Icon className="size-5" aria-hidden="true" /></span>
-      <div className="min-w-0"><h3 className="font-semibold text-primary sm:text-lg">{title}</h3><p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">{description}</p></div>
-     </li>)}
-    </ul>
-   </Container>
-  </section>
-  <DocumentSamples showcase />
+  <DocumentSamples showcase action={<UsHandoffButton intent="documents" label="Check My Application Free" />} />
   <InterviewSamples />
   <section id="how-it-helps" className="scroll-mt-24 border-y bg-sage-soft">
    <Container className="py-12 sm:py-18">
-    <SectionHeading eyebrow="How it works" title="Practice. Get specific feedback. Try again."/>
+    <SectionHeading eyebrow="How it works" title="Your next practice interview is three steps away."/>
     <ol className="mt-7 grid gap-6 md:grid-cols-3 md:gap-8">
      {steps.map(([title, description], index) => <li key={title} className="home-enter border-t border-primary/25 pt-4">
       <span className="grid size-9 place-items-center rounded-full bg-marigold font-semibold text-primary-hover" aria-hidden="true">{index + 1}</span>
       <h3 className="mt-4 font-display text-xl font-semibold text-primary">{title}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
      </li>)}
     </ol>
-    <Link href="/how-it-works" className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline underline-offset-4">See how preparation works <ArrowRight className="size-4" aria-hidden="true" /></Link>
+    <div className="mt-5 flex flex-wrap items-center gap-4"><PreviewButton label="Try My Free Interview" /><Link href="/how-it-works" className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline underline-offset-4">See how preparation works <ArrowRight className="size-4" aria-hidden="true" /></Link></div>
    </Container>
   </section>
   <section id="destinations" data-help-clearance className="scroll-mt-24 bg-surface-muted">
@@ -111,11 +117,11 @@ export default function Home() {
   <Testimonials/><SurveyResult/>
   <section id="pricing" className="scroll-mt-24 border-y bg-surface">
    <Container className="py-12 sm:py-18">
-    <SectionHeading eyebrow="One-time plans" title="Choose the preparation you need." description={SHOW_INTERNATIONAL ? "Compare U.S. interview and Document Check plans or a multi-document Application Review for a supported UK or European route." : "Start with a free Document Check or choose a complete interview package when you’re ready."}/>
+    <SectionHeading eyebrow="One-time plans" title="Give yourself more than one chance to get it right." description={SHOW_INTERNATIONAL ? "Practise, listen to the feedback and try again before interview day. Preparing a UK or European application? Compare document review plans instead." : "Start with a free Document Check or choose a complete interview package when you’re ready."}/>
     <div className="mt-8">{SHOW_PACKAGES || SHOW_INTERNATIONAL ? <DestinationPricing international={SHOW_INTERNATIONAL}/> : <Pricing showDetails={false}/>}</div>
    </Container>
   </section>
-  <section id="languages"><Container className="py-14"><SectionHeading eyebrow="U.S. interview practice" title="Choose your interview language." description="Eligible applicants worldwide can prepare for a supported U.S. visa interview in their preferred practice language."/><div className="mt-8"><LanguageWelcome/></div></Container></section>
+  <section id="languages"><Container className="py-14"><SectionHeading eyebrow="U.S. interview practice" title="Find your words. Not someone else’s." description="Hear a sample and practise explaining your circumstances in the language you feel most comfortable speaking."/><div className="mt-8"><LanguageWelcome/></div></Container></section>
   <MobileApps/>
   <section><Container className="py-14"><SectionHeading eyebrow="Free guides" title="Start with the question worrying you."/><div className="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-4">{[
    ["/us-visa-mock-interview","US visa mock interview: how it works"],
@@ -133,6 +139,6 @@ export default function Home() {
   ].map(([slug,label])=><Link href={slug} key={slug} className="rounded-2xl border bg-surface p-6 font-semibold hover:border-primary">{label} →</Link>)}</div><Link href="/blog" className="mt-6 inline-block underline">Explore all free visa preparation guides</Link></Container></section>
   <section className="bg-sage-soft"><Container className="py-14"><h2 className="max-w-3xl font-display text-3xl font-semibold">Help your applicants prepare. Earn when they join Visa Prepper.</h2><p className="mt-4 max-w-2xl text-lg">Do you help visa applicants or create visa content? Apply to become a partner. Earn commission on eligible paid referrals.</p><div className="mt-6"><LinkButton href="/partners/apply">Apply to Become a Partner</LinkButton></div></Container></section>
   <section id="faq" data-help-clearance className="scroll-mt-24"><Container className="grid gap-8 py-16 lg:grid-cols-[1fr_1.5fr]"><SectionHeading eyebrow="Before you begin" title="A few things to know."/><FAQAccordion items={getHomepageFaq(readiness)}/></Container></section>
-  <section className="home-forest text-primary-foreground"><Container className="py-16 text-center sm:py-24"><h2 className="mx-auto max-w-3xl font-display text-3xl font-semibold sm:text-4xl">Take one free step toward feeling prepared.</h2><p className="mx-auto mt-5 max-w-2xl text-lg">Check your documents today. Choose interview practice when you are ready. You do not need perfect answers to begin.</p><div data-help-clearance className="mt-7 flex flex-wrap justify-center gap-3">{SHOW_PREVIEW ? <PreviewButton /> : <UsHandoffButton intent="documents" label="Check my documents free" size="lg" variant="accent" />}<LinkButton href="/#sample-report" variant="outline" size="lg" className="border-primary-foreground/40 text-primary-foreground hover:bg-white/10">Explore sample document report</LinkButton></div><p className="mt-5 text-sm">One free document check for eligible users, including international applicants on supported U.S. routes. The visa authority makes the final decision.</p></Container></section>
+  <section className="home-forest text-primary-foreground"><Container className="py-16 text-center sm:py-24"><h2 className="mx-auto max-w-3xl font-display text-3xl font-semibold sm:text-4xl">Don’t wait until after your interview to wish you’d practised.</h2><p className="mx-auto mt-5 max-w-2xl text-lg">Find out what you’re doing well, what needs work and which questions you should be ready to answer.</p><div data-help-clearance className="mt-7 flex flex-wrap justify-center gap-3"><PreviewButton label="Start My Free Interview" /><UsHandoffButton intent="documents" label="Check My US Application" variant="secondary" /></div><p className="mt-5 text-sm">VisaPrepper. Practise before it matters.</p></Container></section>
  </>;
 }

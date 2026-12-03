@@ -19,9 +19,9 @@ export default async function PricingPage({ searchParams }: {
     return (
       <Container className="py-12 sm:py-16">
         <JsonLd data={buildPricingCatalog(readiness)}/>
-        <h1 className="font-display text-4xl font-semibold text-primary sm:text-5xl">Choose preparation for your destination.</h1>
+        <h1 className="font-display text-4xl font-semibold text-primary sm:text-5xl">Choose how you want to prepare.</h1>
         <p className="mb-8 mt-4 max-w-2xl text-lg text-muted-foreground">
-          {SHOW_INTERNATIONAL ? "Compare U.S. interview plans or application reviews for supported UK and European routes." : "Compare complete U.S. interview preparation plans."}
+          {SHOW_INTERNATIONAL ? "Give yourself time to practise and try again. Choose a U.S. interview plan or review your documents for a UK or European application." : "Compare complete U.S. interview preparation plans."}
         </p>
         <DestinationPricing international={SHOW_INTERNATIONAL} usCategory={usCategory} reviewRoute={reviewRoute} />
       </Container>

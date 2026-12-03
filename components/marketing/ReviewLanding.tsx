@@ -14,14 +14,14 @@ import { REPORT_SAMPLES } from "@/lib/content/report-samples";
 const reviews = {
   uk: {
     name: "UK application review",
-    title: "Review your UK visa application before you submit.",
+    title: "You’ve gathered the documents. Do they tell the same story?",
     intro: "Compare your application form and supporting documents. See which details differ, what remains unclear and what to check next.",
     scope: "For supported UK routes. Compare information that appears across your form and relevant records, such as a sponsor or employer letter and supporting financial evidence. The app must confirm your exact route and eligibility.",
     sample: REPORT_SAMPLES.find(sample => sample.id === "uk")!,
   },
   schengen: {
     name: "Schengen short-stay application review",
-    title: "Review your Schengen visa application before you submit.",
+    title: "One application. Many documents. Make the details consistent.",
     intro: "Compare itinerary, accommodation, insurance and other relevant evidence for a supported Schengen short-stay application.",
     scope: "Choose the relevant destination and route using your actual application facts. If you are applying for a national visa, use the separate national-route guidance below.",
     sample: REPORT_SAMPLES.find(sample => sample.id === "schengen")!,

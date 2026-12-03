@@ -6,7 +6,7 @@ export const b1b2: VisaTypeContent = {
   name: "Tourist & Business Visa",
   metaTitle: "B1/B2 Tourist Visa Mock Interview (AI Video)",
   metaDescription: "AI video B1/B2 mock interview built on your own trip: purpose, who pays, itinerary and plans afterward, with follow-up questions. For applicants worldwide.",
-  h1: "Practice your B1/B2 tourist or business visa interview around your own trip",
+  h1: "Your travel plans are ready. Are your answers?",
   intro:
     "B1/B2 interviews are short, and officers focus on why you're traveling, whether you can afford the trip, and whether you're likely to return home. Visa Prepper builds your practice interview around your actual trip — your purpose, your itinerary, and your circumstances.",
   whoItsFor: [

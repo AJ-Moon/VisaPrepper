@@ -1,3 +1,4 @@
+import { PreviewButton } from "@/components/marketing/PreviewButton";
 import { FREE_PREVIEW_DESCRIPTION, FreePreviewDetails } from "@/components/marketing/FreePreviewDetails";
 import { interviewAlternates } from "@/lib/seo/spanish";
 import { SHOW_PREVIEW, US_INTERVIEW_LANGUAGES } from "@/lib/config/marketing-release";
@@ -118,8 +119,9 @@ export default function UsVisaMockInterviewPage() {
 
     <Container className="py-12 sm:py-16">
       <SectionHeading titleAs="h1" eyebrow="US visa mock interview" title="A US visa mock interview on video, built from your own application." description="Practice the conversation before the real one: answer out loud, handle follow-up questions and see exactly which answers need work." />
+      <div className="mt-7 flex flex-wrap gap-4">{SHOW_PREVIEW ? <PreviewButton label="Try My Free Mock Interview" /> : <UsHandoffButton intent="documents" label="Check my documents free" size="lg" variant="accent" />}<Link href="/pricing" className="self-center font-semibold text-primary underline underline-offset-4">Compare interview plans</Link></div>
+      {SHOW_PREVIEW && <p className="mt-3 text-sm text-muted-foreground">Two spoken questions and personalised feedback. No payment required.</p>}
       <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">A good mock visa interview is not a list of questions to memorize. It is a rehearsal of your own facts: why you are traveling or studying, who pays, what ties you have at home and what you will do next. VisaPrepper runs that rehearsal as an online video interview with an AI interviewer, using the details from your DS-160, so the questions sound like your case and not someone else&apos;s.</p>
-      <div className="mt-7 flex flex-wrap gap-4"><UsHandoffButton intent="documents" label="Check my documents free" size="lg" variant="accent" /><Link href="/pricing" className="self-center font-semibold text-primary underline underline-offset-4">See the mock interview package</Link></div>
       <p className="mt-4 max-w-3xl text-sm text-muted-foreground">One free document check for eligible users. Full AI video mock interviews are included in paid U.S. plans. Independent practice tool, not affiliated with any government.</p>
       <FreePreviewDetails />
     </Container>
@@ -154,6 +156,6 @@ export default function UsVisaMockInterviewPage() {
       <div className="mt-8 max-w-3xl"><FAQAccordion items={faq} /></div>
     </Container>
 
-    <CTASection title="Start with your documents. Then rehearse the interview." description="Check your documents once for free. Choose the $44 package when you are ready for full AI video mock interviews." />
+    <CTASection title="Hear the next question for yourself." description="Start with free preparation. Choose a full interview plan when you want more time to rehearse and a detailed report." />
   </>;
 }

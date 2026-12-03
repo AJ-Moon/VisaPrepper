@@ -6,7 +6,7 @@ export const f1: VisaTypeContent = {
   name: "Student Visa",
   metaTitle: "F1 Visa Mock Interview Online (AI Video)",
   metaDescription: "AI video F1 mock interview built on your application: university choice, study funding and plans after graduation, with follow-up questions. Worldwide.",
-  h1: "Practice your F1 student visa interview around your own application",
+  h1: "You’ve earned the admission. Now prepare to explain why you’re going.",
   intro:
     "F1 interviews focus on your school, your program, how you'll fund your studies, and your plans after graduation. Visa Prepper builds your practice interview around those specifics — your I-20, your university, and your circumstances — instead of a generic student-visa question list.",
   whoItsFor: [

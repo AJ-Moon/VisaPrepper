@@ -71,13 +71,16 @@ export default function InterviewSamples() {
         <div className="mb-6 flex flex-wrap items-end justify-between gap-5">
           <div className="max-w-2xl">
             <p className="flex items-center gap-2 text-sm font-semibold text-sage-soft"><MessageSquare size={17} aria-hidden="true"/>Interview feedback</p>
-            <h2 id={`${id}-heading`} className="mt-3 font-display text-3xl font-semibold sm:text-4xl">See the feedback after your practice interview</h2>
-            <p className="mt-4 leading-relaxed text-sage-soft">An answer can sound reasonable while leaving a detail that a follow-up question could expose.</p>
+            <h2 id={`${id}-heading`} className="mt-3 font-display text-3xl font-semibold sm:text-4xl">Don’t just practise. Know what to improve.</h2>
+            <p className="mt-4 leading-relaxed text-sage-soft">See how a general answer becomes a more specific one. Then open the full example to explore the coaching.</p>
           </div>
           <button ref={opener} type="button" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary-foreground px-5 py-3 text-sm font-semibold text-primary transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" onClick={() => { setSelected(2); dialog.current?.showModal(); }}>Explore sample interview report <ArrowUpRight size={16} aria-hidden="true"/></button>
         </div>
         <p className="mb-4 text-xs font-semibold text-sage-soft">{sample.label} · {sample.description}</p>
-        <div className="rounded-2xl text-foreground shadow-xl shadow-black/20"><AnswerPreview example={sample.examples[0]}/></div>
+        <div className="grid overflow-hidden rounded-2xl bg-surface text-foreground sm:grid-cols-2">
+          <div className="p-6 sm:p-8"><p className="text-xs font-bold uppercase tracking-widest text-teal">Before practice</p><blockquote className="mt-4 font-display text-2xl">“I chose this university because it has a good reputation.”</blockquote><p className="mt-4 text-sm leading-relaxed">That explains your interest in its reputation. What makes this particular course right for you?</p></div>
+          <div className="border-t bg-marigold-soft p-6 sm:border-l sm:border-t-0 sm:p-8"><p className="text-xs font-bold uppercase tracking-widest text-primary">After applying the feedback</p><blockquote className="mt-4 font-display text-2xl">“I chose it for the supervised research project. In my last project I analysed the data. This time I want to design the study too, because I’d like to work in research.”</blockquote><p className="mt-4 text-sm leading-relaxed">The applicant names a course feature, explains the gap in their experience and connects it to a goal. Use only details that are true for you.</p></div>
+        </div>
       </Container>
       <dialog ref={dialog} onKeyDown={trapModalFocus} aria-labelledby={`${id}-dialog-title`} className="sample-dialog rounded-2xl border bg-background text-foreground shadow-2xl" onClose={() => opener.current?.focus()}>
         <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b bg-background p-4 sm:px-6">

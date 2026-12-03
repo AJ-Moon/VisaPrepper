@@ -6,7 +6,7 @@ export const h4: VisaTypeContent = {
   name: "Dependent Visa",
   metaTitle: "H4 Visa Mock Interview Practice (AI Video)",
   metaDescription: "Practice explaining your relationship, the principal applicant’s status and your plans. Application-based H4 interview preparation with specific feedback.",
-  h1: "Practice your H4 dependent visa interview around your own family situation",
+  h1: "You’re going to join your family. Practise explaining the details.",
   intro:
     "H4 interviews focus on your relationship to the principal H1B holder and your plans while in the U.S. Visa Prepper builds your practice interview around your actual relationship and circumstances, including staying consistent with your spouse's or parent's answers.",
   whoItsFor: [

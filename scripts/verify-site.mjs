@@ -45,8 +45,10 @@ for(const path of review ? [...routes,...reviewRoutes] : routes){
  }
  const text=html.replace(/<script\b[^>]*>.*?<\/script>/gs,"").replace(/<[^>]+>/g," ").replace(/\s+/g," ");
  assert.ok(!/\$(15|35)\b|Unlimited document checks|3 realistic interviews|5 practice interviews/.test(text),path+" no superseded offers");
- const spelling = path === "/" ? text.replace("Practise your US visa interview with realistic AI.", "") : text;
- assert.ok(!/\bpractise\b|\bpractising\b|\bpractised\b/i.test(spelling),path+" uses practice spelling outside the approved hero");
+ // Campaign pages use the approved “Practise before it matters” voice. Keep legacy editorial pages unchanged.
+ if (!/^\/(?:$|pricing$|visa-types\/|visa-interview-practice$)/.test(path)) {
+   assert.ok(!/\bpractise\b|\bpractising\b|\bpractised\b/i.test(text),path+" retains its editorial spelling");
+ }
  assert.ok(!/App access: Pakistan and India|app(?:lication)? (?:access )?currently supports (?:applicants from )?Pakistan and India|Bangladesh support (?:is|are) coming soon|more applicant countries are planned/i.test(text),path+" no obsolete country gate in public copy");
  assert.ok(!/purchas(?:ing|es) (?:is|are) (?:currently )?unavailable|(?:checkout|interview purchasing) is not available yet/i.test(text),path+" no obsolete purchasing notice");
  for(const img of html.matchAll(/<img\b[^>]*>/g))assert.ok(/\balt="[^"]*"/.test(img[0]),path+" image alt attribute");
@@ -74,7 +76,7 @@ for(const path of links)assert.equal((await fetch(origin+path)).status,200,"link
 const home=pages.get("/");
 // Owner, 30 Nov 2026: product searches come first; the brand stays in the title and "Visa Prepper" in the description.
 assert.match(home,/<title>US Visa Interview Practice &amp; AI Mock Interview \| VisaPrepper<\/title>/,"product-first homepage title with brand");
-assert.match(home,/<h1[^>]*>\s*Practise your US visa interview/i);
+assert.match(home,/<h1[^>]*>\s*Months of preparation\./i);
 assert.match(home,/VisaPrepper \(Visa Prepper\)/,"brand spelling variant on the homepage");
 assert.ok(!home.includes("Example scenario — not a customer review"));
 const reviewIds=[...home.matchAll(/data-review-id="(review-\d+)"/g)].map(match=>match[1]);
@@ -110,14 +112,16 @@ for(const slug of ["f1-visa-mock-interview-online-7-day-plan","us-visa-interview
 
 assert.ok(!home.includes("Application Check limits:"), "no technical upload limits on the homepage");
 assert.match(home, /powered-by-stripe-white\.svg/);
-assert.equal(home.includes("Try a free interview preview"),fullCatalog,"preview primary CTA only staged");
+assert.equal(home.includes("Try My Free Mock Interview"),fullCatalog,"preview primary CTA only staged");
 assert.doesNotMatch(home.slice(0,home.indexOf('id="pricing"')), /about 2 minutes|2 questions/);
 if(fullCatalog){
   assert.ok(home.indexOf('id="hero-title"') < home.indexOf('id="destination-paths"') && home.indexOf('id="destination-paths"') < home.indexOf('<video'));
   assert.match(home, commercial
     ? /href="https:\/\/app\.visaprepper\.com\/signup\?destination=US&amp;intent=preview"/
     : /href="\/start\?destination=US&amp;intent=preview"/);
-  assert.match(home, /View preparation plans/);
+  assert.match(home, /See How It Works/);
+  assert.match(home, /Two questions\. Personalised feedback\. No payment required/);
+  assert.match(home, /Reveal the follow-up/);
   const pricing=pages.get("/pricing").replaceAll("<!-- -->","");
   for(const phrase of ["Free Experience","$19.99","$8.99","$16.99","WELCOME25","2 questions","Secure payments powered by Stripe","UK &amp; Europe"])assert.ok(pricing.includes(phrase),phrase);
   assert.equal((await fetch(origin+"/start?destination=US&intent=preview")).status,200);
@@ -150,7 +154,7 @@ assert.ok(videoTag.includes('controls=""'));
 assert.ok(!/autoPlay|autoplay/.test(videoTag),"video requires user playback");
 assert.ok(home.indexOf('<video') < home.indexOf('id="sample-report"'),"video before document examples");
 assert.ok(home.indexOf('id="sample-report"') < home.indexOf('id="interview-example"'),"document examples before interview feedback");
-for(const text of ["See what a document comparison can find", "See the feedback after your practice interview", "Explore sample interview report", "My father is sponsoring me.", "A U.S. Document Check reviews a supported application PDF."])assert.ok(home.includes(text),text);
+for(const text of ["Your application says one thing. Will your answers say the same?", "Don’t just practise. Know what to improve.", "Explore sample interview report", "My father is sponsoring me.", "A U.S. Document Check reviews a supported application PDF."])assert.ok(home.includes(text),text);
 assert.ok(!home.includes("Confidence drops on follow-up questions"));
 for(const text of ["Supporting evidence and limitations", "View source evidence", "Document_08.pdf", "Saved application details", "Excerpts from a real mock interview", "He afford me.", "Yeah, yeah, yeah.", "136 words/min", "41/100"])assert.ok(!home.includes(text),"no obsolete public sample content: "+text);
 assert.match(pages.get("/contact"),/https:\/\/wa.me\/17325188581/);

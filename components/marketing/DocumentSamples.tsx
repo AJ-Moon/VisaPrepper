@@ -26,7 +26,7 @@ function ReportExcerpt({ sample }: { sample: ReportSample }) {
   </div>;
 }
 
-export default function DocumentSamples({ showcase = false, international }: { showcase?: boolean; international?: "uk" | "schengen" }) {
+export default function DocumentSamples({ showcase = false, international, action }: { action?: React.ReactNode; showcase?: boolean; international?: "uk" | "schengen" }) {
   const samples = international ? REPORT_SAMPLES.filter(sample => sample.id !== "us") : REPORT_SAMPLES;
   const [selected, setSelected] = useState(() => Math.max(0, samples.findIndex(sample => sample.id === international)));
   const sample = samples[selected];
@@ -50,13 +50,14 @@ export default function DocumentSamples({ showcase = false, international }: { s
   }
   return <section id="sample-report" className={`scroll-mt-24 border-y ${showcase ? "bg-sage-soft" : "bg-sage-soft/35"}`} aria-labelledby={`${id}-heading`}>
     <Container className={showcase ? "py-14 sm:py-20" : "py-12 sm:py-16"}>
-      <div className="mb-7 flex flex-wrap items-end justify-between gap-5"><div className="max-w-2xl"><p className="flex items-center gap-2 text-sm font-semibold text-primary"><FileText size={17} aria-hidden="true"/>See the document review</p><h2 id={`${id}-heading`} className="mt-3 font-display text-3xl font-semibold sm:text-4xl">{international ? "Explore an illustrative Application Review" : "See what a document comparison can find"}</h2><p className="mt-4 leading-relaxed text-muted-foreground">Compare the details in your forms and documents, then see what needs attention.</p><p className="mt-3 text-xs font-semibold uppercase tracking-wide text-teal">Illustrative sample</p></div><button ref={opener} type="button" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground" onClick={() => dialog.current?.showModal()}>Explore sample document report <ArrowUpRight size={16} aria-hidden="true"/></button></div>
+      <div className="mb-7 flex flex-wrap items-end justify-between gap-5"><div className="max-w-2xl"><p className="flex items-center gap-2 text-sm font-semibold text-primary"><FileText size={17} aria-hidden="true"/>See the document review</p><h2 id={`${id}-heading`} className="mt-3 font-display text-3xl font-semibold sm:text-4xl">{international ? "Explore an illustrative Application Review" : showcase ? "Your application says one thing. Will your answers say the same?" : "See what a document comparison can find"}</h2><p className="mt-4 leading-relaxed text-muted-foreground">Compare the details in your forms and documents, then see what needs attention.</p><p className="mt-3 text-xs font-semibold uppercase tracking-wide text-teal">Illustrative sample</p></div><button ref={opener} type="button" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground" onClick={() => dialog.current?.showModal()}>Explore sample document report <ArrowUpRight size={16} aria-hidden="true"/></button></div>
       {international ? null : showcase ? (
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">A U.S. Document Check reviews a supported application PDF. UK and European Application Reviews compare a set of relevant documents. <Link href="/document-checks" className="font-semibold text-primary underline underline-offset-4">See document-check details</Link>.</p>
       ) : <BundleExplanation />}
       {tabs("inline")}
       <div role="tabpanel" id={`${id}-inline-panel`} aria-labelledby={`${id}-inline-tab-${selected}`} tabIndex={0} className={`mt-4 overflow-hidden rounded-2xl border ${showcase ? "border-primary/15 shadow-lg shadow-primary/10" : ""}`}><Finding homepage finding={sample.findings[0]} route={sample.route}/></div>
       <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{PREPARATION_EXAMPLE_NOTE}</p>
+      {action && sample.id === "us" && <div className="mt-5">{action}</div>}
     </Container>
     <dialog onKeyDown={trapModalFocus} ref={dialog} aria-labelledby={`${id}-dialog-title`} className="sample-dialog rounded-2xl border bg-background text-foreground shadow-2xl" onClose={() => opener.current?.focus()} onClick={event => { if (event.target === event.currentTarget) close(); }}>
       <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b bg-background p-4 sm:px-6"><div><h2 id={`${id}-dialog-title`} className="font-display text-xl font-semibold">Explore sample document report</h2><p className="mt-1 text-xs text-muted-foreground">Illustrative sample</p></div><button autoFocus type="button" onClick={close} className="rounded-full p-3 hover:bg-sage-soft" aria-label="Close sample document report"><X size={20} aria-hidden="true"/></button></div>

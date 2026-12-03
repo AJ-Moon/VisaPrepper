@@ -21,22 +21,22 @@ function UsV2Pricing({ essential, complete, offerCheckedAt, category }: { essent
       <div className="grid gap-4 md:grid-cols-3">
         <PlanCard
           id="free-experience" name={offers.free.name} price={offers.free.price}
-          description={SHOW_PREVIEW ? "Get started without a payment." : "Start with your documents."}
+          description={SHOW_PREVIEW ? "Hear your first follow-up before you pay." : "Start with your documents."}
           items={[
             ...(SHOW_PREVIEW ? [`One short AI interview preview per eligible account · about ${offers.free.minutes} minutes and ${offers.free.questions} questions`, "Brief personalised preview feedback. Full paid interviews include detailed reports."] : []),
             "One separate free U.S. Document Check for eligible applicants",
           ]}
-          action={<><PreviewButton category={category} /><UsHandoffButton intent="documents" category={category} label="Check my documents free" variant="secondary" /></>}
+          action={<><PreviewButton category={category} label="Try My Free Interview" /><UsHandoffButton intent="documents" category={category} label="Check my documents free" variant="secondary" /></>}
         />
         {essential && <PlanCard
           name={offers.essential.name} price={offers.essential.price}
-          description="A smaller package for focused preparation."
+          description="For focused practice: rehearse once, work on your feedback, then try again."
           items={[`${offers.essential.interviews} complete AI interviews`, `${offers.essential.checks} U.S. Document Checks`, "Detailed personalised reports", `${offers.essential.validityDays}-day validity`]}
           action={<AppHandoffLink suggestion={{ destination: "US", category, intent: "interview", package: "essential" }} localReview={RELEASE.localReview} variant="secondary">Choose Essential</AppHandoffLink>}
         />}
         {complete && <PlanCard
           featured name={offers.complete.name} price={offers.complete.price}
-          description="More time to rehearse, revise and practice again."
+          description="Six chances to practise, learn and improve."
           items={[
             `${offers.complete.interviews} complete AI interviews`, `${offers.complete.checks} U.S. Document Checks`,
             "Detailed personalised reports", `${offers.complete.validityDays}-day validity`,

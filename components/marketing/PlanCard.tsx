@@ -58,7 +58,7 @@ function WelcomePrice({ checkedAt, category, localReview, spotlightEndsAt, items
         </div>
       </>}
     </div>}
-    {active && <p className="mt-3 text-xs leading-relaxed text-muted-foreground">WELCOME25 applies to Complete for eligible verified accounts making their first paid U.S. package purchase. Earlier international purchases do not affect eligibility. The app confirms the final price.</p>}
+    {active && <p className="mt-3 text-xs leading-relaxed text-muted-foreground">WELCOME25 applies to Complete for eligible verified accounts making their first paid U.S. package purchase. Earlier international purchases do not affect eligibility. At the eligible ${offer.eligiblePrice} price, that’s ${(offer.eligiblePrice / offer.interviews).toFixed(2)} per included interview, with {offer.checks} Document Checks included. The app confirms the final price.</p>}
     <PlanItems items={items} />
     <AppHandoffLink suggestion={{ destination: "US", category, intent: "interview", package: "launch", promo: active ? offer.promotion : undefined }} localReview={localReview} variant="accent">Choose Complete</AppHandoffLink>
   </>;
