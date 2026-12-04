@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: Props) {
   const post = getAllPosts("es").find(item => item.slug === slug);
   if (!SHOW_SPANISH_CONTENT || !post) notFound();
   const path = articlePath(slug);
-  const metadata = buildPageMetadata({ title: post.title, description: post.description, path, languages: interviewAlternates(path) });
-  return { ...metadata, openGraph: { ...metadata.openGraph, type: "article" as const, publishedTime: post.publishDate } };
+  const metadata = buildPageMetadata({ title: post.seoTitle ?? post.title, description: post.seoDescription ?? post.description, path, languages: interviewAlternates(path) });
+  return { ...metadata, openGraph: { ...metadata.openGraph, type: "article" as const, publishedTime: post.publishDate, ...(post.updatedDate ? { modifiedTime: post.updatedDate } : {}) } };
 }
 
 export default async function SpanishArticle({ params }: Props) {

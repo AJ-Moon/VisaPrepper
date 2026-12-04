@@ -106,7 +106,11 @@ export default function Home() {
    ["/blog/b1-b2-visa-interview-questions","B1/B2 visa interview questions"],
    ["/blog/214b-visa-refusal-guide","Refused under 214(b)? What it means"],
    ["/blog/j1-visa-interview-questions","J-1 interview questions by program"],
-   ["/blog/us-visa-interview-documents-checklist","US visa interview documents checklist"]
+   ["/blog/us-visa-interview-documents-checklist","US visa interview documents checklist"],
+   ["/blog/how-to-fill-ds-160-form","How to fill out the DS-160 form"],
+   ["/ds-160-check","Check your DS-160 against your documents"],
+   ["/blog/uk-visa-documents-checklist","UK visa documents checklist"],
+   ["/blog/schengen-visa-documents-checklist","Schengen visa documents checklist"]
   ].map(([slug,label])=><Link href={slug} key={slug} className="border-b py-3 font-semibold hover:text-primary hover:underline">{label} →</Link>)}</div><Link href="/blog" className="mt-6 inline-block underline">Explore all free visa preparation guides</Link></Container></section>
   <section className="bg-sage-soft"><Container className="py-14"><h2 className="max-w-3xl font-display text-3xl font-semibold">Help your applicants prepare. Earn when they join Visa Prepper.</h2><p className="mt-4 max-w-2xl text-lg">Do you help visa applicants or create visa content? Apply to become a partner. Earn commission on eligible paid referrals.</p><div className="mt-6"><LinkButton href="/partners/apply">Apply to Become a Partner</LinkButton></div></Container></section>
   <section id="faq" data-help-clearance className="scroll-mt-24"><Container className="grid gap-8 py-16 lg:grid-cols-[1fr_1.5fr]"><SectionHeading eyebrow="Before you begin" title="A few things to know."/><FAQAccordion items={getHomepageFaq(readiness)}/></Container></section>

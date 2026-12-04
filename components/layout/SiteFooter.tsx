@@ -15,7 +15,7 @@ import {
   WHATSAPP_NUMBER,
 } from "@/lib/config/site";
 
-const resourcePaths = new Set(["/blog", "/#faq", "/languages", "/visa-interview-practice/india", "/visa-interview-practice/pakistan"]);
+const resourcePaths = new Set(["/blog", "/#faq", "/languages", "/visa-interview-practice/india", "/visa-interview-practice/pakistan", "/blog/how-to-fill-ds-160-form", "/blog/uk-visa-documents-checklist", "/blog/schengen-visa-documents-checklist"]);
 const companyPaths = new Set(["/partners", "/contact"]);
 const productLinks = FOOTER_PRODUCT_LINKS.filter(link => !resourcePaths.has(link.href) && !companyPaths.has(link.href));
 const resourceLinks = FOOTER_PRODUCT_LINKS.filter(link => resourcePaths.has(link.href));

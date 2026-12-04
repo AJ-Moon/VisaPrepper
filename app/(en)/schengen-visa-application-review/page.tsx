@@ -7,8 +7,8 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 
 const pageMetadata = {
   ...buildPageMetadata({
-    title: "Schengen Short-Stay Visa Application Review",
-    description: "Compare itinerary, accommodation and insurance in a supported Schengen short-stay application. See separate national visa routes for France, Germany and Italy.",
+    title: "Schengen Visa Document Check and Application Review",
+    description: "Check your Schengen visa form against itinerary, hotel, travel insurance and bank statements before you apply. For Indian and Pakistani applicants.",
     path: DESTINATION_LINKS.schengen,
   }),
 };

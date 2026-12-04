@@ -15,14 +15,16 @@ const reviews = {
   uk: {
     name: "UK application review",
     title: "You’ve gathered the documents. Do they tell the same story?",
-    intro: "Compare your application form and supporting documents. See which details differ, what remains unclear and what to check next.",
+    intro: "Compare your UK visa application form and supporting documents. See which details differ, what remains unclear and what to check next.",
+    guides: [["UK visa documents checklist", "/blog/uk-visa-documents-checklist"], ["UK visa bank statement and funds", "/blog/uk-visa-bank-statement-requirements"]],
     scope: "For supported UK routes. Compare information that appears across your form and relevant records, such as a sponsor or employer letter and supporting financial evidence. The app must confirm your exact route and eligibility.",
     sample: REPORT_SAMPLES.find(sample => sample.id === "uk")!,
   },
   schengen: {
     name: "Schengen short-stay application review",
     title: "One application. Many documents. Make the details consistent.",
-    intro: "Compare itinerary, accommodation, insurance and other relevant evidence for a supported Schengen short-stay application.",
+    intro: "Compare your Schengen visa form with your itinerary, accommodation, travel insurance and other evidence for a supported short-stay application.",
+    guides: [["Schengen visa documents checklist", "/blog/schengen-visa-documents-checklist"], ["Schengen visa bank statement guide", "/blog/schengen-visa-bank-statement-requirements"]],
     scope: "Choose the relevant destination and route using your actual application facts. If you are applying for a national visa, use the separate national-route guidance below.",
     sample: REPORT_SAMPLES.find(sample => sample.id === "schengen")!,
   },
@@ -90,6 +92,7 @@ export function ReviewLanding({ route, releasedRoutes, initialRoute, initialDest
           <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">{review.scope}</p>
           <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">For Pakistani and Indian nationals who live in and apply from their own country. The app confirms eligibility before opening the route or package.</p>
           <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">A review looks at a defined set of documents together. It helps you clarify discrepancies and missing or unclear information before you submit.</p>
+          <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">Still gathering documents? Start with the free {review.guides.map(([label, href], index) => <span key={href}>{index > 0 ? " and the " : ""}<Link href={href} className="font-semibold text-primary underline underline-offset-4">{label}</Link></span>)}. They summarize the official requirements and link to the government sources.</p>
           <ReviewRoutePicker linkToPricing initialRoute={initialRoute} initialDestination={initialDestination} routes={releasedRoutes} localReview={RELEASE.localReview} />
         </Container>
       </section>

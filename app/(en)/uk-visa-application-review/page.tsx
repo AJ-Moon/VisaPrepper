@@ -7,8 +7,8 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 
 const pageMetadata = {
   ...buildPageMetadata({
-    title: "UK Visa Application Review",
-    description: "Compare a supported UK visa application with its supporting documents and see which details to confirm before you submit.",
+    title: "UK Visa Document Check and Application Review",
+    description: "Check your UK visa form against bank statements, payslips and sponsor or employer letters before you submit. For Indian and Pakistani applicants.",
     path: DESTINATION_LINKS.uk,
   }),
 };

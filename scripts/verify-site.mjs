@@ -9,12 +9,12 @@ const sitemapResponse=await fetch(origin+"/sitemap.xml");
 assert.equal(sitemapResponse.status,200);
 const sitemap=await sitemapResponse.text();
 const routes=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
-assert.equal(routes.length,commercial ? 67 : 57);
+assert.equal(routes.length,commercial ? 75 : 64);
 if(commercial){
  const spanish=routes.filter(path=>path.startsWith("/es/"));
- assert.equal(spanish.length,8);
+ assert.equal(spanish.length,9);
  assert.ok(spanish.includes("/es/simulador-entrevista-visa-americana"));
- assert.equal(spanish.filter(path=>path.startsWith("/es/blog/")).length,7);
+ assert.equal(spanish.filter(path=>path.startsWith("/es/blog/")).length,8);
 }
 for(const path of ["/us-visa-mock-interview","/ai-visa-interview"])assert.ok(routes.includes(path),"product page in sitemap "+path);
 assert.equal(new Set(routes).size,routes.length);

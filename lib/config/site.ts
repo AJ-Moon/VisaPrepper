@@ -35,6 +35,7 @@ export const FOOTER_PRODUCT_LINKS: NavLink[] = [
   { label: "US Visa Mock Interview", href: "/us-visa-mock-interview" },
   { label: "AI Visa Interview", href: "/ai-visa-interview" },
   { label: "Document Checks", href: "/document-checks" },
+  { label: "DS-160 Check", href: "/ds-160-check" },
   { label: "Practice in India", href: "/visa-interview-practice/india" },
   { label: "Practice in Pakistan", href: "/visa-interview-practice/pakistan" },
   { label: "Partners", href: "/partners" },
@@ -44,6 +45,9 @@ export const FOOTER_PRODUCT_LINKS: NavLink[] = [
   { label: "Visa Types", href: "/visa-types" },
   { label: "Languages", href: "/languages" },
   { label: "Blog", href: "/blog" },
+  { label: "How to Fill the DS-160", href: "/blog/how-to-fill-ds-160-form" },
+  { label: "UK Visa Documents Checklist", href: "/blog/uk-visa-documents-checklist" },
+  { label: "Schengen Visa Documents Checklist", href: "/blog/schengen-visa-documents-checklist" },
   { label: "FAQ", href: "/#faq" },
   { label: "Contact", href: "/contact" },
 ];

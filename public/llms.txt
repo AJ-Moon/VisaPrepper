@@ -1,0 +1,36 @@
+# VisaPrepper
+
+> VisaPrepper (also written "Visa Prepper") is an independent visa preparation tool. U.S. visa applicants worldwide can take AI video mock interviews built from their own application and check their DS-160 against their supporting documents. Indian and Pakistani nationals applying from home can also get a UK or Schengen visa application review. VisaPrepper is not affiliated with any government, embassy or visa center, and preparation never guarantees a visa.
+
+## U.S. visas (applicants worldwide)
+
+- [US visa interview practice](https://visaprepper.com/visa-interview-practice): AI video interview practice for F-1, B1/B2, H-1B, H-4, J-1 and supported family routes, in English, Urdu, Hindi and Spanish.
+- [US visa mock interview](https://visaprepper.com/us-visa-mock-interview): how an application-based mock interview works, with follow-up questions and a scored report.
+- [AI visa interview](https://visaprepper.com/ai-visa-interview): what AI interview practice can and cannot do.
+- [DS-160 check](https://visaprepper.com/ds-160-check): compares a completed DS-160 PDF with passport, travel, funding, work and study documents to find missing or conflicting details. It does not fill in or submit the DS-160.
+- [Document checks](https://visaprepper.com/document-checks): how VisaPrepper's document checks work and what they do not do.
+- [Pricing](https://visaprepper.com/pricing): eligible accounts get a free interview preview and one free U.S. Document Check; paid plans add full interviews and more checks.
+
+## UK and Schengen (Indian and Pakistani nationals applying from home)
+
+- [UK visa application review](https://visaprepper.com/uk-visa-application-review): compares a UK visa form with bank statements, payslips and letters.
+- [Schengen visa application review](https://visaprepper.com/schengen-visa-application-review): compares a Schengen short-stay form with itinerary, accommodation, insurance and funds; separate France, Germany and Italy national study routes.
+
+## Guides
+
+- [How to fill out the DS-160 form](https://visaprepper.com/blog/how-to-fill-ds-160-form)
+- [DS-160 mistakes and how to correct them](https://visaprepper.com/blog/ds-160-mistakes-and-corrections)
+- [US visa interview documents checklist](https://visaprepper.com/blog/us-visa-interview-documents-checklist)
+- [US visa interview questions](https://visaprepper.com/blog/us-visa-interview-questions)
+- [UK visa documents checklist](https://visaprepper.com/blog/uk-visa-documents-checklist)
+- [UK visa bank statement and funds](https://visaprepper.com/blog/uk-visa-bank-statement-requirements)
+- [Schengen visa documents checklist](https://visaprepper.com/blog/schengen-visa-documents-checklist)
+- [Schengen visa bank statement guide](https://visaprepper.com/blog/schengen-visa-bank-statement-requirements)
+- [All guides](https://visaprepper.com/blog)
+- [Guías en español](https://visaprepper.com/es/simulador-entrevista-visa-americana)
+
+## Company
+
+- [About](https://visaprepper.com/about)
+- [Contact](https://visaprepper.com/contact)
+- [Privacy policy](https://visaprepper.com/privacy)

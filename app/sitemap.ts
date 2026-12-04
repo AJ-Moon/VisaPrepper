@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/how-it-works`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/features`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/document-checks`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/ds-160-check`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/visa-interview-practice`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/us-visa-mock-interview`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/ai-visa-interview`, changeFrequency: "monthly", priority: 0.9 },
@@ -58,7 +59,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...blogRoutes,
     ...spanishRoutes,
     ...(SHOW_INTERNATIONAL && !RELEASE.localReview
-      ? [DESTINATION_LINKS.uk, DESTINATION_LINKS.schengen].map(path => ({ url: SITE_URL + path }))
+      ? [DESTINATION_LINKS.uk, DESTINATION_LINKS.schengen].map(path => ({ url: SITE_URL + path, ...(PAGE_UPDATED[path] ? { lastModified: PAGE_UPDATED[path] } : {}) }))
       : []),
   ].map(route => {
     const languages = interviewAlternates(new URL(route.url).pathname);
