@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
 import { Container } from "@/components/layout/Container";
 import { SpanishPreview } from "@/components/marketing/SpanishPreview";
+import { FAQAccordion } from "@/components/faq/FAQAccordion";
 import { getAllPosts } from "@/lib/content/posts";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildArticleJsonLd, buildBreadcrumbJsonLd, JsonLd } from "@/lib/seo/json-ld";
@@ -49,6 +50,10 @@ export default async function SpanishArticle({ params }: Props) {
         <MDXRemote source={post.content} options={{ mdxOptions: { remarkPlugins: [remarkGfm], rehypePlugins: [rehypeSlug] } }}
           components={{ table: props => <div className="mb-6 overflow-auto" role="region" aria-label="Tabla de revisión" tabIndex={0}><table className="min-w-[32rem] border [&_td]:p-3 [&_th]:bg-sage-soft [&_th]:p-3" {...props} /></div> }} />
       </div>
+      {post.faq.length > 0 && <div className="mt-12">
+        <h2 className="font-display text-2xl font-semibold text-foreground">Preguntas frecuentes</h2>
+        <div className="mt-5"><FAQAccordion items={post.faq} /></div>
+      </div>}
       <div className="mt-8"><SpanishPreview category={category} /></div>
       <p className="mt-6 text-sm text-muted-foreground">VisaPrepper es un servicio independiente de preparación. El simulacro no constituye asesoría legal ni garantiza el resultado de la entrevista consular.</p>
     </article>

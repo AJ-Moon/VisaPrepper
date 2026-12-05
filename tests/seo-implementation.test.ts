@@ -55,7 +55,7 @@ test("priority article updates retain established URLs and separate SEO titles f
     const post = getAllPosts().find(p => p.slug === slug)!;
     assert.ok(post, slug);
     assert.ok(post.seoTitle && post.seoTitle.length < 65, slug);
-    assert.equal(post.updatedDate, slug === "us-visa-interview-documents-checklist" ? "2026-12-04" : ["best-ai-visa-interview-tools", "free-ai-visa-mock-interview-online", "b1-b2-visa-interview-questions", "visa-interview-nervous-forget-answer", "214b-visa-refusal-guide"].includes(slug) ? "2026-11-17" : "2026-11-04");
+    assert.equal(post.updatedDate, slug === "us-visa-interview-documents-checklist" ? "2026-12-05" : ["best-ai-visa-interview-tools", "free-ai-visa-mock-interview-online", "b1-b2-visa-interview-questions", "visa-interview-nervous-forget-answer", "214b-visa-refusal-guide"].includes(slug) ? "2026-11-17" : "2026-11-04");
     assert.ok(post.content.includes("/#interview-example") || post.content.includes("/#sample-report"), slug);
   }
   const oldPublishDate = getAllPosts().find(p => p.slug === "us-visa-interview-questions-pakistan")?.publishDate;
