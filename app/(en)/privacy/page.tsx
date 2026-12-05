@@ -18,7 +18,7 @@ export default function PrivacyPage() {
       </Container>
       <Container className="py-10 sm:py-14">
         <h1 className="font-display text-3xl font-semibold text-foreground sm:text-4xl">Privacy Policy</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Last updated: November 17, 2026</p>
+        <p className="mt-2 text-sm text-muted-foreground">Last updated: December 5, 2026</p>
 
         <div className="prose-vp mt-8 max-w-3xl">
           <p>
@@ -88,7 +88,9 @@ export default function PrivacyPage() {
           <h2>Advertising measurement</h2>
           <p>When you visit selected pages of this website from Pakistan or India, we use the Meta Pixel to measure our Facebook and Instagram ads. It records that a page was viewed and whether a sign-up button was tapped, together with standard browser and device information and Meta&rsquo;s own cookies. Meta processes this data under its own privacy policy and may use it to deliver and measure ads.</p>
           <p>The Meta Pixel does not run inside the Visa Prepper app, and we do not send Meta your documents, application details, interview answers, nationality or visa status. Automatic advanced matching is turned off. If you arrive through a campaign link, its campaign labels (such as utm_source) are passed to the app&rsquo;s sign-up page so that sign-ups can be counted by campaign.</p>
-          <p>You can limit ad personalization in your Facebook or Instagram ad settings, or block third-party cookies in your browser.</p>
+          <p>When you visit selected pages of this website from India, Pakistan, Bangladesh, Nepal, the United Arab Emirates, Saudi Arabia, Qatar, Kuwait, Oman or Bahrain, we use the Google Ads tag to measure our Google search ads. It records that a page was viewed and whether a sign-up button was tapped, together with the ad click identifier, standard browser and device information and Google&rsquo;s own cookies. Google processes this data under its own privacy policy and may use it to deliver and measure ads.</p>
+          <p>The Google Ads tag does not run inside the Visa Prepper app either, and we do not send Google your documents, application details, interview answers, nationality or visa status. Enhanced conversions are turned off, so no email address or phone number, hashed or otherwise, is sent to Google.</p>
+          <p>You can limit ad personalization in your Facebook or Instagram ad settings or in Google&rsquo;s My Ad Center, or block third-party cookies in your browser.</p>
 
           <h2>Sharing your information</h2>
           <p>
@@ -96,7 +98,7 @@ export default function PrivacyPage() {
             information with service providers who help us operate the
             Service (for example, hosting and infrastructure providers),
             under confidentiality and data protection obligations, or where
-            required by law. Meta receives limited website activity for ad measurement, as described under Advertising measurement.
+            required by law. Meta and Google receive limited website activity for ad measurement, as described under Advertising measurement.
           </p>
 
           <h2>Your choices and rights</h2>

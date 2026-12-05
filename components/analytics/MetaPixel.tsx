@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { EXTERNAL_APP_URL, EXTERNAL_SIGNUP_URL } from "@/lib/config/site";
 import { addHandoffContext, captureMarketingContext, type MarketingContext } from "@/lib/tracking/handoff-context";
 import { META_PIXEL_ID } from "@/lib/tracking/config";
+import { visitorCountry } from "@/lib/tracking/geo";
 import {
   type Attribution,
   isLandingPath,
@@ -140,10 +141,7 @@ export function MetaPixel({ handoffV2 = false }: { handoffV2?: boolean }) {
   useEffect(() => {
     if (!META_PIXEL_ID || !isTrackedPath(pathname)) return;
     let cancelled = false;
-    eligible.current ??= fetch("/api/geo", { cache: "no-store" })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data: { country?: unknown } | null) => isPixelCountry(data?.country))
-      .catch(() => false);
+    eligible.current ??= visitorCountry().then(isPixelCountry);
     eligible.current.then((ok) => {
       if (!ok || cancelled) return;
       const fbq = initPixel(META_PIXEL_ID);

@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import WhatsAppHelp from "@/components/layout/WhatsAppHelp";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MetaPixel } from "@/components/analytics/MetaPixel";
+import { GoogleAdsTag } from "@/components/analytics/GoogleAdsTag";
 import { JsonLd, buildOrganizationJsonLd } from "@/lib/seo/json-ld";
 import { SITE_NAME, SITE_URL } from "@/lib/config/site";
 import "../globals.css";
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteFooter />
         <WhatsAppHelp />
         <MetaPixel handoffV2={RELEASE.localReview || RELEASE.handoffV2} />
+        <GoogleAdsTag />
       </body>
     </html>
   );
