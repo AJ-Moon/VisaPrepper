@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Post } from "@/lib/content/posts";
 
 function formatDate(iso: string) {
@@ -13,7 +14,7 @@ export function BlogPostHeader({ post }: { post: Post }) {
       <p className="mt-4 text-base leading-relaxed text-muted-foreground">{post.description}</p>
       <div className="mt-5 flex flex-wrap border-t border-primary/15 pt-4 items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
         <span>
-          By <span className="font-medium text-foreground">{post.author}</span>
+          By <Link href="/about" className="font-medium text-foreground underline decoration-primary/30 underline-offset-4 hover:decoration-primary">{post.author}</Link>
           {post.authorRole ? `, ${post.authorRole}` : ""}
         </span>
         <span aria-hidden="true">&middot;</span>

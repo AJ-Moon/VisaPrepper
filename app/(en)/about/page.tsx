@@ -23,6 +23,17 @@ export default function AboutPage() {
         <p>Our job is to help you explain your real circumstances clearly. We do not promise visa approval or ask you to memorize made-up answers. Visa Prepper is independent of every embassy and government agency.</p>
         <p>Start with one free document check or choose a paid package of six complete AI video interviews. See <Link href="/pricing" className="text-primary underline">current pricing</Link>, read the <Link href="/visa-interview-practice" className="text-primary underline">practice guide</Link>, or choose preparation for <Link href="/visa-interview-practice/india" className="text-primary underline">India</Link> or <Link href="/visa-interview-practice/pakistan" className="text-primary underline">Pakistan</Link>. Our social profiles use @visaprepper.</p>
       </div>
+      <div className="mt-12 max-w-2xl">
+        <h2 className="font-display text-2xl font-semibold text-foreground">How we write our guides</h2>
+        <ul className="mt-5 list-disc space-y-3 pl-5 text-base leading-relaxed text-muted-foreground">
+          <li>When a guide states a rule, a fee or a form requirement, it links to the official source, such as travel.state.gov, the Code of Federal Regulations, GOV.UK or the European Commission.</li>
+          <li>Every guide shows the date it was published and the date it was last updated.</li>
+          <li>We do not promise approval, and we do not give you answers to memorize. The guides help you explain your own facts.</li>
+          <li>Rules change. Always confirm the current requirement with the embassy or consulate handling your case.</li>
+          <li>If you find something out of date, <Link href="/contact" className="text-primary underline">tell us</Link> and we will check it against the official source.</li>
+        </ul>
+        <p className="mt-6 text-base leading-relaxed text-muted-foreground">Start with the <Link href="/blog" className="text-primary underline">preparation guides</Link>, try a <Link href="/us-visa-mock-interview" className="text-primary underline">US visa mock interview</Link>, or run a <Link href="/ds-160-check" className="text-primary underline">DS-160 check</Link> before your interview.</p>
+      </div>
     </Container>
     <CTASection title="Give yourself time to prepare." description="Your first document check and preparation tips are free." />
   </>;
