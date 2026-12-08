@@ -9,7 +9,7 @@ const sitemapResponse=await fetch(origin+"/sitemap.xml");
 assert.equal(sitemapResponse.status,200);
 const sitemap=await sitemapResponse.text();
 const routes=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
-assert.equal(routes.length,commercial ? 75 : 64);
+assert.equal(routes.length,commercial ? 76 : 65);
 if(commercial){
  const spanish=routes.filter(path=>path.startsWith("/es/"));
  assert.equal(spanish.length,9);
