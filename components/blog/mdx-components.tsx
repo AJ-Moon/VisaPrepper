@@ -3,7 +3,7 @@ import type { MDXComponents } from "mdx/types";
 import { DisclaimerCallout } from "@/components/blog/DisclaimerCallout";
 import { CtaButton } from "@/components/layout/CtaButton";
 import { UsHandoffButton } from "@/components/marketing/UsHandoffButton";
-import { RELEASE } from "@/lib/config/marketing-release";
+import { RELEASE, SHOW_INTERNATIONAL } from "@/lib/config/marketing-release";
 import { handoffUrl, type UsCategory } from "@/lib/config/handoff";
 import { CTA_PRIMARY_LABEL, EXTERNAL_APP_URL } from "@/lib/config/site";
 
@@ -14,7 +14,12 @@ function ArticleAppCTA({ category, ...props }: React.ComponentProps<typeof CtaBu
   return <UsHandoffButton category={category} intent={props.intent === "free" ? "documents" : "interview"} label={props.label ?? CTA_PRIMARY_LABEL} variant={props.variant} size={props.size} />;
 }
 
+// The UK/Schengen review pages and /pricing#international only exist when the international release is on
+// (they 404 or lack the anchor otherwise), so articles show their link text unlinked until then.
+const INTERNATIONAL_HREF = /^\/(?:uk|schengen)-visa-application-review(?:[/?#]|$)|^\/pricing#international$/;
+
 function MdxLink({ href = "", children, category, ...rest }: React.ComponentPropsWithoutRef<"a"> & { category?: UsCategory }) {
+  if (!SHOW_INTERNATIONAL && INTERNATIONAL_HREF.test(href)) return <>{children}</>;
   if (v2 && (href === EXTERNAL_APP_URL || href === `${EXTERNAL_APP_URL}/`) && typeof children === "string") {
     const intent = /document/i.test(children) ? "documents" : /interview practice/i.test(children) ? "interview" : null;
     if (intent) {
