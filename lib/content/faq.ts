@@ -29,6 +29,10 @@ export function getHomepageFaq({ essential, complete, single, three, routes }: {
         : "Eligible U.S. applicants can use one free Document Check, read the preparation guides and view sample reports. Full AI interviews and detailed coaching reports come with paid plans.",
     },
     {
+      question: "How long does a full U.S. mock interview usually last?",
+      answer: "The conversation typically lasts 10–15 minutes. You answer questions for your visa category, with follow-ups based on what you say. Afterwards, you receive a detailed personalised performance report." + (SHOW_PREVIEW ? " The free preview lets you try two questions and receive brief personalised feedback before purchasing." : ""),
+    },
+    {
       question: "What’s included in the U.S. preparation plans?",
       answer: [...usPlans, usPlans.length ? "Prices are in USD. Full interviews include personalised feedback and coaching." : "See the pricing page for available plans."].join(" "),
     },

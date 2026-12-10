@@ -31,14 +31,14 @@ function UsV2Pricing({ essential, complete, offerCheckedAt, category }: { essent
         {essential && <PlanCard
           name={offers.essential.name} price={offers.essential.price}
           description="For focused practice: rehearse once, work on your feedback, then try again."
-          items={[`${offers.essential.interviews} complete AI interviews`, `${offers.essential.checks} U.S. Document Checks`, "Detailed personalised reports", `${offers.essential.validityDays}-day validity`]}
+          items={[`${offers.essential.interviews} complete AI interviews, typically 10–15 minutes each`, `${offers.essential.checks} U.S. Document Checks`, "Detailed personalised reports", `${offers.essential.validityDays}-day validity`]}
           action={<AppHandoffLink suggestion={{ destination: "US", category, intent: "interview", package: "essential" }} localReview={RELEASE.localReview} variant="secondary">Choose Essential</AppHandoffLink>}
         />}
         {complete && <PlanCard
           featured name={offers.complete.name} price={offers.complete.price}
           description="Six chances to practise, learn and improve."
           items={[
-            `${offers.complete.interviews} complete AI interviews`, `${offers.complete.checks} U.S. Document Checks`,
+            `${offers.complete.interviews} complete AI interviews, typically 10–15 minutes each`, `${offers.complete.checks} U.S. Document Checks`,
             "Detailed personalised reports", `${offers.complete.validityDays}-day validity`,
           ]}
           welcome={SHOW_WELCOME25 ? { checkedAt: offerCheckedAt, category, localReview: RELEASE.localReview, spotlightEndsAt: welcomeSpotlightEnd() } : undefined}

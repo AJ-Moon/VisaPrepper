@@ -68,7 +68,7 @@ export default async function VisaTypePage({ params }: { params: Promise<{ slug:
       <ul className="mt-6 grid gap-4 sm:grid-cols-2">{visaType.whoItsFor.map((item) => <li key={item} className="flex items-start gap-3 text-sm"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />{item}</li>)}</ul>
     </Container></section>
     <Container className="py-12 sm:py-16">
-      <SectionHeading eyebrow="Your preparation" title="Get comfortable talking about these topics." description="Your questions will depend on the application details you share. These are practice topics, not a prediction of what your officer will ask." />
+      <SectionHeading eyebrow="Your preparation" title="Get comfortable talking about these topics." description="A full mock interview typically lasts 10–15 minutes. Your application shapes the questions, and your answers guide the follow-ups." />
       <div className="mt-8 grid gap-4 sm:grid-cols-2">{visaType.topics.map((topic) => <div key={topic.title} className="rounded-2xl border border-border bg-surface p-5"><h3 className="font-semibold">{topic.title}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{topic.description}</p></div>)}</div>
       <h2 className="mt-12 font-display text-2xl font-semibold">Have these details ready</h2>
       <ul className="mt-5 grid list-disc gap-x-10 gap-y-3 ps-5 text-sm text-muted-foreground sm:grid-cols-2">{visaType.informationUsed.map((item) => <li key={item}>{item}</li>)}</ul>

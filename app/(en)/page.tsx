@@ -61,8 +61,9 @@ export default function Home() {
   {SHOW_INTERNATIONAL && <DestinationPaths />}
   <section className="home-forest border-b text-primary-foreground" aria-label="Visa Prepper AI video interview demonstration">
    <Container className="py-12 text-center sm:py-16">
-    <p className="inline-flex items-center gap-2 text-sm font-semibold text-marigold"><Play className="size-4" aria-hidden="true" /> Full interview demonstration</p>
-    <h2 className="mt-4 font-display text-3xl font-semibold leading-tight sm:text-4xl">See how a practice interview feels.</h2>
+    <p className="inline-flex items-center gap-2 text-sm font-semibold text-marigold"><Play className="size-4" aria-hidden="true" /> Interview demonstration</p>
+    <h2 className="mt-4 font-display text-3xl font-semibold leading-tight sm:text-4xl">Typically 10–15 minutes of personalised visa interview practice</h2>
+    <p className="mx-auto mt-4 max-w-2xl leading-relaxed">Watch a short example. In a full mock interview, the AI asks questions for your visa category and follows up on your answers. Afterwards, you receive a detailed performance report.</p>
     <div id="full-interview-video" className="mx-auto mt-7 w-full max-w-[1100px]"><ProductDemoVideo /></div>
     <div data-help-clearance className="mt-6 flex flex-wrap items-center justify-center gap-4">
      {SHOW_PREVIEW && <PreviewButton />}

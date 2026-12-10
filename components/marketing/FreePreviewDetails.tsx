@@ -4,7 +4,7 @@ import { DESTINATION_OFFERS } from "@/lib/config/destination-offers";
 import { SHOW_PREVIEW } from "@/lib/config/marketing-release";
 import type { UsCategory } from "@/lib/config/handoff";
 
-export const FREE_PREVIEW_DESCRIPTION = `Eligible accounts can try one free AI interview preview for a supported U.S. visa route. Answer ${DESTINATION_OFFERS.free.questions} spoken questions in about ${DESTINATION_OFFERS.free.minutes} minutes and get brief personalised feedback on your responses. Full interviews and detailed reports are part of paid U.S. plans.`;
+export const FREE_PREVIEW_DESCRIPTION = `Eligible accounts can try one free AI interview preview for a supported U.S. visa route. Answer ${DESTINATION_OFFERS.free.questions} spoken questions in about ${DESTINATION_OFFERS.free.minutes} minutes and get brief personalised feedback on your responses. A full paid interview typically lasts 10–15 minutes, with follow-ups based on your answers. Your detailed report follows the interview.`;
 
 export function FreePreviewDetails({ category }: { category?: UsCategory }) {
   if (!SHOW_PREVIEW) return null;

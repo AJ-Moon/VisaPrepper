@@ -21,7 +21,7 @@ export default function FeaturesPage() {
       <div className="divide-y rounded-3xl border bg-surface px-5 shadow-xl shadow-primary/5 sm:px-7">{([
         [ClipboardList, "Personalised document checklist", "See the documents you should prepare for your visa route and personal situation."],
         [Files, "Document review", "Compare selected evidence and saved answers. Review missing, unclear or conflicting information with a practical next step."],
-        [AudioLines, "Complete AI video interview", "Use your camera and microphone in a realistic interview based on your own form, documents and personal details."],
+        [AudioLines, "Complete AI video interview", "A full video interview typically lasts 10–15 minutes. Your application shapes the questions, and your answers guide the follow-ups."],
         [Lightbulb, "Personalised practice tips", "Get simple advice based on the answers, pauses and weak areas found during your interview."],
         [ListChecks, "Results and scores", "Find unclear explanations, missing details and inconsistencies so you know what to check or practice next."],
       ] as const).map(([Icon, title, text]) => (

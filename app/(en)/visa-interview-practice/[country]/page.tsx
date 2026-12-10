@@ -8,6 +8,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CTASection } from "@/components/marketing/CTASection";
 import { FAQAccordion } from "@/components/faq/FAQAccordion";
+import { SHOW_PREVIEW } from "@/lib/config/marketing-release";
 import { COMPLETE_OFFER } from "@/lib/config/offer";
 import { SITE_NAME, SITE_URL } from "@/lib/config/site";
 import { NATIVE_SCRIPT_BY_LOCALE } from "@/lib/fonts";
@@ -97,8 +98,8 @@ export default async function CountryPracticePage({ params }: Props) {
     <Container className="py-12 sm:py-16">
       <SectionHeading title="Start free. Choose video practice when you are ready." />
       <div className="mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-muted-foreground">
-        <p>Free access includes one document check, a personalised checklist, guides and a sample report. Live AI video interviews are paid.</p>
-        <p>One ${COMPLETE_OFFER.price} USD payment includes {COMPLETE_OFFER.interviews} complete AI video interviews and {COMPLETE_OFFER.checks} document checks, valid for {COMPLETE_OFFER.validityDays} days. Get answer clarity and consistency feedback plus tips after each attempt. <Link href="/pricing" className="font-semibold text-primary underline underline-offset-4">See the full package.</Link></p>
+        <p>Free access includes one document check, a personalised checklist, guides and a sample report. {SHOW_PREVIEW && "Eligible accounts can also try the interviewer and receive brief personalised feedback for free."}</p>
+        <p>One ${COMPLETE_OFFER.price} USD payment includes {COMPLETE_OFFER.interviews} complete AI video interviews and {COMPLETE_OFFER.checks} document checks, valid for {COMPLETE_OFFER.validityDays} days. Each full interview typically lasts 10–15 minutes. Afterwards, your report highlights where your answers were clear and where to add detail. <Link href="/pricing" className="font-semibold text-primary underline underline-offset-4">See the full package.</Link></p>
         <p>Practice for supported U.S. routes. UK and European application review eligibility depends on the destination and route. Use the web app on your phone or computer.</p>
         <p className="text-sm">Document checks flag missing or conflicting details; they do not certify documents. Practice cannot guarantee visa approval. Follow your visa authority&apos;s current instructions.</p>
       </div>

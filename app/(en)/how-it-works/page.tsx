@@ -15,7 +15,7 @@ export const metadata: Metadata = buildPageMetadata({
 });
 const steps = [
   { title: "Start with a free document check", text: "Choose your visa destination and share your application details. Follow your personalised checklist and check for missing or conflicting information. Start document review and complete optional profile details later; required route facts still apply. You can take this step before buying an interview package." },
-  { title: "Face the AI interviewer on video", text: "Use your camera and microphone for a complete interview that mimics the real visa interview. The AI asks questions and follow-ups about your own plans, funding, background and form." },
+  { title: "Face the AI interviewer on video", text: "A full U.S. mock interview typically lasts 10–15 minutes on camera. The AI asks questions and follow-ups about your own plans, funding, background and form." },
   { title: "Learn from the first attempt", text: "Review which answers need more detail and where information is inconsistent. Get personalised tips and use your remaining interviews to work on those areas. Your first practice is a starting point. Check your plan for the number of full interviews included." },
 ];
 export default function HowItWorksPage() {
