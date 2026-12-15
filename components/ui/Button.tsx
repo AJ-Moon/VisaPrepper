@@ -1,3 +1,4 @@
+import { externalLinkRel } from "@/lib/seo/app-links";
 import Link from "next/link";
 import type { ComponentPropsWithoutRef } from "react";
 import { cn } from "@/lib/utils/cn";
@@ -62,7 +63,7 @@ export function LinkButton({
 
   if (external || href.startsWith("http")) {
     return (
-      <a href={href} className={classes} rel="noopener noreferrer" data-intent={dataIntent} data-v2-handoff={dataHandoff}>
+      <a href={href} className={classes} rel={externalLinkRel(href)} data-intent={dataIntent} data-v2-handoff={dataHandoff}>
         {children}
       </a>
     );

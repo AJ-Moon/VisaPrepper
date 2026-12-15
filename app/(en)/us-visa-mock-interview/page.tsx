@@ -19,7 +19,7 @@ const PATH = "/us-visa-mock-interview";
 export const metadata = buildPageMetadata({
   title: "US Visa Mock Interview Online: AI Video Practice",
   description:
-    "Take a US visa mock interview on video. Questions follow your own application, with follow-ups and a scored report. Compare free preparation and full interview options.",
+    "Take a US visa mock interview on video. Questions follow your own application, with follow-ups and a scored report. Compare free preparation and full options.",
   path: PATH,
   languages: interviewAlternates(PATH),
 });

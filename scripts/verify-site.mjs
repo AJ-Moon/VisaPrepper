@@ -52,6 +52,8 @@ for(const path of review ? [...routes,...reviewRoutes] : routes){
  assert.ok(!/App access: Pakistan and India|app(?:lication)? (?:access )?currently supports (?:applicants from )?Pakistan and India|Bangladesh support (?:is|are) coming soon|more applicant countries are planned/i.test(text),path+" no obsolete country gate in public copy");
  assert.ok(!/purchas(?:ing|es) (?:is|are) (?:currently )?unavailable|(?:checkout|interview purchasing) is not available yet/i.test(text),path+" no obsolete purchasing notice");
  for(const img of html.matchAll(/<img\b[^>]*>/g))assert.ok(/\balt="[^"]*"/.test(img[0]),path+" image alt attribute");
+ // Links into the signed-in app are nofollow, so crawlers do not index its per-plan sign-up URLs as duplicate empty pages.
+ for(const tag of html.matchAll(/<a\b[^>]*href="https:\/\/app\.visaprepper\.com[^"]*"[^>]*>/g))assert.match(tag[0],/\brel="[^"]*\bnofollow\b/,path+" app link is nofollow: "+tag[0].slice(0,120));
  for(const tag of html.matchAll(/<a\b[^>]*data-intent="(paid|free)"[^>]*>/g)){
   const href=tag[0].match(/href="([^"]+)"/)?.[1];
   // Free-start buttons open account creation (release 1656169); package buttons keep the app entry.

@@ -17,7 +17,7 @@ export function MobileApps() {
               { platform: "Android", icon: Smartphone },
               { platform: "iPhone", icon: Apple },
             ].map(({ platform, icon: Icon }) => (
-              <a key={platform} href={EXTERNAL_APP_URL} aria-label={`Open VisaPrepper on ${platform}`} className="group flex min-w-0 items-center gap-3 rounded-2xl border border-primary/15 bg-white p-5 hover:border-primary/50">
+              <a key={platform} href={EXTERNAL_APP_URL} rel="nofollow" aria-label={`Open VisaPrepper on ${platform}`} className="group flex min-w-0 items-center gap-3 rounded-2xl border border-primary/15 bg-white p-5 hover:border-primary/50">
                 <Icon className="size-7 shrink-0 text-primary" aria-hidden="true" />
                 <span className="flex-1">
                   <span className="block font-semibold">{platform}</span>

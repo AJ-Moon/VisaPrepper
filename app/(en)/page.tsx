@@ -26,7 +26,7 @@ import { getHomepageFaq } from "@/lib/content/faq";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { JsonLd, buildSoftwareApplicationJsonLd, buildPricingCatalog, buildWebsiteJsonLd } from "@/lib/seo/json-ld";
 const title = "US Visa Interview Practice & AI Mock Interview | VisaPrepper";
-export const metadata = {...buildPageMetadata({title,description:"VisaPrepper (Visa Prepper): practice your US visa interview with an AI video mock interview built on your DS-160. Start with free U.S. preparation and compare full interview plans.",path:"/"}),title:{absolute:title}};
+export const metadata = {...buildPageMetadata({title,description:"VisaPrepper (Visa Prepper): practice your US visa interview with an AI video mock interview built on your DS-160. Start free, then compare interview plans.",path:"/"}),title:{absolute:title}};
 const steps = [
   "Confirm your application",
   "Answer out loud",
