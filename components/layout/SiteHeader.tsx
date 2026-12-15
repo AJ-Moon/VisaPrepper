@@ -68,7 +68,7 @@ export function SiteHeader({ destinationNavigation = false }: { destinationNavig
           {nav.map(link => <Link key={link.href} href={link.href} className="inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline">{link.label}</Link>)}
         </nav>
         <div className="flex shrink-0 items-center gap-1 sm:gap-2 xl:gap-4">
-          <a href={EXTERNAL_LOGIN_URL} className="hidden min-h-11 items-center text-sm font-medium xl:inline-flex">Log In</a>
+          <a href={EXTERNAL_LOGIN_URL} rel="nofollow" className="hidden min-h-11 items-center text-sm font-medium xl:inline-flex">Log In</a>
           <CtaButton intent="free" variant="accent" label="Start Free" className="max-[560px]:px-3" />
           <button ref={menuButton} type="button" aria-label="Open menu" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()} className="grid size-11 shrink-0 place-items-center rounded-full text-primary hover:bg-sage-soft xl:hidden">
             <Menu className="size-5" aria-hidden="true" />
@@ -87,7 +87,7 @@ export function SiteHeader({ destinationNavigation = false }: { destinationNavig
             <DestinationLinks close={close} />
           </div>}
           {nav.map(link => <Link key={link.href} href={link.href} className="flex min-h-11 items-center rounded-xl px-3 font-semibold text-primary hover:bg-marigold-soft">{link.label}</Link>)}
-          <a href={EXTERNAL_LOGIN_URL} className="flex min-h-11 items-center rounded-xl px-3 font-semibold text-primary hover:bg-marigold-soft">Log In</a>
+          <a href={EXTERNAL_LOGIN_URL} rel="nofollow" className="flex min-h-11 items-center rounded-xl px-3 font-semibold text-primary hover:bg-marigold-soft">Log In</a>
           {!destinationNavigation && <Link href="/blog" className="flex min-h-11 items-center rounded-xl px-3 font-semibold text-primary hover:bg-marigold-soft">Free guides</Link>}
         </nav>
         {!destinationNavigation && <div className="mt-6"><CtaButton intent="free" variant="accent" label="Start Free" size="lg" /></div>}

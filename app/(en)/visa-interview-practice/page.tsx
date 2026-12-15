@@ -17,7 +17,7 @@ import { PRACTICE_LANGUAGE_ALTERNATES, PRACTICE_MARKETS } from "@/lib/content/pr
 
 const pageMetadata = buildPageMetadata({
   title: "US Visa Interview Practice Online (AI Video)",
-  description: "US visa interview practice online: answer on video, built on your own application, with follow-ups and feedback. Start with free preparation and compare full interview plans.",
+  description: "US visa interview practice online: answer on video, built on your own application, with follow-ups and feedback. Start with free preparation and compare plans.",
   path: "/visa-interview-practice",
 });
 export const metadata = {

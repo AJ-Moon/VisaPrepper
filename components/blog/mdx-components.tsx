@@ -6,6 +6,7 @@ import { UsHandoffButton } from "@/components/marketing/UsHandoffButton";
 import { RELEASE } from "@/lib/config/marketing-release";
 import { handoffUrl, type UsCategory } from "@/lib/config/handoff";
 import { CTA_PRIMARY_LABEL, EXTERNAL_APP_URL } from "@/lib/config/site";
+import { externalLinkRel } from "@/lib/seo/app-links";
 
 const v2 = RELEASE.handoffV2 || RELEASE.localReview;
 
@@ -19,7 +20,7 @@ function MdxLink({ href = "", children, category, ...rest }: React.ComponentProp
     const intent = /document/i.test(children) ? "documents" : /interview practice/i.test(children) ? "interview" : null;
     if (intent) {
       const target = handoffUrl({ destination: "US", category, intent }, { localReview: RELEASE.localReview });
-      return <a {...rest} href={target} data-v2-handoff={target}>{children}</a>;
+      return <a {...rest} href={target} rel={externalLinkRel(target)} data-v2-handoff={target}>{children}</a>;
     }
   }
   const isInternal = href.startsWith("/") || href.startsWith("#");
@@ -31,7 +32,7 @@ function MdxLink({ href = "", children, category, ...rest }: React.ComponentProp
     );
   }
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" {...rest}>
+    <a href={href} target="_blank" rel={externalLinkRel(href)} {...rest}>
       {children}
     </a>
   );
