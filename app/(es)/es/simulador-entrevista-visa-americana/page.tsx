@@ -4,17 +4,19 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SpanishPreview } from "@/components/marketing/SpanishPreview";
 import { getAllPosts } from "@/lib/content/posts";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildWebPageJsonLd, JsonLd } from "@/lib/seo/json-ld";
 import { interviewAlternates, SPANISH_SIMULATOR } from "@/lib/seo/spanish";
 
-export const metadata = buildPageMetadata({
+const PAGE = {
   title: "Simulador de entrevista de visa americana",
   description: "Prepara tu entrevista de visa americana en voz alta. Explora ejercicios en español para B1/B2 y F-1 y aprende cómo funciona la práctica con IA.",
   path: SPANISH_SIMULATOR,
-  languages: interviewAlternates(SPANISH_SIMULATOR),
-});
+};
+export const metadata = buildPageMetadata({ ...PAGE, languages: interviewAlternates(SPANISH_SIMULATOR) });
 
 export default function SpanishSimulator() {
   return <>
+    <JsonLd data={buildWebPageJsonLd({ type: "CollectionPage", path: PAGE.path, name: PAGE.title, description: PAGE.description, language: "es" })} />
     <section className="border-b bg-sage-soft/40">
       <Container className="py-14 sm:py-20">
         <SectionHeading titleAs="h1" title="Simulador de entrevista de visa americana" eyebrow="Preparación para Estados Unidos" description="Ensaya cómo explicar tu viaje, tus estudios o tus planes con tus propios datos. Practica preguntas de seguimiento y descubre qué respuesta necesita más detalle." />

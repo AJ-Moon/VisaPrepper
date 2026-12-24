@@ -104,6 +104,42 @@ export function buildPricingCatalog(readiness: { essential: boolean; complete: b
   return { "@context": "https://schema.org", "@type": "OfferCatalog", name: "VisaPrepper preparation plans", itemListElement: offers };
 }
 
+type PageJsonLd = { path: string; name: string; description: string; language?: "en" | "es" };
+
+/** Page-level markup for pages that are not articles, services or FAQs. */
+export function buildWebPageJsonLd({ type = "WebPage", path, name, description, language = "en" }: PageJsonLd & {
+  type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
+}) {
+  const url = `${SITE_URL}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": `${url}#webpage`,
+    url,
+    name,
+    description,
+    inLanguage: language,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: { "@id": `${SITE_URL}/#organization` },
+  };
+}
+
+/** UK and Schengen application reviews, offered to Indian and Pakistani applicants. */
+export function buildReviewServiceJsonLd({ path, name, description }: PageJsonLd) {
+  const url = `${SITE_URL}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    url,
+    name,
+    description,
+    serviceType: "Visa application preparation",
+    provider: { "@id": `${SITE_URL}/#organization` },
+    areaServed: [{ "@type": "Country", name: "India" }, { "@type": "Country", name: "Pakistan" }],
+  };
+}
+
 export type BreadcrumbEntry = {
   name: string;
   path: string;

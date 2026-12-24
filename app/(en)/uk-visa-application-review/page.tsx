@@ -4,14 +4,14 @@ import { ReviewLanding } from "@/components/marketing/ReviewLanding";
 import { RELEASE, SHOW_INTERNATIONAL } from "@/lib/config/marketing-release";
 import { DESTINATION_LINKS } from "@/lib/config/destination-offers";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildReviewServiceJsonLd, JsonLd } from "@/lib/seo/json-ld";
 
-const pageMetadata = {
-  ...buildPageMetadata({
-    title: "UK Visa Document Check and Application Review",
-    description: "Check your UK visa form against bank statements, payslips and sponsor or employer letters before you submit. For Indian and Pakistani applicants.",
-    path: DESTINATION_LINKS.uk,
-  }),
+const PAGE = {
+  title: "UK Visa Document Check and Application Review",
+  description: "Check your UK visa form against bank statements, payslips and sponsor or employer letters before you submit. For Indian and Pakistani applicants.",
+  path: DESTINATION_LINKS.uk,
 };
+const pageMetadata = buildPageMetadata(PAGE);
 
 async function routesForPage() {
   return (getMarketingCatalog()).routes.filter(route => route.destination === "GB");
@@ -24,5 +24,8 @@ export async function generateMetadata() {
 
 export default async function Page() {
   if (!SHOW_INTERNATIONAL) notFound();
-  return <ReviewLanding route="uk" releasedRoutes={await routesForPage()} />;
+  return <>
+    <JsonLd data={buildReviewServiceJsonLd({ path: PAGE.path, name: PAGE.title, description: PAGE.description })} />
+    <ReviewLanding route="uk" releasedRoutes={await routesForPage()} />
+  </>;
 }

@@ -6,13 +6,15 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { getAllPosts } from "@/lib/content/posts";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildWebPageJsonLd, JsonLd } from "@/lib/seo/json-ld";
 
-export const metadata: Metadata = buildPageMetadata({
+const PAGE = {
   title: "U.S. Visa Interview Guides & Practice Plans",
   description:
     "Free U.S. visa interview guides, mock interview exercises and document checklists. Prepare for student, visitor and work interviews using your own facts.",
   path: "/blog",
-});
+};
+export const metadata: Metadata = buildPageMetadata(PAGE);
 
 export default function BlogIndexPage() {
   const posts = getAllPosts();
@@ -24,6 +26,7 @@ export default function BlogIndexPage() {
 
   return (
     <>
+      <JsonLd data={buildWebPageJsonLd({ type: "CollectionPage", path: PAGE.path, name: PAGE.title, description: PAGE.description })} />
       <Container className="pt-8">
         <Breadcrumbs entries={[{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }]} />
       </Container>

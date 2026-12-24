@@ -7,16 +7,19 @@ import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import { CONTACT_EMAIL, WHATSAPP_NUMBER } from "@/lib/config/site";
 import { SOCIAL_LINKS } from "@/lib/config/offering";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildWebPageJsonLd, JsonLd } from "@/lib/seo/json-ld";
 
-export const metadata: Metadata = buildPageMetadata({
+const PAGE = {
   title: "Contact Visa Prepper",
   description: "Contact the VisaPrepper team by email or WhatsApp for help choosing a package, using your account or billing. Use the secure app for visa documents.",
   path: "/contact",
-});
+};
+export const metadata: Metadata = buildPageMetadata(PAGE);
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={buildWebPageJsonLd({ type: "ContactPage", path: PAGE.path, name: PAGE.title, description: PAGE.description })} />
       <Container className="pt-8">
         <Breadcrumbs entries={[{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }]} />
       </Container>

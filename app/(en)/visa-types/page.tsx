@@ -32,6 +32,7 @@ export default function VisaTypesIndexPage() {
           title="Where will your next chapter take you?"
           description={SHOW_INTERNATIONAL ? "Find U.S. interview preparation and Document Checks, or explore Application Reviews for supported UK and European routes." : "Find interview practice and Document Checks for supported U.S. visa routes worldwide."}
         />
+        <h2 className="sr-only">Choose a destination</h2>
         <div className="mt-8"><DestinationExplorer routes={routes} /></div>
         <h2 className="mt-12 font-display text-2xl font-semibold">Choose your U.S. visa type</h2>
         <p className="mt-3 text-muted-foreground">These U.S. interviews support {US_INTERVIEW_LANGUAGES}. Select a visa to see its preparation topics.</p>

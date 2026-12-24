@@ -9,7 +9,7 @@ import { FAQAccordion } from "@/components/faq/FAQAccordion";
 import { getAllPosts } from "@/lib/content/posts";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildArticleJsonLd, buildBreadcrumbJsonLd, JsonLd } from "@/lib/seo/json-ld";
-import { interviewAlternates, SPANISH_SIMULATOR } from "@/lib/seo/spanish";
+import { interviewAlternates, SPANISH_RELATED, SPANISH_SIMULATOR } from "@/lib/seo/spanish";
 import { SHOW_SPANISH_CONTENT } from "@/lib/config/marketing-release";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -33,6 +33,7 @@ export default async function SpanishArticle({ params }: Props) {
   const post = getAllPosts("es").find(item => item.slug === slug);
   if (!SHOW_SPANISH_CONTENT || !post) notFound();
 
+  const related = (SPANISH_RELATED[slug] ?? []).flatMap(item => getAllPosts("es").find(({ slug }) => slug === item) ?? []);
   const path = articlePath(slug);
   const category = slug === "preguntas-entrevista-visa-b1-b2" || slug === "entrevista-visa-americana-mexico" ? "B1B2" : slug === "preguntas-entrevista-visa-f1" ? "F1" : undefined;
 
@@ -54,6 +55,14 @@ export default async function SpanishArticle({ params }: Props) {
         <h2 className="font-display text-2xl font-semibold text-foreground">Preguntas frecuentes</h2>
         <div className="mt-5"><FAQAccordion items={post.faq} /></div>
       </div>}
+      {related.length > 0 && <nav aria-labelledby="guias-relacionadas" className="mt-12">
+        <h2 id="guias-relacionadas" className="font-display text-2xl font-semibold text-foreground">Guías relacionadas</h2>
+        <ul className="mt-5 grid gap-4 sm:grid-cols-3">
+          {related.map(item => <li key={item.slug} className="rounded-2xl border bg-surface p-5">
+            <Link href={articlePath(item.slug)} className="font-semibold text-primary underline-offset-4 hover:underline">{item.title}</Link>
+          </li>)}
+        </ul>
+      </nav>}
       <div className="mt-8"><SpanishPreview category={category} /></div>
       <p className="mt-6 text-sm text-muted-foreground">VisaPrepper es un servicio independiente de preparación. El simulacro no constituye asesoría legal ni garantiza el resultado de la entrevista consular.</p>
     </article>

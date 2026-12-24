@@ -6,14 +6,17 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CTASection } from "@/components/marketing/CTASection";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildWebPageJsonLd, JsonLd } from "@/lib/seo/json-ld";
 
-export const metadata: Metadata = buildPageMetadata({
+const PAGE = {
   title: "About the AI Visa Interview Practice App",
   description: "Learn about VisaPrepper: AI video visa interview practice, document checking and free preparation guides, with clear current application availability.",
   path: "/about",
-});
+};
+export const metadata: Metadata = buildPageMetadata(PAGE);
 export default function AboutPage() {
   return <>
+    <JsonLd data={buildWebPageJsonLd({ type: "AboutPage", path: PAGE.path, name: PAGE.title, description: PAGE.description })} />
     <Container className="pt-8"><Breadcrumbs entries={[{ name: "Home", path: "/" }, { name: "About", path: "/about" }]} /></Container>
     <Container className="py-12 sm:py-16">
       <SectionHeading titleAs="h1" eyebrow="About VisaPrepper" title="Prepare to explain the plans that matter to you." description="A place to study. A new job. Time with family. Behind every visa application is something that matters." />
