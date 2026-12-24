@@ -2,7 +2,7 @@ import { RELEASE, SHOW_PACKAGES, SHOW_PREVIEW } from "@/lib/config/marketing-rel
 import { DESTINATION_OFFERS } from "@/lib/config/destination-offers";
 import type { PublicPlan } from "@/lib/config/live-offering";
 import { CONTACT_EMAIL, SITE_ALTERNATE_NAMES, SITE_NAME, SITE_URL } from "@/lib/config/site";
-import { PLANS, SOCIAL_LINKS } from "@/lib/config/offering";
+import { LISTING_PROFILES, PLANS, SOCIAL_LINKS } from "@/lib/config/offering";
 import { APPLICANT_SCOPE, INTERVIEW_LANGUAGE_SCOPE } from "@/lib/config/product-scope";
 
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
@@ -23,7 +23,7 @@ export function buildOrganizationJsonLd() {
     url: `${SITE_URL}/`,
     "@id": `${SITE_URL}/#organization`,
     logo: `${SITE_URL}/images/brand/visaprepper.jpg`,
-    sameAs: SOCIAL_LINKS.map((link) => link.href),
+    sameAs: [...SOCIAL_LINKS.map((link) => link.href), ...LISTING_PROFILES],
     email: CONTACT_EMAIL,
     description:
       `VisaPrepper offers independent visa interview preparation and document checks, with free educational guides for readers worldwide. ${APPLICANT_SCOPE} ${INTERVIEW_LANGUAGE_SCOPE}`,

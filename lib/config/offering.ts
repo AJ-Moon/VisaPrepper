@@ -22,6 +22,12 @@ export const SOCIAL_LINKS = [
   { label: "Facebook", href: "https://www.facebook.com/visaprepper/" },
 ];
 
+/** Public listings we control. Structured data only: add one once its page is live. */
+export const LISTING_PROFILES = [
+  "https://www.trustpilot.com/review/visaprepper.com",
+  "https://www.indiehackers.com/product/visaprepper",
+];
+
 export const PLANS = [
   { ...FREE_OFFER, description: "One document check and preparation guides.", personalized: false },
   { ...COMPLETE_OFFER, description: "Six interviews. Ten document checks. 90 days to practice.", personalized: true },
