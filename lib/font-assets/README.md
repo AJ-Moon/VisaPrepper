@@ -10,4 +10,11 @@ The WOFF2 files are packaged from [Google Fonts revision `659809e`](https://gith
 | Noto Sans Devanagari | `ofl/notosansdevanagari` | 2.007 |
 | Noto Sans Bengali | `ofl/notosansbengali` | 3.011 |
 
-Figtree and Fraunces retain all original variable axes. The three Noto faces set the width axis to 100%, matching the original web faces. Their weight axis is retained and the site declares weights 500 and 600.
+Figtree is unchanged and retains all original variable axes.
+
+`scripts/subset-fonts.py` trims the other four so visitors download less. The glyph shapes are unchanged:
+
+- Fraunces keeps Latin characters and its `opsz` and `wght` axes. `SOFT` is fixed at 0 and `WONK` at 1, the values browsers already used because the site never sets them.
+- Noto Sans Arabic keeps the Urdu alphabet, marks, digits and punctuation. Devanagari and Bengali keep their full Unicode blocks. All three keep weights 400 to 700; the site declares 500 and 600.
+
+`tests/font-coverage.test.ts` fails if the site uses a character these files do not cover. If that happens, add the character to the script and run it again on the full fonts.
