@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
 import { Logo } from "@/components/ui/Logo";
 import { MetaPixel } from "@/components/analytics/MetaPixel";
+import { GoogleAdsTag } from "@/components/analytics/GoogleAdsTag";
 import { figtree, fraunces } from "@/lib/fonts";
 import { RELEASE, SHOW_SPANISH_CONTENT } from "@/lib/config/marketing-release";
 import { SITE_URL } from "@/lib/config/site";
@@ -43,6 +44,7 @@ export default function SpanishLayout({ children }: { children: React.ReactNode 
         </Container>
       </footer>
       <MetaPixel handoffV2={RELEASE.localReview || RELEASE.handoffV2} />
+      <GoogleAdsTag />
     </body>
   </html>;
 }

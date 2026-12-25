@@ -8,7 +8,7 @@ import sitemap from "../app/sitemap";
 test("the Spanish guides have distinct intent, canonical schema and official sources", () => {
   const en = getAllPosts();
   const es = getAllPosts("es");
-  assert.equal(en.length, 37);
+  assert.equal(en.length, 38);
   assert.equal(es.length, 8);
   assert.equal(new Set(es.map(post => post.primaryKeyword)).size, es.length);
   for (const post of es) {

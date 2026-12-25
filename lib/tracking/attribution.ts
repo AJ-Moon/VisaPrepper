@@ -1,5 +1,12 @@
 import { EXTERNAL_APP_URL } from "@/lib/config/site";
-import { ATTRIBUTION_KEYS, LANDING_PATHS, PIXEL_COUNTRIES, TRACKED_PATHS } from "@/lib/tracking/config";
+import {
+  ATTRIBUTION_KEYS,
+  GOOGLE_TAG_COUNTRIES,
+  GOOGLE_TAG_PATHS,
+  LANDING_PATHS,
+  PIXEL_COUNTRIES,
+  TRACKED_PATHS,
+} from "@/lib/tracking/config";
 
 export type AttributionKey = (typeof ATTRIBUTION_KEYS)[number];
 export type Attribution = Partial<Record<AttributionKey, string>>;
@@ -61,4 +68,12 @@ export function isLandingPath(pathname: string): boolean {
 
 export function isPixelCountry(code: unknown): boolean {
   return typeof code === "string" && PIXEL_COUNTRIES.includes(code.toUpperCase());
+}
+
+export function isGoogleTagPath(pathname: string): boolean {
+  return GOOGLE_TAG_PATHS.includes(normalizePath(pathname));
+}
+
+export function isGoogleTagCountry(code: unknown): boolean {
+  return typeof code === "string" && GOOGLE_TAG_COUNTRIES.includes(code.toUpperCase());
 }

@@ -24,6 +24,6 @@ export const PAGE_UPDATED: Record<string, string> = {
   "/visa-types/j1": "2026-11-17",
   "/visa-types/family-immigrant": "2026-11-17",
   "/languages": "2026-11-17",
-  "/about": "2026-11-17",
+  "/about": "2026-12-07",
   "/pricing": "2026-11-17",
 };

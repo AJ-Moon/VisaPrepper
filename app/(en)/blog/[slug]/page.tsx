@@ -11,6 +11,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { BlogPostHeader } from "@/components/blog/BlogPostHeader";
 import { TableOfContents } from "@/components/blog/TableOfContents";
 import { RelatedPosts } from "@/components/blog/RelatedPosts";
+import { PracticeNextStep } from "@/components/blog/PracticeNextStep";
 import { getMdxComponents } from "@/components/blog/mdx-components";
 import { FAQAccordion } from "@/components/faq/FAQAccordion";
 import { CTASection } from "@/components/marketing/CTASection";
@@ -72,6 +73,10 @@ export default async function BlogPostPage({
   const related = getRelatedPosts(post.slug, post.tags);
   const bangladeshGuide = post.market === "bangladesh";
   const europe = slug === "schengen-visa-rejection-rate-pakistan-2025";
+  // U.S. interview guides link up to the mock-interview page once. DS-160, UK and Schengen guides link to their own product pages in the text.
+  const otherProduct = /ds-160|^uk-visa|^schengen/.test(slug);
+  const linksToMockInterview = post.content.includes("](/us-visa-mock-interview");
+  const showPracticeNextStep = !otherProduct && !linksToMockInterview;
   const category: UsCategory | undefined = slug === "spouse-visa-interview-questions-ir1-cr1"
     ? US_CATEGORIES["family-immigrant"]
     : (Object.entries(US_CATEGORIES) as [string, UsCategory][]).find(([prefix]) => slug.startsWith(`${prefix}-`))?.[1];
@@ -118,6 +123,8 @@ export default async function BlogPostPage({
                 }}
               />
             </div>
+
+            {showPracticeNextStep && <PracticeNextStep />}
 
             {post.faq.length > 0 && (
               <div className="mt-12">
